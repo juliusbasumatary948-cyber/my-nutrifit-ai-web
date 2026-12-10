@@ -1,0 +1,252 @@
+"use client";
+
+import React, { useEffect, useRef } from "react";
+
+interface GridDot {
+  baseX: number;
+  baseY: number;
+  ox: number;
+  oy: number;
+  intensity: number;
+}
+
+const PITCH = 28;
+const BASE_RADIUS = 175;
+
+export default function InteractiveCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const auraRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dots: GridDot[] = [];
+
+    let targetX = -9999;
+    let targetY = -9999;
+    let smoothX = -9999;
+    let smoothY = -9999;
+    let prevX = -9999;
+    let prevY = -9999;
+    let speed = 0;
+    let pointerActive = false;
+    let rafId: number | null = null;
+
+    const buildGrid = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cols = Math.ceil(width / PITCH) + 1;
+      const rows = Math.ceil(height / PITCH) + 1;
+      const offsetX = ((width % PITCH) * 0.5) || PITCH * 0.5;
+      const offsetY = ((height % PITCH) * 0.5) || PITCH * 0.5;
+
+      const nextDots: GridDot[] = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          nextDots.push({
+            baseX: offsetX + c * PITCH,
+            baseY: offsetY + r * PITCH,
+            ox: 0,
+            oy: 0,
+            intensity: 0,
+          });
+        }
+      }
+      dots = nextDots;
+    };
+
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(27, 67, 41, 0.085)";
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        ctx.beginPath();
+        ctx.arc(d.baseX, d.baseY, 1.05, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const updateAura = (active: boolean, x: number, y: number) => {
+      const aura = auraRef.current;
+      if (!aura) return;
+      if (!active || x < -500 || y < -500) {
+        aura.style.opacity = "0";
+        return;
+      }
+      aura.style.opacity = "1";
+      aura.style.background = `radial-gradient(520px circle at ${x.toFixed(
+        1
+      )}px ${y.toFixed(
+        1
+      )}px, rgba(195, 217, 192, 0.28), rgba(232, 239, 230, 0.10) 45%, transparent 72%)`;
+    };
+
+    const renderFrame = () => {
+      rafId = null;
+
+      if (pointerActive) {
+        if (smoothX < -500) {
+          smoothX = targetX;
+          smoothY = targetY;
+          prevX = targetX;
+          prevY = targetY;
+        } else {
+          smoothX += (targetX - smoothX) * 0.14;
+          smoothY += (targetY - smoothY) * 0.14;
+        }
+        const instantSpeed = Math.hypot(targetX - prevX, targetY - prevY);
+        speed = speed * 0.85 + Math.min(instantSpeed, 48) * 0.15;
+        prevX = targetX;
+        prevY = targetY;
+      } else {
+        speed *= 0.85;
+      }
+
+      updateAura(pointerActive, smoothX, smoothY);
+
+      const radius = BASE_RADIUS + Math.min(speed * 1.4, 52);
+      const pushStrength = 11 + Math.min(speed * 0.16, 6);
+
+      ctx.clearRect(0, 0, width, height);
+
+      let anyMoving = pointerActive;
+
+      for (let i = 0; i < dots.length; i++) {
+        const dot = dots[i];
+        let goalOx = 0;
+        let goalOy = 0;
+        let goalIntensity = 0;
+
+        if (pointerActive) {
+          const dx = dot.baseX - smoothX;
+          const dy = dot.baseY - smoothY;
+          if (Math.abs(dx) < radius && Math.abs(dy) < radius) {
+            const dist = Math.hypot(dx, dy);
+            if (dist < radius && dist > 0.001) {
+              const t = 1 - dist / radius;
+              const eased = t * t * (3 - 2 * t);
+              goalOx = (dx / dist) * eased * pushStrength;
+              goalOy = (dy / dist) * eased * pushStrength;
+              goalIntensity = eased;
+            } else if (dist <= 0.001) {
+              goalIntensity = 1;
+            }
+          }
+        }
+
+        dot.ox += (goalOx - dot.ox) * 0.18;
+        dot.oy += (goalOy - dot.oy) * 0.18;
+        dot.intensity += (goalIntensity - dot.intensity) * 0.16;
+
+        if (
+          Math.abs(dot.ox) > 0.04 ||
+          Math.abs(dot.oy) > 0.04 ||
+          dot.intensity > 0.01
+        ) {
+          anyMoving = true;
+        } else {
+          dot.ox = 0;
+          dot.oy = 0;
+          dot.intensity = 0;
+        }
+
+        const x = dot.baseX + dot.ox;
+        const y = dot.baseY + dot.oy;
+        const dotRadius = 1.05 + dot.intensity * 1.55;
+        const alpha = 0.085 + dot.intensity * 0.52;
+
+        // Smooth blend between forest-800 (#1B4329 -> 27,67,41) and forest-700 (#236836 -> 35,104,54)
+        const r = Math.round(27 + dot.intensity * 8);
+        const g = Math.round(67 + dot.intensity * 37);
+        const b = Math.round(41 + dot.intensity * 13);
+
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, dotRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (anyMoving && !prefersReducedMotion) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const scheduleFrame = () => {
+      if (rafId === null && !prefersReducedMotion) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      pointerActive = true;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      scheduleFrame();
+    };
+
+    const handlePointerLeave = () => {
+      pointerActive = false;
+      scheduleFrame();
+    };
+
+    const handleResize = () => {
+      buildGrid();
+      if (prefersReducedMotion) {
+        drawStatic();
+      } else {
+        scheduleFrame();
+      }
+    };
+
+    buildGrid();
+    drawStatic();
+
+    if (!prefersReducedMotion) {
+      window.addEventListener("pointermove", handlePointerMove, { passive: true });
+      document.addEventListener("mouseleave", handlePointerLeave);
+      window.addEventListener("blur", handlePointerLeave);
+    }
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("mouseleave", handlePointerLeave);
+      window.removeEventListener("blur", handlePointerLeave);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  return (
+    <div
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+      aria-hidden="true"
+    >
+      {/* Layer 1: Warm Botanical Sunlight Aura */}
+      <div
+        ref={auraRef}
+        className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-out"
+      />
+      {/* Layer 2: 28px Magnetic Dot Matrix */}
+      <canvas ref={canvasRef} className="block w-full h-full" />
+    </div>
+  );
+}

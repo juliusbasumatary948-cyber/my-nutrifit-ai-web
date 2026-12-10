@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #FBF9F5;
+  --canvas-subtle: #F7F5F0;
+  --forest-deep: #1B4329;
+  --forest-accent: #236836;
+  --sage-accent: #C3D9C0;
+  --sage-light: #E8EFE6;
+  --charcoal: #192019;
+  --charcoal-muted: #3E4A3E;
+  --border-subtle: #E6EAE2;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--charcoal);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle transparent canvas backdrop when InteractiveCanvas is layered beneath */
+.bg-linen-pattern {
+  background-color: transparent;
+}
+
+/* Gentle levitation for NutriBot companion */
+@keyframes bot-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bot-shadow {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scaleX(0.82);
+    opacity: 0.45;
+  }
+}
+
+.bot-float {
+  animation: bot-float 3.4s ease-in-out infinite;
+}
+
+.bot-shadow {
+  animation: bot-shadow 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bot-float,
+  .bot-shadow {
+    animation: none;
+  }
+}
+
+/* Custom editorial selection */
+::selection {
+  background-color: #C3D9C0;
+  color: #14331f;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F5F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C3D9C0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #236836;
+}
+
+/* Botanical badge micro-style */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background-color: #E8EFE6;
+  color: #1B4329;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(27, 67, 41, 0.12);
+}
+
+/* Soft card elevation */
+.botanical-card {
+  background: #FFFFFF;
+  border: 1px solid #E6EAE2;
+  box-shadow: 0 4px 20px -2px rgba(27, 67, 41, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.botanical-card:hover {
+  border-color: #C3D9C0;
+  box-shadow: 0 12px 32px -4px rgba(27, 67, 41, 0.08);
+}
+
+/* Print Styles for Legal Policy & PDF Export */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #192019 !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .legal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .legal-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 2rem !important;
+  }
+
+  a {
+    text-decoration: underline !important;
+    color: #1B4329 !important;
+  }
+
+  header, footer, nav, aside {
+    display: none !important;
+  }
+}
