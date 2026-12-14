@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "./site.css";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import { CartProvider } from "../context/CartContext";
 import CartDrawer from "../components/CartDrawer";
 
@@ -13,9 +16,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mynutrifitai.com"),
-  title: "My NutriFit Ai — Intelligent Nutrition & Strength Wellness",
+  title: "MyNutriFitAI — Meal planning and movement",
   description:
-    "A personalized mobile nutrition companion calibrated to your goals. Harmonizing whole food meal planning, macro balance, and MuscleWiki strength routines into one calm daily ritual.",
+    "Explore meal planning, food logging and everyday movement with MyNutriFitAI.",
   alternates: {
     canonical: "/",
   },
@@ -33,8 +36,8 @@ export const metadata: Metadata = {
     apple: "/app-icon.jpg",
   },
   openGraph: {
-    title: "My NutriFit Ai — Intelligent Nutrition & Strength Wellness",
-    description: "Meet your personal nutritionist & exercise coach.",
+    title: "MyNutriFitAI — Meal planning and movement",
+    description: "Explore the MyNutriFitAI meal planner and activity preview.",
     url: "https://mynutrifitai.com",
     siteName: "My NutriFit Ai",
     type: "website",
@@ -59,7 +62,10 @@ export default function RootLayout({
     <html lang="en" className={inter.variable}>
       <body className={`${inter.className} bg-canvas text-charcoal font-sans antialiased selection:bg-sage selection:text-forest-900 min-h-screen flex flex-col`}>
         <CartProvider>
-          {children}
+          <a className="skip-link" href="#content">Skip to content</a>
+          <Header />
+          <div id="content" tabIndex={-1} className="site-content">{children}</div>
+          <Footer />
           <CartDrawer />
         </CartProvider>
       </body>

@@ -30,7 +30,7 @@ interface LegalDocumentProps {
 }
 
 export default function LegalDocument({ initialTab = "privacy" }: LegalDocumentProps) {
-  const [activeTab, setActiveTab] = useState<"privacy" | "terms">(initialTab);
+  const activeTab = initialTab;
   const [activeSection, setActiveSection] = useState<string>("");
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -83,10 +83,6 @@ export default function LegalDocument({ initialTab = "privacy" }: LegalDocumentP
     window.print();
   };
 
-  const handleDownloadPDF = () => {
-    // In modern browsers, window.print() provides "Save as PDF" destination
-    window.print();
-  };
 
   const handleCopyLink = () => {
     if (typeof window !== "undefined") {
@@ -97,128 +93,16 @@ export default function LegalDocument({ initialTab = "privacy" }: LegalDocumentP
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF9F5] text-[#192019] selection:bg-[#C3D9C0] selection:text-[#14331f]">
+    <div className="legal-page">
       
-      {/* Top Banner & Header Bar */}
-      <header className="sticky top-0 z-40 bg-[#FBF9F5]/92 backdrop-blur-md border-b border-[#E6EAE2] no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-          
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#4A564A] hover:text-[#1B4329] transition-colors group"
-          >
-            <ArrowLeft className="w-4 h-4 text-[#707E70] group-hover:-translate-x-0.5 transition-transform" />
-            <span>Return to My NutriFit Ai</span>
-          </Link>
-
-          {/* Tab Switcher */}
-          <div className="inline-flex p-1 bg-[#F7F5F0] rounded-full border border-[#E6EAE2]">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("privacy");
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                activeTab === "privacy"
-                  ? "bg-[#1B4329] text-white shadow-sm"
-                  : "text-[#4A564A] hover:text-[#192019]"
-              }`}
-            >
-              Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("terms");
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                activeTab === "terms"
-                  ? "bg-[#1B4329] text-white shadow-sm"
-                  : "text-[#4A564A] hover:text-[#192019]"
-              }`}
-            >
-              Terms of Service
-            </button>
-          </div>
-
-          {/* Quick Actions */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6EAE2] text-xs font-medium text-[#4A564A] hover:text-[#1B4329] hover:border-[#C3D9C0] transition-all shadow-sm"
-              title="Print document"
-            >
-              <Printer className="w-3.5 h-3.5 text-[#1B4329]" />
-              <span className="hidden sm:inline">Print</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleDownloadPDF}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1B4329] text-white text-xs font-semibold hover:bg-[#236836] transition-all shadow-sm"
-              title="Save as PDF"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Download PDF</span>
-            </button>
-          </div>
-
-        </div>
-      </header>
-
-      {/* Hero Document Header */}
-      <section className="pt-10 pb-8 sm:pt-14 sm:pb-12 border-b border-[#E6EAE2] bg-[#F7F5F0]/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl space-y-4">
-            
-            {/* Regulatory Verified Pill & Date */}
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8EFE6] border border-[#C3D9C0] text-[#1B4329] text-xs font-bold uppercase tracking-wider">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#1B4329]" />
-                Apple &amp; Google Play Review Verified
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E6EAE2] text-[#4A564A] text-xs font-medium">
-                <Calendar className="w-3.5 h-3.5 text-[#707E70]" />
-                Last Updated: November 2026
-              </span>
-              <span className="text-xs text-[#707E70] font-medium tabular-nums">
-                Version 2.4 • Effective November 1, 2026
-              </span>
-            </div>
-
-            {/* Document Title */}
-            <h1 className="text-3xl sm:text-4xl font-semibold text-[#192019] tracking-tight leading-tight">
-              {activeTab === "privacy"
-                ? "My NutriFit Ai Privacy Policy & Health Data Governance"
-                : "My NutriFit Ai Terms of Service & Clinical Boundaries"}
-            </h1>
-
-            {/* Document Subhead */}
-            <p className="text-sm sm:text-base text-[#4A564A] leading-relaxed max-w-3xl">
-              {activeTab === "privacy"
-                ? "A legally binding, human-readable covenant governing personal biometrics, Apple HealthKit telemetry, Google Health Connect integration, and cryptographic data deletion."
-                : "The binding legal agreement setting forth member rights, clinical limitations, MuscleWiki exercise licensing, and acceptable use boundaries for the My NutriFit Ai mobile application."}
-            </p>
-
-            {/* Summary Highlights */}
-            <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#526B4E]">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#1B4329]" />
-                Zero third-party advertising trackers
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#1B4329]" />
-                Zero data broker disclosure
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#1B4329]" />
-                1-Click complete cloud account erasure
-              </span>
-            </div>
-
-          </div>
+      <section className="wrap legal-title">
+        <nav className="footer-links no-print" aria-label="Legal documents">
+          <Link href="/privacy" aria-current={activeTab === "privacy" ? "page" : undefined}>Privacy</Link>
+          <Link href="/terms" aria-current={activeTab === "terms" ? "page" : undefined}>Terms</Link>
+        </nav>
+        <h1>{activeTab === "privacy" ? "Privacy policy" : "Terms of service"}</h1>
+        <div className="legal-actions"><span>Effective November 1, 2026</span>
+          <button className="text-link no-print" type="button" onClick={handlePrint}>Print or save PDF</button>
         </div>
       </section>
 
@@ -766,7 +650,7 @@ export default function LegalDocument({ initialTab = "privacy" }: LegalDocumentP
                 </button>
                 <button
                   type="button"
-                  onClick={handleDownloadPDF}
+                  onClick={handlePrint}
                   className="px-4 py-2 rounded-full bg-[#1B4329] text-white hover:bg-[#236836] transition-colors"
                 >
                   Download PDF

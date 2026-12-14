@@ -4,9 +4,8 @@ import React, { useState, useMemo } from "react";
 import { Search, ShoppingBag, X, Check, Plus } from "lucide-react";
 import { products, productCategories, type Product, type ProductCategory } from "../data/products";
 import { useCart } from "../context/CartContext";
-import InteractiveCanvas from "./InteractiveCanvas";
-import Header from "./Header";
-import Footer from "./Footer";
+import Link from "next/link";
+import Image from "next/image";
 import ProductCard from "./ProductCard";
 import ProductVisual from "./ProductVisual";
 
@@ -31,12 +30,25 @@ export default function ShopPage() {
     });
   }, [selectedCategory, searchQuery]);
 
+  if (products.length === 0) {
+    return (
+      <main className="wrap shop-empty">
+        <div className="shop-copy">
+          <p className="section-label">Shop</p>
+          <h1>Everyday essentials.</h1>
+          <p>Our shop is coming soon. We’re preparing a collection for the kitchen and your workout routine.</p>
+          <Link className="primary-link" href="/support#contact">Ask about the shop</Link>
+          <Link className="text-link" href="/#features">Explore the app →</Link>
+        </div>
+        <div className="shop-photo"><Image src="/daily-protocol.jpg" alt="A water bottle, skipping rope and weights beside a clipboard" fill sizes="(max-width: 720px) 92vw, 50vw" /></div>
+      </main>
+    );
+  }
+
   return (
     <main className="relative min-h-screen flex flex-col bg-[#FBF9F5] selection:bg-sage selection:text-forest-900">
-      <InteractiveCanvas />
 
       <div className="relative z-10 flex flex-col flex-1">
-        <Header />
 
         {/* Minimal Storefront Header */}
         <section className="pt-12 pb-10 border-b border-[#E6EAE2]/80">
@@ -114,34 +126,7 @@ export default function ShopPage() {
         {/* Product Catalog Grid or Clean Coming Soon Notice */}
         <section className="py-12 md:py-16 flex-1">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {products.length === 0 ? (
-              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 sm:p-14 text-center border border-[#E6EAE2] shadow-sm space-y-5 max-w-2xl mx-auto">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8EFE6] border border-[#C3D9C0] text-[11px] font-semibold tracking-wide text-[#1B4329]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#236836]" />
-                  Coming Soon
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-semibold text-[#192019] tracking-tight">
-                  Our Product Catalog Is Launching Soon.
-                </h2>
-                <p className="text-sm sm:text-base text-[#4A564A] leading-relaxed">
-                  We have cleared all placeholder listings while we finalize real photography, verified gear specs, and clean nutrition staples for launch.
-                </p>
-                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-                  <a
-                    href="/#features"
-                    className="px-5 py-2.5 rounded-full bg-forest-800 text-white text-xs font-semibold hover:bg-forest-700 transition-colors"
-                  >
-                    Explore Features
-                  </a>
-                  <a
-                    href="/support#contact"
-                    className="px-5 py-2.5 rounded-full bg-[#F7F5F0] text-[#192019] border border-[#E6EAE2] text-xs font-semibold hover:bg-[#E8EFE6] transition-colors"
-                  >
-                    Contact Team
-                  </a>
-                </div>
-              </div>
-            ) : filteredProducts.length === 0 ? (
+            {filteredProducts.length === 0 ? (
               <div className="bg-white/90 rounded-3xl p-12 text-center border border-[#E6EAE2] space-y-3 max-w-md mx-auto">
                 <div className="text-base font-semibold text-[#192019]">
                   No products found
@@ -173,8 +158,6 @@ export default function ShopPage() {
             )}
           </div>
         </section>
-
-        <Footer />
       </div>
 
       {/* Quick View Modal */}
