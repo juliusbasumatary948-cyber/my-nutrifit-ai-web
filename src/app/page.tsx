@@ -3,7 +3,6 @@ import InteractiveCanvas from "../components/InteractiveCanvas";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import BentoGrid from "../components/BentoGrid";
-import ShopSection from "../components/ShopSection";
 import AppDownloadBanner from "../components/AppDownloadBanner";
 import Footer from "../components/Footer";
 
@@ -23,13 +22,10 @@ export default function Home() {
         {/* 3. Minimal Bento Feature Grid */}
         <BentoGrid />
 
-        {/* 4. Curated Essentials Shop Showcase */}
-        <ShopSection />
-
-        {/* 5. Final App Download Call to Action Banner */}
+        {/* 4. Final App Download Call to Action Banner */}
         <AppDownloadBanner />
 
-        {/* 6. Editorial Footer with Medical Disclaimer & Legal Navigation */}
+        {/* 5. Editorial Footer with Medical Disclaimer & Legal Navigation */}
         <Footer />
       </div>
     </main>
