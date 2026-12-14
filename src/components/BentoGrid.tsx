@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ChevronRight,
@@ -18,11 +18,15 @@ import {
 
 type ScanModeKey = "food" | "barcode" | "nutrition";
 
+// Auto-swipe rotation order inside mobile preview: Scan Barcode -> Scan Food -> Scan Nutrition -> repeat
+const scanRotationOrder: ScanModeKey[] = ["barcode", "food", "nutrition"];
+// Trailing clone slide enables continuous forward-only infinite swiping without backward rewind
+const scanTrackSlides: ScanModeKey[] = ["barcode", "food", "nutrition", "barcode"];
+
 const scanModes: {
   key: ScanModeKey;
   title: string;
   shortLabel: string;
-  description: string;
   detectedLabel: string;
   itemName: string;
   kcal: string;
@@ -36,8 +40,6 @@ const scanModes: {
     key: "food",
     title: "Scan Food",
     shortLabel: "Food",
-    description:
-      "Snap any homemade plate or restaurant dish to estimate portions, calories, protein, carbs, fat, and fiber.",
     detectedLabel: "Plate Identified",
     itemName: "Avocado, Eggs & Artisan Sourdough",
     kcal: "665 kcal",
@@ -51,8 +53,6 @@ const scanModes: {
     key: "barcode",
     title: "Scan Barcode",
     shortLabel: "Barcode",
-    description:
-      "Point at any packaged bottle, snack, or pantry barcode to load exact serving sizes and macro breakdowns.",
     detectedLabel: "Barcode Matched",
     itemName: "Organic Greek Yogurt (170g)",
     kcal: "130 kcal",
@@ -66,8 +66,6 @@ const scanModes: {
     key: "nutrition",
     title: "Scan Nutrition",
     shortLabel: "Nutrition",
-    description:
-      "Read any printed Nutrition Facts panel directly from bottles, imported groceries, or homemade wraps.",
     detectedLabel: "Label Extracted",
     itemName: "Sprouted Oat & Seed Mix (40g)",
     kcal: "160 kcal",
@@ -317,15 +315,62 @@ export default function BentoGrid() {
   const [plannerTab, setPlannerTab] = useState<PlannerTabKey>("for-you");
   const [selectedDay, setSelectedDay] = useState<string>("9");
 
-  // Card 3: Interactive Food / Barcode / Nutrition Label scanner mode
-  const [activeScanMode, setActiveScanMode] = useState<ScanModeKey>("food");
+  // Card 3: Continuous auto-swiping Food / Barcode / Nutrition Label scanner
+  const [slideIndex, setSlideIndex] = useState<number>(0);
+  const [animateSlide, setAnimateSlide] = useState<boolean>(true);
+  const [manualResetTick, setManualResetTick] = useState<number>(0);
+  const touchStartX = useRef<number | null>(null);
   const [scanLogged, setScanLogged] = useState<Record<ScanModeKey, boolean>>({
     food: false,
     barcode: false,
     nutrition: false,
   });
 
-  const currentScan = scanModes.find((m) => m.key === activeScanMode)!;
+  const activeScanMode = scanRotationOrder[slideIndex % scanRotationOrder.length];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setAnimateSlide(true);
+      setSlideIndex((prev) => (prev >= scanRotationOrder.length ? 1 : prev + 1));
+    }, 2800);
+
+    return () => clearInterval(timer);
+  }, [manualResetTick]);
+
+  useEffect(() => {
+    if (slideIndex !== scanRotationOrder.length) return;
+    const snap = setTimeout(() => {
+      setAnimateSlide(false);
+      setSlideIndex(0);
+    }, 520);
+
+    return () => clearTimeout(snap);
+  }, [slideIndex]);
+
+  const selectScanMode = (mode: ScanModeKey) => {
+    setAnimateSlide(true);
+    setSlideIndex(scanRotationOrder.indexOf(mode));
+    setManualResetTick((t) => t + 1);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const diffX = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diffX) > 36) {
+      const currentIdx = scanRotationOrder.indexOf(activeScanMode);
+      const nextIdx =
+        diffX > 0
+          ? (currentIdx + 1) % scanRotationOrder.length
+          : (currentIdx - 1 + scanRotationOrder.length) %
+            scanRotationOrder.length;
+      selectScanMode(scanRotationOrder[nextIdx]);
+    }
+    touchStartX.current = null;
+  };
 
   const currentGoal = goalPlans.find((g) => g.key === selectedGoal)!;
   const activeDayObj = plannerWeekDays.find((d) => d.date === selectedDay)!;
@@ -665,7 +710,7 @@ export default function BentoGrid() {
           <div className="md:col-span-12 bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-all duration-300">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Column: 3 Interactive Scan Modes */}
-              <div className="lg:col-span-6 space-y-5">
+              <div className="lg:col-span-6 space-y-6">
                 <div className="space-y-3">
                   <h3 className="text-2xl sm:text-3xl font-semibold text-[#192019] tracking-tight leading-tight">
                     Scan Food, Barcodes &amp; Nutrition Labels.
@@ -675,8 +720,8 @@ export default function BentoGrid() {
                   </p>
                 </div>
 
-                {/* 3 Selectable Feature Cards: Scan Food, Scan Barcode, Scan Nutrition */}
-                <div className="space-y-3">
+                {/* Minimalist Large Mode Selectors: Scan Food, Scan Barcode, Scan Nutrition */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   {scanModes.map((mode) => {
                     const isSelected = activeScanMode === mode.key;
                     const Icon =
@@ -690,45 +735,34 @@ export default function BentoGrid() {
                       <button
                         key={mode.key}
                         type="button"
-                        onClick={() => setActiveScanMode(mode.key)}
-                        className={`w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 ${
+                        onClick={() => selectScanMode(mode.key)}
+                        className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-base sm:text-[17px] font-semibold tracking-tight border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 ${
                           isSelected
-                            ? "bg-[#FBF9F5] border-forest-800 shadow-sm"
-                            : "bg-white border-[#E6EAE2] hover:border-[#C3D9C0]"
+                            ? "bg-forest-800 text-white border-forest-800 shadow-sm"
+                            : "bg-[#FBF9F5] text-[#192019] border-[#E6EAE2] hover:border-[#C3D9C0] hover:bg-[#E8EFE6]/60"
                         }`}
                       >
-                        <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                            isSelected
-                              ? "bg-forest-800 text-white"
-                              : "bg-[#E8EFE6] text-forest-800"
-                          }`}
-                        >
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-sm font-semibold text-[#192019] flex items-center gap-2">
-                            <span>{mode.title}</span>
-                          </div>
-                          <p className="text-xs sm:text-sm text-[#4A564A] leading-relaxed mt-1">
-                            {mode.description}
-                          </p>
-                        </div>
+                        <Icon className="w-4 h-4 shrink-0" />
+                        <span>{mode.title}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Right Column: Mobile Smart Scanner Preview */}
+              {/* Right Column: Full-Size Auto-Swiping Mobile Smart Scanner */}
               <div className="lg:col-span-6 flex justify-center lg:justify-end">
                 <div className="relative mx-auto lg:ml-auto lg:mr-0 w-full max-w-[272px] sm:max-w-[292px] select-none">
                   {/* Soft botanical aura */}
                   <div className="absolute -inset-3 bg-gradient-to-tr from-sage/30 via-forest-800/10 to-transparent rounded-[40px] blur-2xl -z-10 pointer-events-none" />
 
-                  {/* Phone Bezel */}
+                  {/* Phone Bezel (Matches Hero & Card 1 Mobile Dimensions) */}
                   <div className="relative rounded-[36px] p-2 bg-[#1E221E] shadow-2xl border border-[#C8D1C4]/70">
-                    <div className="relative rounded-[28px] bg-[#F5F4EF] overflow-hidden text-[#192019] flex flex-col">
+                    <div
+                      onTouchStart={handleTouchStart}
+                      onTouchEnd={handleTouchEnd}
+                      className="relative rounded-[28px] bg-[#F5F4EF] overflow-hidden text-[#192019] flex flex-col min-h-[545px] sm:min-h-[572px]"
+                    >
                       {/* Slim Status Bar */}
                       <div className="pt-2 pb-1 px-4 flex items-center justify-between text-[9px] font-medium text-[#192019]">
                         <span className="tabular-nums">9:41</span>
@@ -739,26 +773,41 @@ export default function BentoGrid() {
                         </div>
                       </div>
 
-                      <div className="px-3 pb-4 space-y-2.5">
-                        {/* Header & In-Phone Mode Tabs */}
-                        <div className="flex items-center justify-between px-0.5 pt-0.5">
-                          <span className="text-[15px] font-bold tracking-tight text-[#192019]">
-                            {currentScan.title}
+                      {/* Top Scanner Header & Mode Pills (ordered by auto-swipe rotation) */}
+                      <div className="px-3 pt-0.5 space-y-2">
+                        <div className="flex items-center justify-between px-0.5">
+                          <span className="text-[17px] font-bold tracking-tight text-[#192019]">
+                            {scanModes.find((m) => m.key === activeScanMode)?.title}
                           </span>
-                          <span className="text-[8.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8EFE6] text-[#1B5E32]">
-                            {currentScan.detectedLabel}
-                          </span>
+                          {/* Swipe Indicator Dots */}
+                          <div className="flex items-center gap-1" aria-label="Scanner slide indicator">
+                            {scanRotationOrder.map((modeKey) => {
+                              const active = activeScanMode === modeKey;
+                              return (
+                                <button
+                                  key={modeKey}
+                                  type="button"
+                                  aria-label={`Show ${modeKey} scanner`}
+                                  onClick={() => selectScanMode(modeKey)}
+                                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                                    active ? "w-4 bg-[#1B5E32]" : "w-1.5 bg-[#C8D1C4]"
+                                  }`}
+                                />
+                              );
+                            })}
+                          </div>
                         </div>
 
                         <div className="grid grid-cols-3 bg-[#EAE9E2] p-0.5 rounded-full border border-[#DFDFD6]">
-                          {scanModes.map((mode) => {
-                            const active = activeScanMode === mode.key;
+                          {scanRotationOrder.map((modeKey) => {
+                            const mode = scanModes.find((m) => m.key === modeKey)!;
+                            const active = activeScanMode === modeKey;
                             return (
                               <button
-                                key={mode.key}
+                                key={modeKey}
                                 type="button"
-                                onClick={() => setActiveScanMode(mode.key)}
-                                className={`py-1 rounded-full text-[9.5px] transition-all focus:outline-none ${
+                                onClick={() => selectScanMode(modeKey)}
+                                className={`py-1 rounded-full text-[10.5px] transition-all focus:outline-none ${
                                   active
                                     ? "bg-[#FBF9F5] text-[#192019] font-semibold border border-[#C3D9C0] shadow-sm"
                                     : "text-[#5C665C] hover:text-[#192019] font-medium"
@@ -769,163 +818,224 @@ export default function BentoGrid() {
                             );
                           })}
                         </div>
+                      </div>
 
-                        {/* Viewfinder Frame */}
-                        <div className="relative rounded-2xl overflow-hidden border border-[#DCE2D8] bg-white aspect-[4/3] flex items-center justify-center">
-                          {activeScanMode === "food" && (
-                            <>
-                              <Image
-                                src="/meal-dinner.jpg"
-                                alt="Scanned meal plate with avocado, eggs, sourdough, and tomatoes"
-                                fill
-                                sizes="260px"
-                                className="object-cover object-center"
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
-                              <div className="absolute bottom-2 inset-x-2 flex flex-wrap gap-1 z-10">
-                                {currentScan.tags.map((tag) => (
-                                  <span
-                                    key={tag}
-                                    className="px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[8px] font-semibold text-[#192019] shadow-sm"
-                                  >
-                                    {tag}
-                                  </span>
-                                ))}
-                              </div>
-                            </>
-                          )}
-
-                          {activeScanMode === "barcode" && (
-                            <div className="w-full h-full bg-[#FBF9F5] flex flex-col items-center justify-center p-4 gap-2">
-                              <div className="w-40 bg-white rounded-xl border border-[#E6EAE2] p-3 shadow-sm flex flex-col items-center">
-                                {/* Crisp Vector UPC Barcode */}
-                                <div className="flex items-stretch justify-center gap-[2px] h-14 w-full px-2">
-                                  {[3, 1, 2, 1, 4, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 4, 1, 2, 2, 1, 3, 1, 2].map(
-                                    (w, i) => (
-                                      <div
-                                        key={i}
-                                        className={i % 2 === 0 ? "bg-[#192019]" : "bg-transparent"}
-                                        style={{ width: `${w * 1.6}px` }}
-                                      />
-                                    )
+                      {/* Horizontal Auto-Swiping Carousel Viewport */}
+                      <div className="flex-1 overflow-hidden pt-2.5 pb-16">
+                        <div
+                          className={`flex h-full ${
+                            animateSlide
+                              ? "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                              : ""
+                          }`}
+                          style={{
+                            transform: `translateX(-${slideIndex * 100}%)`,
+                          }}
+                        >
+                          {scanTrackSlides.map((slideKey, slideIdx) => {
+                            const slide = scanModes.find((m) => m.key === slideKey)!;
+                            return (
+                              <div key={`${slideKey}-${slideIdx}`} className="w-full shrink-0 px-3 space-y-2.5">
+                                {/* Generous Camera Viewfinder */}
+                                <div className="relative rounded-2xl overflow-hidden border border-[#DCE2D8] bg-white h-[218px] flex items-center justify-center">
+                                  {slideKey === "barcode" && (
+                                    <div className="w-full h-full bg-[#FBF9F5] flex flex-col items-center justify-center p-4 gap-3">
+                                      <span className="text-[8.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E8EFE6] text-[#1B5E32]">
+                                        {slide.detectedLabel}
+                                      </span>
+                                      <div className="w-44 bg-white rounded-xl border border-[#E6EAE2] p-3.5 shadow-sm flex flex-col items-center">
+                                        {/* Crisp Vector UPC Barcode */}
+                                        <div className="flex items-stretch justify-center gap-[2px] h-16 w-full px-2">
+                                          {[3, 1, 2, 1, 4, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 4, 1, 2, 2, 1, 3, 1, 2].map(
+                                            (w, i) => (
+                                              <div
+                                                key={i}
+                                                className={i % 2 === 0 ? "bg-[#192019]" : "bg-transparent"}
+                                                style={{ width: `${w * 1.65}px` }}
+                                              />
+                                            )
+                                          )}
+                                        </div>
+                                        <div className="mt-2 text-[9.5px] font-mono tracking-[0.2em] text-[#4A564A]">
+                                          0 49000 02891 1
+                                        </div>
+                                      </div>
+                                      <span className="text-[9px] font-medium text-[#526B4E]">
+                                        Verified Pantry Database Entry
+                                      </span>
+                                    </div>
                                   )}
+
+                                  {slideKey === "food" && (
+                                    <>
+                                      <Image
+                                        src="/meal-dinner.jpg"
+                                        alt="Scanned meal plate with avocado, eggs, sourdough, and tomatoes"
+                                        fill
+                                        sizes="268px"
+                                        className="object-cover object-center"
+                                      />
+                                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/15" />
+                                      <span className="absolute top-2.5 left-2.5 text-[8.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/95 text-[#1B5E32] shadow-sm z-10">
+                                        {slide.detectedLabel}
+                                      </span>
+                                      <div className="absolute bottom-2.5 inset-x-2.5 flex flex-wrap gap-1 z-10">
+                                        {slide.tags.map((tag) => (
+                                          <span
+                                            key={tag}
+                                            className="px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[8px] font-semibold text-[#192019] shadow-sm"
+                                          >
+                                            {tag}
+                                          </span>
+                                        ))}
+                                      </div>
+                                    </>
+                                  )}
+
+                                  {slideKey === "nutrition" && (
+                                    <div className="w-full h-full bg-[#FBF9F5] p-3.5 flex flex-col items-center justify-center gap-2">
+                                      <span className="text-[8.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E8EFE6] text-[#1B5E32]">
+                                        {slide.detectedLabel}
+                                      </span>
+                                      <div className="w-full max-w-[215px] bg-white rounded-xl border border-[#192019]/75 p-3 shadow-sm text-[#192019] space-y-1.5">
+                                        <div className="text-[11.5px] font-extrabold tracking-tight border-b-2 border-[#192019] pb-0.5">
+                                          Nutrition Facts
+                                        </div>
+                                        <div className="flex justify-between text-[8.5px] border-b border-[#E6EAE2] pb-0.5">
+                                          <span>Serving Size</span>
+                                          <span className="font-semibold">40g (1/2 cup)</span>
+                                        </div>
+                                        <div className="flex justify-between items-baseline border-b-2 border-[#192019] py-0.5">
+                                          <span className="text-[10px] font-bold">Calories</span>
+                                          <span className="text-[14px] font-extrabold tabular-nums">160</span>
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-x-2.5 gap-y-0.5 text-[8.5px] pt-0.5 tabular-nums">
+                                          <div className="flex justify-between">
+                                            <span>Protein</span>
+                                            <span className="font-bold text-[#1B5E32]">12g</span>
+                                          </div>
+                                          <div className="flex justify-between">
+                                            <span>Carbs</span>
+                                            <span className="font-bold">18g</span>
+                                          </div>
+                                          <div className="flex justify-between">
+                                            <span>Total Fat</span>
+                                            <span className="font-bold">4g</span>
+                                          </div>
+                                          <div className="flex justify-between">
+                                            <span>Fiber</span>
+                                            <span className="font-bold text-[#1B5E32]">5g</span>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {/* Calm Forest-Green Scanner Corner Brackets */}
+                                  <div className="pointer-events-none absolute inset-2.5 z-10">
+                                    <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#236836] rounded-tl-md" />
+                                    <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#236836] rounded-tr-md" />
+                                    <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#236836] rounded-bl-md" />
+                                    <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#236836] rounded-br-md" />
+                                  </div>
                                 </div>
-                                <div className="mt-1.5 text-[9px] font-mono tracking-[0.2em] text-[#4A564A]">
-                                  0 49000 02891 1
+
+                                {/* Extracted Nutrition Result Card */}
+                                <div className="bg-white rounded-2xl p-2.5 border border-[#ECEAE3] shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2">
+                                  <div className="flex items-start justify-between gap-2">
+                                    <div>
+                                      <div className="text-[11px] font-bold text-[#192019] leading-snug">
+                                        {slide.itemName}
+                                      </div>
+                                      <div className="text-[8.5px] text-[#5C665C] mt-0.5">
+                                        Instant macro extraction ready to save
+                                      </div>
+                                    </div>
+                                    <span className="text-[10.5px] font-bold text-[#1B5E32] tabular-nums shrink-0">
+                                      {slide.kcal}
+                                    </span>
+                                  </div>
+
+                                  <div className="grid grid-cols-4 gap-1 text-center">
+                                    <div className="bg-[#F4F7FC] border border-[#E3EAF6] rounded-lg py-1.5">
+                                      <div className="text-[7px] text-[#3B4454]">Protein</div>
+                                      <div className="text-[9.5px] font-bold tabular-nums">{slide.protein}</div>
+                                    </div>
+                                    <div className="bg-[#FCF7F0] border border-[#F5E8D6] rounded-lg py-1.5">
+                                      <div className="text-[7px] text-[#4D3F30]">Carbs</div>
+                                      <div className="text-[9.5px] font-bold tabular-nums">{slide.carbs}</div>
+                                    </div>
+                                    <div className="bg-[#FCF4F4] border border-[#F5DFDF] rounded-lg py-1.5">
+                                      <div className="text-[7px] text-[#523737]">Fat</div>
+                                      <div className="text-[9.5px] font-bold tabular-nums">{slide.fat}</div>
+                                    </div>
+                                    <div className="bg-[#F2F7F2] border border-[#E2ECE2] rounded-lg py-1.5">
+                                      <div className="text-[7px] text-[#2E4231]">Fiber</div>
+                                      <div className="text-[9.5px] font-bold tabular-nums">{slide.fiber}</div>
+                                    </div>
+                                  </div>
+
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setScanLogged((prev) => ({
+                                        ...prev,
+                                        [slideKey]: !prev[slideKey],
+                                      }))
+                                    }
+                                    className={`w-full py-2 rounded-xl text-[10px] font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                                      scanLogged[slideKey]
+                                        ? "bg-[#E8F3EB] text-[#1B5E32] border border-[#C3DFCA]"
+                                        : "bg-[#1B5E32] text-white hover:bg-[#164D29]"
+                                    }`}
+                                  >
+                                    {scanLogged[slideKey] ? (
+                                      <>
+                                        <Check className="w-3 h-3" />
+                                        <span>Added to Food Diary</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Plus className="w-3 h-3" />
+                                        <span>Add to Food Diary</span>
+                                      </>
+                                    )}
+                                  </button>
                                 </div>
                               </div>
-                              <span className="text-[8.5px] font-medium text-[#526B4E]">
-                                Verified Pantry Database Entry
-                              </span>
-                            </div>
-                          )}
-
-                          {activeScanMode === "nutrition" && (
-                            <div className="w-full h-full bg-[#FBF9F5] p-3 flex items-center justify-center">
-                              <div className="w-full max-w-[205px] bg-white rounded-xl border border-[#192019]/75 p-2.5 shadow-sm text-[#192019] space-y-1">
-                                <div className="text-[11px] font-extrabold tracking-tight border-b-2 border-[#192019] pb-0.5">
-                                  Nutrition Facts
-                                </div>
-                                <div className="flex justify-between text-[8px] border-b border-[#E6EAE2] pb-0.5">
-                                  <span>Serving Size</span>
-                                  <span className="font-semibold">40g (1/2 cup)</span>
-                                </div>
-                                <div className="flex justify-between items-baseline border-b-2 border-[#192019] py-0.5">
-                                  <span className="text-[9.5px] font-bold">Calories</span>
-                                  <span className="text-[13px] font-extrabold tabular-nums">160</span>
-                                </div>
-                                <div className="grid grid-cols-2 gap-x-2 text-[8px] pt-0.5 tabular-nums">
-                                  <div className="flex justify-between">
-                                    <span>Protein</span>
-                                    <span className="font-bold text-[#1B5E32]">12g</span>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <span>Carbs</span>
-                                    <span className="font-bold">18g</span>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <span>Total Fat</span>
-                                    <span className="font-bold">4g</span>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <span>Fiber</span>
-                                    <span className="font-bold text-[#1B5E32]">5g</span>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Calm Forest-Green Scanner Corner Brackets */}
-                          <div className="pointer-events-none absolute inset-2.5">
-                            <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#236836] rounded-tl-md" />
-                            <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#236836] rounded-tr-md" />
-                            <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#236836] rounded-bl-md" />
-                            <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#236836] rounded-br-md" />
-                          </div>
+                            );
+                          })}
                         </div>
+                      </div>
 
-                        {/* Extracted Nutrition Result Card */}
-                        <div className="bg-white rounded-2xl p-2.5 border border-[#ECEAE3] shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2">
-                          <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <div className="text-[11px] font-bold text-[#192019] leading-snug">
-                                {currentScan.itemName}
-                              </div>
-                              <div className="text-[8.5px] text-[#5C665C] mt-0.5">
-                                Instant macro extraction ready to save
-                              </div>
-                            </div>
-                            <span className="text-[10.5px] font-bold text-[#1B5E32] tabular-nums shrink-0">
-                              {currentScan.kcal}
-                            </span>
+                      {/* Floating Pill Bottom Navigation Bar (Matching Hero & Planner Mobiles) */}
+                      <div className="absolute inset-x-2 bottom-2 z-10">
+                        <div className="bg-white/95 backdrop-blur-md rounded-full px-1 py-1 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
+                          <div className="flex flex-col items-center justify-center py-1 rounded-full bg-[#E8F3EB] text-[#1B5E32]">
+                            <Home className="w-3.5 h-3.5" />
+                            <span className="text-[7px] font-semibold mt-0.5">Home</span>
                           </div>
-
-                          <div className="grid grid-cols-4 gap-1 text-center">
-                            <div className="bg-[#F4F7FC] border border-[#E3EAF6] rounded-lg py-1">
-                              <div className="text-[7px] text-[#3B4454]">Protein</div>
-                              <div className="text-[9.5px] font-bold tabular-nums">{currentScan.protein}</div>
-                            </div>
-                            <div className="bg-[#FCF7F0] border border-[#F5E8D6] rounded-lg py-1">
-                              <div className="text-[7px] text-[#4D3F30]">Carbs</div>
-                              <div className="text-[9.5px] font-bold tabular-nums">{currentScan.carbs}</div>
-                            </div>
-                            <div className="bg-[#FCF4F4] border border-[#F5DFDF] rounded-lg py-1">
-                              <div className="text-[7px] text-[#523737]">Fat</div>
-                              <div className="text-[9.5px] font-bold tabular-nums">{currentScan.fat}</div>
-                            </div>
-                            <div className="bg-[#F2F7F2] border border-[#E2ECE2] rounded-lg py-1">
-                              <div className="text-[7px] text-[#2E4231]">Fiber</div>
-                              <div className="text-[9.5px] font-bold tabular-nums">{currentScan.fiber}</div>
-                            </div>
+                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
+                            <Calendar className="w-3.5 h-3.5" />
+                            <span className="text-[7px] font-medium mt-0.5">Planner</span>
                           </div>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setScanLogged((prev) => ({
-                                ...prev,
-                                [activeScanMode]: !prev[activeScanMode],
-                              }))
-                            }
-                            className={`w-full py-1.5 rounded-xl text-[10px] font-semibold transition-all flex items-center justify-center gap-1.5 ${
-                              scanLogged[activeScanMode]
-                                ? "bg-[#E8F3EB] text-[#1B5E32] border border-[#C3DFCA]"
-                                : "bg-[#1B5E32] text-white hover:bg-[#164D29]"
-                            }`}
-                          >
-                            {scanLogged[activeScanMode] ? (
-                              <>
-                                <Check className="w-3 h-3" />
-                                <span>Added to Food Diary</span>
-                              </>
-                            ) : (
-                              <>
-                                <Plus className="w-3 h-3" />
-                                <span>Add to Food Diary</span>
-                              </>
-                            )}
-                          </button>
+                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
+                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <circle cx="14" cy="4" r="1.75" />
+                              <path d="M10 21l2-5 3 2v4" />
+                              <path d="M6 15l3-3 3 1 3-3 3 1" />
+                              <path d="M9 12l2-3 4 1" />
+                            </svg>
+                            <span className="text-[7px] font-medium mt-0.5">Activity</span>
+                          </div>
+                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
+                            <BarChart2 className="w-3.5 h-3.5" />
+                            <span className="text-[7px] font-medium mt-0.5">Progress</span>
+                          </div>
+                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
+                            <User className="w-3.5 h-3.5" />
+                            <span className="text-[7px] font-medium mt-0.5">Profile</span>
+                          </div>
                         </div>
                       </div>
                     </div>
