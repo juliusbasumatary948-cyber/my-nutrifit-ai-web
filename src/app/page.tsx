@@ -1,7 +1,14 @@
+import { pageMetadata } from "./page-metadata";
 import Hero from "../components/Hero";
 import BentoGrid from "../components/BentoGrid";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+
+export const metadata = pageMetadata(
+  "/",
+  "MyNutriFitAI — Meal planning and movement",
+  "Explore meal planning, food logging and everyday movement with MyNutriFitAI.",
+);
 
 export default function Home() {
   return (
