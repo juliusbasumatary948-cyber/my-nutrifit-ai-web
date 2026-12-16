@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../page-metadata";
 import LegalDocument from "../../components/LegalDocument";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy & Health Data Governance — My NutriFit Ai",
-  description:
-    "Official legally binding Privacy Policy for My NutriFit Ai. Disclosures on Apple HealthKit, Google Health Connect, MuscleWiki, and permanent 1-click account deletion.",
-};
+export const metadata = pageMetadata(
+  "/privacy",
+  "Privacy Policy | MyNutriFitAI",
+  "Read how MyNutriFitAI handles personal information and health data, and learn about your account and privacy options.",
+);
 
 export default function PrivacyPage() {
   return <LegalDocument initialTab="privacy" />;

@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../page-metadata";
 import SupportPage from "../../components/SupportPage";
 
-export const metadata: Metadata = {
-  title: "Help & Support — My NutriFit Ai",
-  description:
-    "Official help center and concierge support for the My NutriFit Ai mobile app. Guides for Apple HealthKit, Health Connect, low-FODMAP protocols, and direct inquiry submission.",
-};
+export const metadata = pageMetadata(
+  "/support",
+  "Help & Support | MyNutriFitAI",
+  "Find answers about health data syncing, nutrition targets and workouts, or contact MyNutriFitAI support.",
+);
 
 export default function SupportRoute() {
   return <SupportPage />;

@@ -19,9 +19,6 @@ export const metadata: Metadata = {
   title: "MyNutriFitAI — Meal planning and movement",
   description:
     "Explore meal planning, food logging and everyday movement with MyNutriFitAI.",
-  alternates: {
-    canonical: "/",
-  },
   keywords: [
     "My NutriFit Ai",
     "personalized nutrition",
@@ -34,22 +31,6 @@ export const metadata: Metadata = {
   icons: {
     icon: "/app-icon.jpg",
     apple: "/app-icon.jpg",
-  },
-  openGraph: {
-    title: "MyNutriFitAI — Meal planning and movement",
-    description: "Explore the MyNutriFitAI meal planner and activity preview.",
-    url: "https://mynutrifitai.com",
-    siteName: "My NutriFit Ai",
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: "/app-icon.jpg",
-        width: 512,
-        height: 512,
-        alt: "My NutriFit Ai",
-      },
-    ],
   },
 };
 
