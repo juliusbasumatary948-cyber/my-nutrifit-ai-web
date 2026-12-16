@@ -36,7 +36,7 @@ export default function LegalModal({ type, onClose }: LegalModalProps) {
           <div className="space-y-4 text-xs sm:text-sm text-[#4A564A] leading-relaxed">
             <div className="flex items-center gap-2 text-forest-800 font-bold uppercase tracking-wider text-xs">
               <ShieldCheck className="w-4 h-4" />
-              <span>My NutriFit Ai Privacy Charter (/privacy)</span>
+              <span>My NutriFit Ai Privacy Charter</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-semibold text-[#192019] tracking-tight">
               Privacy &amp; Data Protection Overview
@@ -65,7 +65,7 @@ export default function LegalModal({ type, onClose }: LegalModalProps) {
           <div className="space-y-4 text-xs sm:text-sm text-[#4A564A] leading-relaxed">
             <div className="flex items-center gap-2 text-forest-800 font-bold uppercase tracking-wider text-xs">
               <FileText className="w-4 h-4" />
-              <span>Terms of Service (/terms)</span>
+              <span>Terms of Service</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-semibold text-[#192019] tracking-tight">
               Agreement &amp; Clinical Boundaries
@@ -76,7 +76,7 @@ export default function LegalModal({ type, onClose }: LegalModalProps) {
             <div className="space-y-3 pt-2">
               <h4 className="font-semibold text-base text-[#192019]">1. Educational and Informational Nature</h4>
               <p>
-                My NutriFit Ai assists individuals with lifestyle habits, meal composition, and exercise form powered by verified databases (including the MuscleWiki library and Monash FODMAP literature). It does not prescribe medications, calculate clinical insulin doses for acute type 1 diabetes, or replace licensed physician care.
+                My NutriFit Ai assists individuals with lifestyle habits, meal composition, and exercise form powered by verified references (including exercise biomechanics guides and Monash FODMAP literature). It does not prescribe medications, calculate clinical insulin doses for acute type 1 diabetes, or replace licensed physician care.
               </p>
               <h4 className="font-semibold text-base text-[#192019]">2. Member Conduct &amp; Accuracy</h4>
               <p>
@@ -90,7 +90,7 @@ export default function LegalModal({ type, onClose }: LegalModalProps) {
           <div className="space-y-4 text-xs sm:text-sm text-[#4A564A] leading-relaxed">
             <div className="flex items-center gap-2 text-forest-800 font-bold uppercase tracking-wider text-xs">
               <LifeBuoy className="w-4 h-4" />
-              <span>Member Concierge &amp; Clinical Support (/support)</span>
+              <span>Member Concierge &amp; Clinical Support</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-semibold text-[#192019] tracking-tight">
               How can we assist your ritual?

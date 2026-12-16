@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import React from "react";
 import InteractiveCanvas from "../components/InteractiveCanvas";
 import Header from "../components/Header";
@@ -5,6 +6,32 @@ import Hero from "../components/Hero";
 import BentoGrid from "../components/BentoGrid";
 import AppDownloadBanner from "../components/AppDownloadBanner";
 import Footer from "../components/Footer";
+
+export const metadata: Metadata = {
+  title: "MyNutriFitAI | Meal Planner & Calorie Tracker",
+  description:
+    "Plan meals, track calories and macros, and log workouts in one app. MyNutriFitAI helps you build a routine around your goals.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "MyNutriFitAI | Meal Planner & Calorie Tracker",
+    description:
+      "Plan meals, track calories and macros, and log workouts in one app. MyNutriFitAI helps you build a routine around your goals.",
+    url: "https://mynutrifitai.com",
+    siteName: "My NutriFit Ai",
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: "/app-icon.jpg",
+        width: 512,
+        height: 512,
+        alt: "My NutriFit Ai",
+      },
+    ],
+  },
+};
 
 export default function Home() {
   return (

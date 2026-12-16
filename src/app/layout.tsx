@@ -13,18 +13,15 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mynutrifitai.com"),
-  title: "My NutriFit Ai — Intelligent Nutrition & Strength Wellness",
+  title: "MyNutriFitAI | Meal Planner & Calorie Tracker",
   description:
-    "A personalized mobile nutrition companion calibrated to your goals. Harmonizing whole food meal planning, macro balance, and MuscleWiki strength routines into one calm daily ritual.",
-  alternates: {
-    canonical: "/",
-  },
+    "Plan meals, track calories and macros, and log workouts in one app. MyNutriFitAI helps you build a routine around your goals.",
   keywords: [
     "My NutriFit Ai",
     "personalized nutrition",
     "macro meal planner",
     "whole food wellness",
-    "MuscleWiki strength exercises",
+    "guided strength exercises",
     "daily wellness ritual",
   ],
   authors: [{ name: "My NutriFit Ai Inc." }],
@@ -33,9 +30,6 @@ export const metadata: Metadata = {
     apple: "/app-icon.jpg",
   },
   openGraph: {
-    title: "My NutriFit Ai — Intelligent Nutrition & Strength Wellness",
-    description: "Meet your personal nutritionist & exercise coach.",
-    url: "https://mynutrifitai.com",
     siteName: "My NutriFit Ai",
     type: "website",
     locale: "en_US",

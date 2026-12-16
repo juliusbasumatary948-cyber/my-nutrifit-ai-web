@@ -51,7 +51,7 @@ export default function LegalDocument({ initialTab = "privacy" }: LegalDocumentP
     { id: "terms-acceptance", label: "1. Acceptance of Terms" },
     { id: "medical-disclaimer", label: "2. Clinical & Medical Disclaimer" },
     { id: "account-security", label: "3. Account Eligibility & Security" },
-    { id: "content-licensing", label: "4. Intellectual Property & MuscleWiki" },
+    { id: "content-licensing", label: "4. Intellectual Property & Exercise Library" },
     { id: "subscription-billing", label: "5. Subscriptions & Billing" },
     { id: "limitation-liability", label: "6. Limitation of Liability" },
     { id: "governing-law", label: "7. Governing Law & Dispute Resolution" },
@@ -199,7 +199,7 @@ export default function LegalDocument({ initialTab = "privacy" }: LegalDocumentP
             <p className="text-sm sm:text-base text-[#4A564A] leading-relaxed max-w-3xl">
               {activeTab === "privacy"
                 ? "A legally binding, human-readable covenant governing personal biometrics, Apple HealthKit telemetry, Google Health Connect integration, and cryptographic data deletion."
-                : "The binding legal agreement setting forth member rights, clinical limitations, MuscleWiki exercise licensing, and acceptable use boundaries for the My NutriFit Ai mobile application."}
+                : "The binding legal agreement setting forth member rights, clinical limitations, exercise content licensing, and acceptable use boundaries for the My NutriFit Ai mobile application."}
             </p>
 
             {/* Summary Highlights */}
@@ -370,7 +370,7 @@ export default function LegalDocument({ initialTab = "privacy" }: LegalDocumentP
                         Workout &amp; Movement History
                       </div>
                       <p className="text-xs text-[#4A564A] leading-relaxed">
-                        Muscle groups trained (via MuscleWiki library), specific exercises performed, sets, repetitions, estimated energy expenditure (active calories burned), and completion timestamps.
+                        Muscle groups trained (via exercise library), specific exercises performed, sets, repetitions, estimated energy expenditure (active calories burned), and completion timestamps.
                       </p>
                     </div>
                   </div>
@@ -450,14 +450,14 @@ export default function LegalDocument({ initialTab = "privacy" }: LegalDocumentP
                     <div className="bg-[#FBF9F5] p-5 rounded-2xl border border-[#E6EAE2] space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-base text-[#192019]">
-                          MuscleWiki API Integration
+                          Exercise &amp; Kinesiology Library Integration
                         </span>
                         <span className="text-[11px] text-[#1B4329] bg-[#E8EFE6] px-2.5 py-0.5 rounded-full font-semibold">
                           Exercise &amp; Kinesiology Library
                         </span>
                       </div>
                       <p className="text-xs text-[#4A564A] leading-relaxed">
-                        My NutriFit Ai queries the MuscleWiki repository to fetch exercise demonstration videos, targeted muscle group illustrations, and execution form cues. <em>No personal identifiers, user biometrics, or member health records are ever sent to MuscleWiki.</em> Queries are static and anonymous.
+                        My NutriFit Ai queries its exercise repository to fetch exercise demonstration videos, targeted muscle group illustrations, and execution form cues. <em>No personal identifiers, user biometrics, or member health records are ever sent to third-party exercise repositories.</em> Queries are static and anonymous.
                       </p>
                     </div>
 
@@ -689,17 +689,17 @@ export default function LegalDocument({ initialTab = "privacy" }: LegalDocumentP
                   </p>
                 </section>
 
-                {/* SECTION 4: MuscleWiki & Content Licensing */}
+                {/* SECTION 4: Exercise Library & Content Licensing */}
                 <section id="content-licensing" className="legal-section bg-white rounded-3xl p-6 sm:p-10 border border-[#E6EAE2] shadow-sm space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-[#1B4329] uppercase tracking-wider">
                     <Layers className="w-4 h-4 text-[#1B4329]" />
                     <span>Section 4</span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-semibold text-[#192019] tracking-tight">
-                    4. Intellectual Property &amp; MuscleWiki Library Licensing
+                    4. Intellectual Property &amp; Exercise Library Licensing
                   </h2>
                   <p className="text-sm text-[#4A564A] leading-relaxed">
-                    All software, design elements, editorial text, algorithms, and branding within My NutriFit Ai are the proprietary property of My NutriFit Ai Health Technologies, Inc. Exercise demonstration videos, muscle maps, and movement kinesiology cues are licensed under agreements with MuscleWiki. You may not scrape, copy, modify, distribute, or reverse-engineer any portion of the App.
+                    All software, design elements, editorial text, algorithms, and branding within My NutriFit Ai are the proprietary property of My NutriFit Ai Health Technologies, Inc. Exercise demonstration videos, muscle maps, and movement kinesiology cues remain subject to their respective content licensing agreements. You may not scrape, copy, modify, distribute, or reverse-engineer any portion of the App.
                   </p>
                 </section>
 

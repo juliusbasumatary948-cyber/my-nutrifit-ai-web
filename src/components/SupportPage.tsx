@@ -66,12 +66,12 @@ const faqList: FAQItem[] = [
     tags: ["delete", "account", "privacy", "data deletion", "gdpr", "purge", "erase"],
   },
   {
-    id: "musclewiki-workouts",
+    id: "guided-workouts",
     category: "workouts",
-    question: "How does AI Fitness & Workout Guidance powered by MuscleWiki work?",
+    question: "How does AI Fitness & Workout Guidance work?",
     answer:
-      "My NutriFit Ai integrates the official MuscleWiki exercise library to provide step-by-step form mechanics, video demonstrations, and anatomical target maps. The app recommends specific compound movements (e.g., Romanian Deadlifts, Bulgarian Split Squats, Neutral Rows) tailored to your workout schedule to build lean strength and support healthy body composition.",
-    tags: ["musclewiki", "workouts", "strength", "exercises", "hypertrophy", "training", "fitness"],
+      "My NutriFit Ai provides an exercise library with step-by-step form mechanics, video demonstrations, and anatomical target maps. The app recommends specific compound movements (e.g., Romanian Deadlifts, Bulgarian Split Squats, Neutral Rows) tailored to your workout schedule to build lean strength and support healthy body composition.",
+    tags: ["workouts", "strength", "exercises", "hypertrophy", "training", "fitness"],
   },
   {
     id: "data-export",
@@ -146,11 +146,11 @@ export default function SupportPage() {
 
           {/* Quick Legal and Home navigation */}
           <div className="flex items-center gap-4 text-xs font-medium text-[#4A564A]">
-            <Link href="/privacy" className="hover:text-[#1B4329] transition-colors hidden sm:inline">
+            <Link href="/privacy-policy" className="hover:text-[#1B4329] transition-colors hidden sm:inline">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-[#1B4329] transition-colors hidden sm:inline">
-              Terms of Service
+            <Link href="/terms-and-conditions" className="hover:text-[#1B4329] transition-colors hidden sm:inline">
+              Terms &amp; Conditions
             </Link>
             <a
               href="mailto:support@mynutrifitai.com"
@@ -212,7 +212,7 @@ export default function SupportPage() {
                 { id: "all", label: "All Topics" },
                 { id: "sync", label: "Apple Health & Sync" },
                 { id: "nutrition", label: "Nutrition & FODMAP" },
-                { id: "workouts", label: "MuscleWiki Workouts" },
+                { id: "workouts", label: "Workouts & Form" },
                 { id: "privacy", label: "Account & Privacy" },
               ].map((pill) => (
                 <button
@@ -486,7 +486,7 @@ export default function SupportPage() {
                       >
                         <option value="HealthKit / Health Connect Sync">Apple Health / Health Connect Sync</option>
                         <option value="Meal Planning & FODMAP Protocol">Meal Planning &amp; FODMAP Protocol</option>
-                        <option value="MuscleWiki & Workouts">MuscleWiki Strength &amp; Workouts</option>
+                        <option value="Strength & Workouts">Strength &amp; Workouts</option>
                         <option value="Account & Data Deletion">Account Security &amp; Data Deletion</option>
                         <option value="Subscription & Billing">Subscription &amp; In-App Billing</option>
                         <option value="General Inquiry">Other Inquiry</option>
@@ -599,11 +599,11 @@ export default function SupportPage() {
             <Link href="/" className="hover:text-[#1B4329] transition-colors">
               My NutriFit Ai Home
             </Link>
-            <Link href="/privacy" className="hover:text-[#1B4329] transition-colors">
+            <Link href="/privacy-policy" className="hover:text-[#1B4329] transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-[#1B4329] transition-colors">
-              Terms of Service
+            <Link href="/terms-and-conditions" className="hover:text-[#1B4329] transition-colors">
+              Terms &amp; Conditions
             </Link>
             <a href="mailto:support@mynutrifitai.com" className="hover:text-[#1B4329] transition-colors">
               support@mynutrifitai.com

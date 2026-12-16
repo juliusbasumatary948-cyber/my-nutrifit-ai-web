@@ -12,53 +12,71 @@ export default function Footer() {
       <footer className="bg-[#F7F5F0] border-t border-[#E6EAE2] pt-12 pb-10 text-[#192019]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          {/* Legal & Support Links Column */}
-          <div className="flex flex-col items-start gap-3 pb-8 border-b border-[#E6EAE2]">
-            <div className="text-xs font-semibold uppercase tracking-wider text-forest-800">
-              Legal &amp; Support
+          {/* Legal & Privacy + Existing Support Links */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pb-8 border-b border-[#E6EAE2]">
+            <div className="flex flex-col items-start gap-3">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-forest-800">
+                Legal &amp; Privacy
+              </h2>
+              <ul className="flex flex-col items-start gap-2 text-xs text-[#4A564A]">
+                <li>
+                  <Link
+                    href="/privacy-policy"
+                    className="hover:text-forest-800 transition-colors font-medium"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/terms-and-conditions"
+                    className="hover:text-forest-800 transition-colors font-medium"
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/privacy-policy#medical-disclaimer"
+                    className="hover:text-forest-800 transition-colors font-medium"
+                  >
+                    Medical Disclaimer
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/privacy-policy#cookies-and-technologies"
+                    className="hover:text-forest-800 transition-colors font-medium"
+                  >
+                    Cookie Policy
+                  </Link>
+                </li>
+              </ul>
             </div>
-            <ul className="flex flex-col items-start gap-2 text-xs text-[#4A564A]">
-              <li>
-                <Link
-                  href="/shop"
-                  className="hover:text-forest-800 transition-colors font-medium"
-                >
-                  Shop (/shop)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy"
-                  className="hover:text-forest-800 transition-colors font-medium"
-                >
-                  Privacy Policy (/privacy)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="hover:text-forest-800 transition-colors font-medium"
-                >
-                  Terms of Service (/terms)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/support"
-                  className="hover:text-forest-800 transition-colors font-medium"
-                >
-                  Help &amp; Support (/support)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/support#contact"
-                  className="hover:text-forest-800 transition-colors font-medium"
-                >
-                  Contact Team
-                </Link>
-              </li>
-            </ul>
+
+            <div className="flex flex-col items-start gap-3">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-forest-800">
+                Support
+              </h2>
+              <ul className="flex flex-col items-start gap-2 text-xs text-[#4A564A]">
+                <li>
+                  <Link
+                    href="/support"
+                    className="hover:text-forest-800 transition-colors font-medium"
+                  >
+                    Help &amp; Support
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/support#contact"
+                    className="hover:text-forest-800 transition-colors font-medium"
+                  >
+                    Contact Team
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Medical Disclaimer Callout (Mandatory & Grounded) */}

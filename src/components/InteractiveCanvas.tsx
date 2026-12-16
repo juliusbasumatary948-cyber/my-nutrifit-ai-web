@@ -29,7 +29,7 @@ export default function InteractiveCanvas() {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let dots: GridDot[] = [];
 
     let targetX = -9999;
@@ -40,12 +40,13 @@ export default function InteractiveCanvas() {
     let prevY = -9999;
     let speed = 0;
     let pointerActive = false;
+    let auraVisible = false;
     let rafId: number | null = null;
 
     const buildGrid = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -76,48 +77,66 @@ export default function InteractiveCanvas() {
     const drawStatic = () => {
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = "rgba(27, 67, 41, 0.085)";
+      ctx.beginPath();
       for (let i = 0; i < dots.length; i++) {
         const d = dots[i];
-        ctx.beginPath();
+        ctx.moveTo(d.baseX + 1.05, d.baseY);
         ctx.arc(d.baseX, d.baseY, 1.05, 0, Math.PI * 2);
-        ctx.fill();
       }
+      ctx.fill();
     };
 
     const updateAura = (active: boolean, x: number, y: number) => {
       const aura = auraRef.current;
       if (!aura) return;
       if (!active || x < -500 || y < -500) {
-        aura.style.opacity = "0";
+        if (auraVisible) {
+          auraVisible = false;
+          aura.style.opacity = "0";
+        }
         return;
       }
-      aura.style.opacity = "1";
-      aura.style.background = `radial-gradient(520px circle at ${x.toFixed(
-        1
-      )}px ${y.toFixed(
-        1
-      )}px, rgba(195, 217, 192, 0.28), rgba(232, 239, 230, 0.10) 45%, transparent 72%)`;
+      if (!auraVisible) {
+        auraVisible = true;
+        aura.style.opacity = "1";
+      }
+      aura.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     };
 
     const renderFrame = () => {
       rafId = null;
 
+      let pointerSettling = false;
       if (pointerActive) {
         if (smoothX < -500) {
           smoothX = targetX;
           smoothY = targetY;
           prevX = targetX;
           prevY = targetY;
+          pointerSettling = true;
         } else {
-          smoothX += (targetX - smoothX) * 0.14;
-          smoothY += (targetY - smoothY) * 0.14;
+          const dxPointer = targetX - smoothX;
+          const dyPointer = targetY - smoothY;
+          smoothX += dxPointer * 0.16;
+          smoothY += dyPointer * 0.16;
+          if (Math.abs(dxPointer) > 0.2 || Math.abs(dyPointer) > 0.2) {
+            pointerSettling = true;
+          }
         }
         const instantSpeed = Math.hypot(targetX - prevX, targetY - prevY);
-        speed = speed * 0.85 + Math.min(instantSpeed, 48) * 0.15;
+        speed = speed * 0.82 + Math.min(instantSpeed, 48) * 0.18;
+        if (speed > 0.15) {
+          pointerSettling = true;
+        } else {
+          speed = 0;
+        }
         prevX = targetX;
         prevY = targetY;
+      } else if (speed > 0.15) {
+        speed *= 0.82;
+        pointerSettling = true;
       } else {
-        speed *= 0.85;
+        speed = 0;
       }
 
       updateAura(pointerActive, smoothX, smoothY);
@@ -127,7 +146,12 @@ export default function InteractiveCanvas() {
 
       ctx.clearRect(0, 0, width, height);
 
-      let anyMoving = pointerActive;
+      let anyMoving = pointerSettling;
+      const activeDots: GridDot[] = [];
+
+      // Single batched path for all stationary ambient dots
+      ctx.fillStyle = "rgba(27, 67, 41, 0.085)";
+      ctx.beginPath();
 
       for (let i = 0; i < dots.length; i++) {
         const dot = dots[i];
@@ -152,28 +176,41 @@ export default function InteractiveCanvas() {
           }
         }
 
-        dot.ox += (goalOx - dot.ox) * 0.18;
-        dot.oy += (goalOy - dot.oy) * 0.18;
-        dot.intensity += (goalIntensity - dot.intensity) * 0.16;
+        const oxDiff = goalOx - dot.ox;
+        const oyDiff = goalOy - dot.oy;
+        const intDiff = goalIntensity - dot.intensity;
 
-        if (
-          Math.abs(dot.ox) > 0.04 ||
-          Math.abs(dot.oy) > 0.04 ||
-          dot.intensity > 0.01
-        ) {
+        if (Math.abs(oxDiff) > 0.03 || Math.abs(oyDiff) > 0.03 || Math.abs(intDiff) > 0.005) {
+          dot.ox += oxDiff * 0.18;
+          dot.oy += oyDiff * 0.18;
+          dot.intensity += intDiff * 0.16;
           anyMoving = true;
         } else {
+          dot.ox = goalOx;
+          dot.oy = goalOy;
+          dot.intensity = goalIntensity;
+        }
+
+        if (Math.abs(dot.ox) <= 0.03 && Math.abs(dot.oy) <= 0.03 && dot.intensity <= 0.01) {
           dot.ox = 0;
           dot.oy = 0;
           dot.intensity = 0;
+          ctx.moveTo(dot.baseX + 1.05, dot.baseY);
+          ctx.arc(dot.baseX, dot.baseY, 1.05, 0, Math.PI * 2);
+        } else {
+          activeDots.push(dot);
         }
+      }
 
+      ctx.fill();
+
+      // Render only the active displaced/highlighted dots near the pointer
+      for (let i = 0; i < activeDots.length; i++) {
+        const dot = activeDots[i];
         const x = dot.baseX + dot.ox;
         const y = dot.baseY + dot.oy;
         const dotRadius = 1.05 + dot.intensity * 1.55;
         const alpha = 0.085 + dot.intensity * 0.52;
-
-        // Smooth blend between forest-800 (#1B4329 -> 27,67,41) and forest-700 (#236836 -> 35,104,54)
         const r = Math.round(27 + dot.intensity * 8);
         const g = Math.round(67 + dot.intensity * 37);
         const b = Math.round(41 + dot.intensity * 13);
@@ -240,10 +277,14 @@ export default function InteractiveCanvas() {
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Layer 1: Warm Botanical Sunlight Aura */}
+      {/* Layer 1: Warm Botanical Sunlight Aura (GPU-composited via translate3d) */}
       <div
         ref={auraRef}
-        className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-out"
+        className="absolute top-0 left-0 w-[680px] h-[680px] -ml-[340px] -mt-[340px] opacity-0 transition-opacity duration-500 ease-out will-change-transform pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(195, 217, 192, 0.28), rgba(232, 239, 230, 0.10) 55%, transparent 100%)",
+        }}
       />
       {/* Layer 2: 28px Magnetic Dot Matrix */}
       <canvas ref={canvasRef} className="block w-full h-full" />

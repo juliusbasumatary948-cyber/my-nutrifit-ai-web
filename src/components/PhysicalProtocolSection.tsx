@@ -20,7 +20,7 @@ export default function PhysicalProtocolSection() {
         { time: "07:30", label: "Hydration & Mineral Salt", detail: "500ml room temp water + trace electrolytes" },
         { time: "08:15", label: "Whole-Food Breakfast", detail: "Avocado, soft poached egg on sprouted bread" },
         { time: "13:30", label: "Balanced Midday Lunch", detail: "Wild Alaskan salmon, quinoa & steamed greens" },
-        { time: "17:00", label: "MuscleWiki Core Studio", detail: "Ab roller rollouts (3x10) + 12m jump rope intervals" },
+        { time: "17:00", label: "Core & Movement Studio", detail: "Ab roller rollouts (3x10) + 12m jump rope intervals" },
         { time: "20:30", label: "Evening Recovery Check-In", detail: "Chamomile & magnesium relaxation" },
       ],
     },
@@ -75,7 +75,7 @@ export default function PhysicalProtocolSection() {
           </h2>
 
           <p className="text-base text-[#4A564A] leading-relaxed font-normal">
-            Good nutrition shouldn't live inside a spreadsheet. My NutriFit Ai organizes your daily goals, whole foods, hydration, and MuscleWiki routines into a clear physical routine.
+            Good nutrition shouldn't live inside a spreadsheet. My NutriFit Ai organizes your daily goals, whole foods, hydration, and guided strength routines into a clear physical routine.
           </p>
 
           {/* Interactive Protocol Toggle Buttons */}
@@ -225,7 +225,7 @@ export default function PhysicalProtocolSection() {
                 </div>
               </div>
 
-              {/* Item 2: The Ab Wheel & Jump Rope (MuscleWiki Kinetics) */}
+              {/* Item 2: The Ab Wheel & Jump Rope (Movement Kinetics) */}
               <div className="p-4 rounded-2xl bg-white/85 backdrop-blur-sm border border-[#E6EAE2] hover:border-[#C3D9C0] transition-colors flex items-start gap-4">
                 <div className="w-10 h-10 rounded-xl bg-[#E8EFE6] text-forest-800 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <Dumbbell className="w-5 h-5 text-forest-800" />
@@ -235,7 +235,7 @@ export default function PhysicalProtocolSection() {
                     2. Targeted Movement &amp; Strength Conditioning
                   </h4>
                   <p className="text-xs text-[#4A564A] leading-relaxed">
-                    Guided by MuscleWiki form biomechanics. Brief, focused resistance sessions (core rollouts, squats, rows) build lean strength and elevate daily energy expenditure.
+                    Guided by structured form biomechanics. Brief, focused resistance sessions (core rollouts, squats, rows) build lean strength and elevate daily energy expenditure.
                   </p>
                 </div>
               </div>

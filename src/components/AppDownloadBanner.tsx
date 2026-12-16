@@ -2,15 +2,14 @@
 
 import React from "react";
 import Image from "next/image";
-import { Star, ShieldCheck } from "lucide-react";
 
 export default function AppDownloadBanner() {
 
   return (
     <section id="download" className="py-20 md:py-28 bg-[#1B4329] text-[#FBF9F5] relative overflow-hidden">
       {/* Botanical organic watermark texture */}
-      <div className="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-forest-700/20 blur-3xl pointer-events-none" />
-      <div className="absolute -left-20 -top-20 w-96 h-96 rounded-full bg-[#236836]/30 blur-3xl pointer-events-none" />
+      <div className="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(35,104,54,0.28)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute -left-20 -top-20 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(35,104,54,0.34)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-3xl mx-auto text-center space-y-6">
@@ -93,18 +92,6 @@ export default function AppDownloadBanner() {
                 </div>
               </div>
             </a>
-          </div>
-
-          {/* Security & Verification Note */}
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-6 text-xs text-white/70">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#C3D9C0]" />
-              No credit card required for 14-day preview
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Star className="w-4 h-4 fill-[#C3D9C0] text-[#C3D9C0]" />
-              4.9 ★ Rating across 12,400+ members
-            </span>
           </div>
 
         </div>

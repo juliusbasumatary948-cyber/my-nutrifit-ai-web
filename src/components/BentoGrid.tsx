@@ -36,46 +36,46 @@ const scanModes: {
   fiber: string;
   tags: string[];
 }[] = [
-  {
-    key: "food",
-    title: "Scan Food",
-    shortLabel: "Food",
-    detectedLabel: "Plate Identified",
-    itemName: "Avocado, Eggs & Artisan Sourdough",
-    kcal: "665 kcal",
-    protein: "35g",
-    carbs: "42g",
-    fat: "38g",
-    fiber: "12g",
-    tags: ["Avocado", "Boiled Eggs", "Sourdough"],
-  },
-  {
-    key: "barcode",
-    title: "Scan Barcode",
-    shortLabel: "Barcode",
-    detectedLabel: "Barcode Matched",
-    itemName: "Organic Greek Yogurt (170g)",
-    kcal: "130 kcal",
-    protein: "18g",
-    carbs: "6g",
-    fat: "3.5g",
-    fiber: "0g",
-    tags: ["UPC 049000028911", "170g Serving"],
-  },
-  {
-    key: "nutrition",
-    title: "Scan Nutrition",
-    shortLabel: "Nutrition",
-    detectedLabel: "Label Extracted",
-    itemName: "Sprouted Oat & Seed Mix (40g)",
-    kcal: "160 kcal",
-    protein: "12g",
-    carbs: "18g",
-    fat: "4g",
-    fiber: "5g",
-    tags: ["Per 40g Serving", "Verified Panel"],
-  },
-];
+    {
+      key: "food",
+      title: "Scan Food",
+      shortLabel: "Food",
+      detectedLabel: "Plate Identified",
+      itemName: "Avocado, Eggs & Artisan Sourdough",
+      kcal: "665 kcal",
+      protein: "35g",
+      carbs: "42g",
+      fat: "38g",
+      fiber: "12g",
+      tags: ["Avocado", "Boiled Eggs", "Sourdough"],
+    },
+    {
+      key: "barcode",
+      title: "Scan Barcode",
+      shortLabel: "Barcode",
+      detectedLabel: "Barcode Matched",
+      itemName: "Organic Greek Yogurt (170g)",
+      kcal: "130 kcal",
+      protein: "18g",
+      carbs: "6g",
+      fat: "3.5g",
+      fiber: "0g",
+      tags: ["UPC 049000028911", "170g Serving"],
+    },
+    {
+      key: "nutrition",
+      title: "Scan Nutrition",
+      shortLabel: "Nutrition",
+      detectedLabel: "Label Extracted",
+      itemName: "Sprouted Oat & Seed Mix (40g)",
+      kcal: "160 kcal",
+      protein: "12g",
+      carbs: "18g",
+      fat: "4g",
+      fiber: "5g",
+      tags: ["Per 40g Serving", "Verified Panel"],
+    },
+  ];
 
 type GoalKey =
   | "weight-loss"
@@ -115,199 +115,199 @@ const goalPlans: {
   fiberTarget: string;
   meals: PlannerMeal[];
 }[] = [
-  {
-    key: "weight-loss",
-    label: "Weight Loss",
-    kcalTarget: "2,705",
-    proteinTarget: "146g",
-    carbsTarget: "361g",
-    fatTarget: "75g",
-    fiberTarget: "38g",
-    meals: [
-      {
-        slot: "Breakfast",
-        kcal: "676 kcal",
-        dish: "Steamed Idli with Vegetable Sambar",
-        macros: "37g P · 90g C · 19g F",
-        image: "/meal-breakfast.jpg",
-      },
-      {
-        slot: "Lunch",
-        kcal: "947 kcal",
-        dish: "Chana Dal with Jeera Brown Rice & Bhindi",
-        macros: "51g P · 126g C · 26g F",
-        image: "/meal-lunch.jpg",
-      },
-      {
-        slot: "Dinner",
-        kcal: "811 kcal",
-        dish: "Vegetable Dal Khichdi with Roasted Papad",
-        macros: "43g P · 109g C · 22g F",
-        image: "/meal-dinner.jpg",
-      },
-    ],
-  },
-  {
-    key: "muscle-gain",
-    label: "Muscle Gain",
-    kcalTarget: "2,580",
-    proteinTarget: "185g",
-    carbsTarget: "284g",
-    fatTarget: "75g",
-    fiberTarget: "36g",
-    meals: [
-      {
-        slot: "Breakfast",
-        kcal: "740 kcal",
-        dish: "High-Protein Paneer Chilla & Mint Chutney",
-        macros: "44g P · 78g C · 24g F",
-        image: "/meal-breakfast.jpg",
-      },
-      {
-        slot: "Lunch",
-        kcal: "980 kcal",
-        dish: "Grilled Chicken Breast, Brown Rice & Stir-Fry Greens",
-        macros: "62g P · 112g C · 26g F",
-        image: "/meal-lunch.jpg",
-      },
-      {
-        slot: "Dinner",
-        kcal: "860 kcal",
-        dish: "Wild Salmon Bowl with Roasted Sweet Potato",
-        macros: "52g P · 94g C · 25g F",
-        image: "/meal-dinner.jpg",
-      },
-    ],
-  },
-  {
-    key: "weight-gain",
-    label: "Weight Gain",
-    kcalTarget: "2,780",
-    proteinTarget: "152g",
-    carbsTarget: "338g",
-    fatTarget: "98g",
-    fiberTarget: "40g",
-    meals: [
-      {
-        slot: "Breakfast",
-        kcal: "820 kcal",
-        dish: "Oatmeal Berry Platter with Chia & Almond Butter",
-        macros: "34g P · 108g C · 28g F",
-        image: "/meal-breakfast.jpg",
-      },
-      {
-        slot: "Lunch",
-        kcal: "1,040 kcal",
-        dish: "Rajma Masala with Jeera Rice & Avocado Salad",
-        macros: "46g P · 138g C · 32g F",
-        image: "/meal-lunch.jpg",
-      },
-      {
-        slot: "Dinner",
-        kcal: "920 kcal",
-        dish: "Avocado, Soft Eggs & Whole-Grain Sourdough",
-        macros: "42g P · 92g C · 38g F",
-        image: "/meal-dinner.jpg",
-      },
-    ],
-  },
-  {
-    key: "healthy-eating",
-    label: "Healthy Eating",
-    kcalTarget: "2,050",
-    proteinTarget: "120g",
-    carbsTarget: "240g",
-    fatTarget: "66g",
-    fiberTarget: "35g",
-    meals: [
-      {
-        slot: "Breakfast",
-        kcal: "580 kcal",
-        dish: "Fresh Dragon Fruit, Blueberries & Citrus Bowl",
-        macros: "24g P · 82g C · 14g F",
-        image: "/meal-breakfast.jpg",
-      },
-      {
-        slot: "Lunch",
-        kcal: "780 kcal",
-        dish: "Seasonal Melon, Green Grapes & Walnut Platter",
-        macros: "36g P · 94g C · 24g F",
-        image: "/meal-lunch.jpg",
-      },
-      {
-        slot: "Dinner",
-        kcal: "690 kcal",
-        dish: "Poached Eggs, Sliced Avocado & Artisan Toast",
-        macros: "38g P · 64g C · 28g F",
-        image: "/meal-dinner.jpg",
-      },
-    ],
-  },
-  {
-    key: "maintain-weight",
-    label: "Maintain Weight",
-    kcalTarget: "2,240",
-    proteinTarget: "136g",
-    carbsTarget: "262g",
-    fatTarget: "68g",
-    fiberTarget: "36g",
-    meals: [
-      {
-        slot: "Breakfast",
-        kcal: "640 kcal",
-        dish: "Sprouted Moong Cheela & Tropical Fruit Side",
-        macros: "35g P · 84g C · 18g F",
-        image: "/meal-breakfast.jpg",
-      },
-      {
-        slot: "Lunch",
-        kcal: "860 kcal",
-        dish: "Herb Chicken, Quinoa & Crisp Fruit Medley",
-        macros: "48g P · 106g C · 22g F",
-        image: "/meal-lunch.jpg",
-      },
-      {
-        slot: "Dinner",
-        kcal: "740 kcal",
-        dish: "Soft-Boiled Eggs, Avocado & Cherry Tomato Plate",
-        macros: "40g P · 72g C · 26g F",
-        image: "/meal-dinner.jpg",
-      },
-    ],
-  },
-  {
-    key: "gut-friendly",
-    label: "Gut-Friendly Eating",
-    kcalTarget: "2,000",
-    proteinTarget: "118g",
-    carbsTarget: "242g",
-    fatTarget: "58g",
-    fiberTarget: "32g",
-    meals: [
-      {
-        slot: "Breakfast",
-        kcal: "560 kcal",
-        dish: "Steamed Rice Cakes with Gentle Ginger Broth",
-        macros: "30g P · 82g C · 12g F",
-        image: "/meal-breakfast.jpg",
-      },
-      {
-        slot: "Lunch",
-        kcal: "760 kcal",
-        dish: "Soothing Sous-Vide Poultry, Grapes & Melon Bowl",
-        macros: "44g P · 92g C · 18g F",
-        image: "/meal-lunch.jpg",
-      },
-      {
-        slot: "Dinner",
-        kcal: "680 kcal",
-        dish: "Slow-Fermented Sourdough, Eggs & Ripe Avocado",
-        macros: "36g P · 68g C · 24g F",
-        image: "/meal-dinner.jpg",
-      },
-    ],
-  },
-];
+    {
+      key: "weight-loss",
+      label: "Weight Loss",
+      kcalTarget: "2,705",
+      proteinTarget: "146g",
+      carbsTarget: "361g",
+      fatTarget: "75g",
+      fiberTarget: "38g",
+      meals: [
+        {
+          slot: "Breakfast",
+          kcal: "676 kcal",
+          dish: "Steamed Idli with Vegetable Sambar",
+          macros: "37g P · 90g C · 19g F",
+          image: "/meal-breakfast.jpg",
+        },
+        {
+          slot: "Lunch",
+          kcal: "947 kcal",
+          dish: "Chana Dal with Jeera Brown Rice & Bhindi",
+          macros: "51g P · 126g C · 26g F",
+          image: "/meal-lunch.jpg",
+        },
+        {
+          slot: "Dinner",
+          kcal: "811 kcal",
+          dish: "Vegetable Dal Khichdi with Roasted Papad",
+          macros: "43g P · 109g C · 22g F",
+          image: "/meal-dinner.jpg",
+        },
+      ],
+    },
+    {
+      key: "muscle-gain",
+      label: "Muscle Gain",
+      kcalTarget: "2,580",
+      proteinTarget: "185g",
+      carbsTarget: "284g",
+      fatTarget: "75g",
+      fiberTarget: "36g",
+      meals: [
+        {
+          slot: "Breakfast",
+          kcal: "740 kcal",
+          dish: "High-Protein Paneer Chilla & Mint Chutney",
+          macros: "44g P · 78g C · 24g F",
+          image: "/meal-breakfast.jpg",
+        },
+        {
+          slot: "Lunch",
+          kcal: "980 kcal",
+          dish: "Grilled Chicken Breast, Brown Rice & Stir-Fry Greens",
+          macros: "62g P · 112g C · 26g F",
+          image: "/meal-lunch.jpg",
+        },
+        {
+          slot: "Dinner",
+          kcal: "860 kcal",
+          dish: "Wild Salmon Bowl with Roasted Sweet Potato",
+          macros: "52g P · 94g C · 25g F",
+          image: "/meal-dinner.jpg",
+        },
+      ],
+    },
+    {
+      key: "weight-gain",
+      label: "Weight Gain",
+      kcalTarget: "2,780",
+      proteinTarget: "152g",
+      carbsTarget: "338g",
+      fatTarget: "98g",
+      fiberTarget: "40g",
+      meals: [
+        {
+          slot: "Breakfast",
+          kcal: "820 kcal",
+          dish: "Oatmeal Berry Platter with Chia & Almond Butter",
+          macros: "34g P · 108g C · 28g F",
+          image: "/meal-breakfast.jpg",
+        },
+        {
+          slot: "Lunch",
+          kcal: "1,040 kcal",
+          dish: "Rajma Masala with Jeera Rice & Avocado Salad",
+          macros: "46g P · 138g C · 32g F",
+          image: "/meal-lunch.jpg",
+        },
+        {
+          slot: "Dinner",
+          kcal: "920 kcal",
+          dish: "Avocado, Soft Eggs & Whole-Grain Sourdough",
+          macros: "42g P · 92g C · 38g F",
+          image: "/meal-dinner.jpg",
+        },
+      ],
+    },
+    {
+      key: "healthy-eating",
+      label: "Healthy Eating",
+      kcalTarget: "2,050",
+      proteinTarget: "120g",
+      carbsTarget: "240g",
+      fatTarget: "66g",
+      fiberTarget: "35g",
+      meals: [
+        {
+          slot: "Breakfast",
+          kcal: "580 kcal",
+          dish: "Fresh Dragon Fruit, Blueberries & Citrus Bowl",
+          macros: "24g P · 82g C · 14g F",
+          image: "/meal-breakfast.jpg",
+        },
+        {
+          slot: "Lunch",
+          kcal: "780 kcal",
+          dish: "Seasonal Melon, Green Grapes & Walnut Platter",
+          macros: "36g P · 94g C · 24g F",
+          image: "/meal-lunch.jpg",
+        },
+        {
+          slot: "Dinner",
+          kcal: "690 kcal",
+          dish: "Poached Eggs, Sliced Avocado & Artisan Toast",
+          macros: "38g P · 64g C · 28g F",
+          image: "/meal-dinner.jpg",
+        },
+      ],
+    },
+    {
+      key: "maintain-weight",
+      label: "Maintain Weight",
+      kcalTarget: "2,240",
+      proteinTarget: "136g",
+      carbsTarget: "262g",
+      fatTarget: "68g",
+      fiberTarget: "36g",
+      meals: [
+        {
+          slot: "Breakfast",
+          kcal: "640 kcal",
+          dish: "Sprouted Moong Cheela & Tropical Fruit Side",
+          macros: "35g P · 84g C · 18g F",
+          image: "/meal-breakfast.jpg",
+        },
+        {
+          slot: "Lunch",
+          kcal: "860 kcal",
+          dish: "Herb Chicken, Quinoa & Crisp Fruit Medley",
+          macros: "48g P · 106g C · 22g F",
+          image: "/meal-lunch.jpg",
+        },
+        {
+          slot: "Dinner",
+          kcal: "740 kcal",
+          dish: "Soft-Boiled Eggs, Avocado & Cherry Tomato Plate",
+          macros: "40g P · 72g C · 26g F",
+          image: "/meal-dinner.jpg",
+        },
+      ],
+    },
+    {
+      key: "gut-friendly",
+      label: "Gut-Friendly Eating",
+      kcalTarget: "2,000",
+      proteinTarget: "118g",
+      carbsTarget: "242g",
+      fatTarget: "58g",
+      fiberTarget: "32g",
+      meals: [
+        {
+          slot: "Breakfast",
+          kcal: "560 kcal",
+          dish: "Steamed Rice Cakes with Gentle Ginger Broth",
+          macros: "30g P · 82g C · 12g F",
+          image: "/meal-breakfast.jpg",
+        },
+        {
+          slot: "Lunch",
+          kcal: "760 kcal",
+          dish: "Soothing Sous-Vide Poultry, Grapes & Melon Bowl",
+          macros: "44g P · 92g C · 18g F",
+          image: "/meal-lunch.jpg",
+        },
+        {
+          slot: "Dinner",
+          kcal: "680 kcal",
+          dish: "Slow-Fermented Sourdough, Eggs & Ripe Avocado",
+          macros: "36g P · 68g C · 24g F",
+          image: "/meal-dinner.jpg",
+        },
+      ],
+    },
+  ];
 
 export default function BentoGrid() {
   // Card 1: Active nutrition goal, weekday, and Planner tab selector
@@ -366,7 +366,7 @@ export default function BentoGrid() {
         diffX > 0
           ? (currentIdx + 1) % scanRotationOrder.length
           : (currentIdx - 1 + scanRotationOrder.length) %
-            scanRotationOrder.length;
+          scanRotationOrder.length;
       selectScanMode(scanRotationOrder[nextIdx]);
     }
     touchStartX.current = null;
@@ -379,68 +379,47 @@ export default function BentoGrid() {
     plannerTab === "plan"
       ? `${activeDayObj.title.replace("'s Meals", "'s Plan")}`
       : plannerTab === "previous"
-      ? "Previous Logged Meals"
-      : activeDayObj.title;
+        ? "Previous Logged Meals"
+        : activeDayObj.title;
 
   return (
-    <section id="features" className="py-24 md:py-32 bg-[#F7F5F0]/45 backdrop-blur-[1px] border-b border-[#E6EAE2]/80">
+    <section id="features" className="py-16 md:py-24 bg-[#F7F5F0]/55 border-b border-[#E6EAE2]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Minimal Section Header */}
-        <div className="max-w-2xl mx-auto text-center space-y-3 mb-16">
-          <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#526B4E]">
-            Core Architecture
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#192019] tracking-[-0.02em] leading-[1.15]">
-            Designed for Real Bodies.
-          </h2>
-          <p className="text-base text-[#4A564A] leading-relaxed font-normal">
-            My NutriFit Ai translates daily nutrition needs, caloric goals, and skeletal muscle physiology into meals and workouts you actually enjoy.
-          </p>
-        </div>
 
         {/* Bento Grid Container */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
 
           {/* CARD 1: Your Nutrition & Daily Planner (Span 12 cols) */}
-          <div className="md:col-span-12 bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-all duration-300">
+          <div className="md:col-span-12 bg-white/95 rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-colors duration-200">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-5 flex flex-col justify-center">
+              <div className="lg:col-span-6 flex flex-col justify-center">
                 <h3 className="text-2xl sm:text-3xl font-semibold text-[#192019] tracking-tight leading-tight mb-3">
                   Your Nutrition. Your Goals. Your Plan.
                 </h3>
-                <p className="text-sm sm:text-base text-[#4A564A] leading-relaxed mb-5">
+                <p className="text-sm sm:text-base text-[#4A564A] leading-relaxed mb-6">
                   Get personalized daily meal plans designed around your calorie requirements, nutritional needs, fitness goals, activity levels and food preferences.
                 </p>
 
-                {/* 6 Interactive Goal Selectors */}
-                <p className="text-xs sm:text-sm font-semibold text-[#192019] leading-relaxed">
-                  {goalPlans.map((goal, idx) => (
-                    <React.Fragment key={goal.key}>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedGoal(goal.key)}
-                        className={`text-left transition-colors focus:outline-none ${
-                          selectedGoal === goal.key
-                            ? "text-forest-800 underline decoration-forest-700 underline-offset-4 font-bold"
-                            : "text-[#192019] hover:text-forest-700 font-semibold"
-                        }`}
-                      >
-                        {goal.label}
-                      </button>
-                      {idx < goalPlans.length - 1 && (
-                        <span className="text-[#8EA98A] mx-1.5 font-normal">&middot;</span>
-                      )}
-                    </React.Fragment>
+                {/* 6 Commanding Interactive Goal Pills (No Green Highlight) */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {goalPlans.map((goal) => (
+                    <button
+                      key={goal.key}
+                      type="button"
+                      onClick={() => setSelectedGoal(goal.key)}
+                      className="px-4 py-2 rounded-full text-sm sm:text-[15px] font-semibold tracking-tight bg-[#FBF9F5] text-[#192019] border border-[#E6EAE2] hover:border-[#C8D1C4] hover:bg-[#F2EFE9] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192019]"
+                    >
+                      {goal.label}
+                    </button>
                   ))}
-                </p>
+                </div>
               </div>
 
               {/* Right Side Box: Realistic Mobile Phone Frame with Planner UI */}
-              <div className="lg:col-span-7 flex justify-center lg:justify-end">
+              <div className="lg:col-span-6 flex justify-center lg:justify-end">
                 <div className="relative mx-auto lg:ml-auto lg:mr-0 w-full max-w-[272px] sm:max-w-[292px] select-none">
-                  {/* Soft botanical blur behind phone */}
-                  <div className="absolute -inset-3 bg-gradient-to-tr from-sage/30 via-forest-800/10 to-transparent rounded-[40px] blur-2xl -z-10 pointer-events-none" />
+                  {/* Soft botanical aura behind phone */}
+                  <div className="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(195,217,192,0.34)_0%,rgba(27,67,41,0.08)_45%,transparent_72%)] rounded-[44px] -z-10 pointer-events-none" />
 
                   {/* Outer Dark Phone Bezel */}
                   <div className="relative rounded-[36px] p-2 bg-[#1E221E] shadow-2xl border border-[#C8D1C4]/70">
@@ -478,11 +457,10 @@ export default function BentoGrid() {
                                 key={tab.key}
                                 type="button"
                                 onClick={() => setPlannerTab(tab.key)}
-                                className={`py-1 rounded-full text-[10px] transition-all focus:outline-none ${
-                                  active
+                                className={`py-1 rounded-full text-[10px] transition-all focus:outline-none ${active
                                     ? "bg-[#FBF9F5] text-[#192019] font-semibold border border-[#C3D9C0] shadow-sm"
                                     : "text-[#5C665C] hover:text-[#192019] font-medium"
-                                }`}
+                                  }`}
                               >
                                 {tab.label}
                               </button>
@@ -499,16 +477,14 @@ export default function BentoGrid() {
                                 key={day.date}
                                 type="button"
                                 onClick={() => setSelectedDay(day.date)}
-                                className={`rounded-xl py-1.5 flex flex-col items-center justify-center border transition-all ${
-                                  isActive
+                                className={`rounded-xl py-1.5 flex flex-col items-center justify-center border transition-all ${isActive
                                     ? "bg-[#1B5E32] border-[#1B5E32] text-white shadow-sm"
                                     : "bg-white border-[#E7E6DF] text-[#192019] hover:border-[#C3D9C0]"
-                                }`}
+                                  }`}
                               >
                                 <span
-                                  className={`text-[6.5px] font-semibold uppercase tracking-wide ${
-                                    isActive ? "text-white/85" : "text-[#7A817A]"
-                                  }`}
+                                  className={`text-[6.5px] font-semibold uppercase tracking-wide ${isActive ? "text-white/85" : "text-[#7A817A]"
+                                    }`}
                                 >
                                   {day.label}
                                 </span>
@@ -644,7 +620,7 @@ export default function BentoGrid() {
 
                       {/* Floating Pill Bottom Navigation Bar */}
                       <div className="absolute inset-x-2 bottom-2 z-10">
-                        <div className="bg-white/95 backdrop-blur-md rounded-full px-1 py-1 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
+                        <div className="bg-white/95 rounded-full px-1 py-1 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
                           <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
                             <Home className="w-3.5 h-3.5" />
                             <span className="text-[7px] font-medium mt-0.5">Home</span>
@@ -680,7 +656,7 @@ export default function BentoGrid() {
           </div>
 
           {/* CARD 2: AI Fitness & Workout Guidance */}
-          <div className="md:col-span-12 bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-all duration-300">
+          <div className="md:col-span-12 bg-white/95 rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-colors duration-200">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <h3 className="text-2xl sm:text-3xl font-semibold text-[#192019] tracking-tight leading-tight">
@@ -707,7 +683,7 @@ export default function BentoGrid() {
           </div>
 
           {/* CARD 3: Scan Food, Scan Barcode & Scan Nutrition */}
-          <div className="md:col-span-12 bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-all duration-300">
+          <div className="md:col-span-12 bg-white/95 rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-colors duration-200">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Column: 3 Interactive Scan Modes */}
               <div className="lg:col-span-6 space-y-6">
@@ -728,19 +704,18 @@ export default function BentoGrid() {
                       mode.key === "food"
                         ? Camera
                         : mode.key === "barcode"
-                        ? ScanBarcode
-                        : ScanText;
+                          ? ScanBarcode
+                          : ScanText;
 
                     return (
                       <button
                         key={mode.key}
                         type="button"
                         onClick={() => selectScanMode(mode.key)}
-                        className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-base sm:text-[17px] font-semibold tracking-tight border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 ${
-                          isSelected
+                        className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-base sm:text-[17px] font-semibold tracking-tight border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 ${isSelected
                             ? "bg-forest-800 text-white border-forest-800 shadow-sm"
                             : "bg-[#FBF9F5] text-[#192019] border-[#E6EAE2] hover:border-[#C3D9C0] hover:bg-[#E8EFE6]/60"
-                        }`}
+                          }`}
                       >
                         <Icon className="w-4 h-4 shrink-0" />
                         <span>{mode.title}</span>
@@ -754,7 +729,7 @@ export default function BentoGrid() {
               <div className="lg:col-span-6 flex justify-center lg:justify-end">
                 <div className="relative mx-auto lg:ml-auto lg:mr-0 w-full max-w-[272px] sm:max-w-[292px] select-none">
                   {/* Soft botanical aura */}
-                  <div className="absolute -inset-3 bg-gradient-to-tr from-sage/30 via-forest-800/10 to-transparent rounded-[40px] blur-2xl -z-10 pointer-events-none" />
+                  <div className="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(195,217,192,0.34)_0%,rgba(27,67,41,0.08)_45%,transparent_72%)] rounded-[44px] -z-10 pointer-events-none" />
 
                   {/* Phone Bezel (Matches Hero & Card 1 Mobile Dimensions) */}
                   <div className="relative rounded-[36px] p-2 bg-[#1E221E] shadow-2xl border border-[#C8D1C4]/70">
@@ -789,9 +764,8 @@ export default function BentoGrid() {
                                   type="button"
                                   aria-label={`Show ${modeKey} scanner`}
                                   onClick={() => selectScanMode(modeKey)}
-                                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                                    active ? "w-4 bg-[#1B5E32]" : "w-1.5 bg-[#C8D1C4]"
-                                  }`}
+                                  className={`h-1.5 rounded-full transition-all duration-300 ${active ? "w-4 bg-[#1B5E32]" : "w-1.5 bg-[#C8D1C4]"
+                                    }`}
                                 />
                               );
                             })}
@@ -807,11 +781,10 @@ export default function BentoGrid() {
                                 key={modeKey}
                                 type="button"
                                 onClick={() => selectScanMode(modeKey)}
-                                className={`py-1 rounded-full text-[10.5px] transition-all focus:outline-none ${
-                                  active
+                                className={`py-1 rounded-full text-[10.5px] transition-all focus:outline-none ${active
                                     ? "bg-[#FBF9F5] text-[#192019] font-semibold border border-[#C3D9C0] shadow-sm"
                                     : "text-[#5C665C] hover:text-[#192019] font-medium"
-                                }`}
+                                  }`}
                               >
                                 {mode.shortLabel}
                               </button>
@@ -823,11 +796,10 @@ export default function BentoGrid() {
                       {/* Horizontal Auto-Swiping Carousel Viewport */}
                       <div className="flex-1 overflow-hidden pt-2.5 pb-16">
                         <div
-                          className={`flex h-full ${
-                            animateSlide
+                          className={`flex h-full ${animateSlide
                               ? "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                               : ""
-                          }`}
+                            }`}
                           style={{
                             transform: `translateX(-${slideIndex * 100}%)`,
                           }}
@@ -883,7 +855,7 @@ export default function BentoGrid() {
                                         {slide.tags.map((tag) => (
                                           <span
                                             key={tag}
-                                            className="px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm text-[8px] font-semibold text-[#192019] shadow-sm"
+                                            className="px-2 py-0.5 rounded-full bg-white/95 text-[8px] font-semibold text-[#192019] shadow-sm"
                                           >
                                             {tag}
                                           </span>
@@ -983,11 +955,10 @@ export default function BentoGrid() {
                                         [slideKey]: !prev[slideKey],
                                       }))
                                     }
-                                    className={`w-full py-2 rounded-xl text-[10px] font-semibold transition-all flex items-center justify-center gap-1.5 ${
-                                      scanLogged[slideKey]
+                                    className={`w-full py-2 rounded-xl text-[10px] font-semibold transition-all flex items-center justify-center gap-1.5 ${scanLogged[slideKey]
                                         ? "bg-[#E8F3EB] text-[#1B5E32] border border-[#C3DFCA]"
                                         : "bg-[#1B5E32] text-white hover:bg-[#164D29]"
-                                    }`}
+                                      }`}
                                   >
                                     {scanLogged[slideKey] ? (
                                       <>
@@ -1010,7 +981,7 @@ export default function BentoGrid() {
 
                       {/* Floating Pill Bottom Navigation Bar (Matching Hero & Planner Mobiles) */}
                       <div className="absolute inset-x-2 bottom-2 z-10">
-                        <div className="bg-white/95 backdrop-blur-md rounded-full px-1 py-1 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
+                        <div className="bg-white/95 rounded-full px-1 py-1 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
                           <div className="flex flex-col items-center justify-center py-1 rounded-full bg-[#E8F3EB] text-[#1B5E32]">
                             <Home className="w-3.5 h-3.5" />
                             <span className="text-[7px] font-semibold mt-0.5">Home</span>

@@ -11,9 +11,11 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 16);
+      const next = window.scrollY > 16;
+      setIsScrolled((prev) => (prev === next ? prev : next));
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -24,10 +26,10 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 py-4 transition-colors duration-200 ${
         isScrolled
-          ? "bg-[#FBF9F5]/92 backdrop-blur-md border-b border-[#E6EAE2] shadow-sm py-3.5"
-          : "bg-transparent py-5"
+          ? "bg-[#FBF9F5]/95 border-b border-[#E6EAE2] shadow-sm"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

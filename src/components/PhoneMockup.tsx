@@ -146,8 +146,8 @@ export default function PhoneMockup() {
 
   return (
     <div className="relative mx-auto w-full max-w-[272px] sm:max-w-[292px] select-none">
-      {/* Subtle soft botanical shadow behind device */}
-      <div className="absolute -inset-3 bg-gradient-to-tr from-sage/30 via-forest-800/10 to-transparent rounded-[40px] blur-2xl -z-10 pointer-events-none" />
+      {/* Subtle soft botanical glow behind device */}
+      <div className="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(195,217,192,0.34)_0%,rgba(27,67,41,0.08)_45%,transparent_72%)] rounded-[44px] -z-10 pointer-events-none" />
 
       {/* Outer Phone Frame */}
       <div className="relative rounded-[36px] p-2 bg-[#1E221E] shadow-2xl border border-[#C8D1C4]/70">
@@ -383,7 +383,7 @@ export default function PhoneMockup() {
                   <div className="space-y-1.5 text-[10px] text-[#5C665C]">
                     <div className="flex items-center gap-1.5 font-semibold text-[#192019]">
                       <Dumbbell className="w-3.5 h-3.5 text-[#1B5E32]" />
-                      MuscleWiki Strength Session
+                      Guided Strength Session
                     </div>
                     <p>Romanian Deadlifts • 3 sets × 10 reps • Step-by-step form cueing.</p>
                   </div>
@@ -420,7 +420,7 @@ export default function PhoneMockup() {
 
           {/* Floating Pill Bottom Navigation Bar */}
           <div className="absolute inset-x-2 bottom-2 z-10">
-            <div className="bg-white/95 backdrop-blur-md rounded-full px-1 py-1 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
+            <div className="bg-white/95 rounded-full px-1 py-1 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
               <button
                 type="button"
                 onClick={() => setActiveNav("home")}
