@@ -1,0 +1,416 @@
+﻿id,name,gym,groups,equipment,difficulty,visual type,form review
+ab-wheel-rollout,Ab Wheel Rollout,True,core,Ab wheel,beginner,pose_frames,not_coach_reviewed
+adductor-rock-backs,Adductor Rock-Backs,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+air-bike,Air Bike,True,legs; cardio,Air bike,beginner,pose_frames,not_coach_reviewed
+alternating-dumbbell-curl,Alternating Dumbbell Curl,True,biceps,Dumbbells,beginner,pose_frames,not_coach_reviewed
+ankle-circles,Ankle Circles,True,legs; calves,Bodyweight,beginner,pose_frames,not_coach_reviewed
+ankle-rocks,Ankle Rocks,True,legs; calves,Bodyweight,beginner,pose_frames,not_coach_reviewed
+archer-push-up,Archer Push-Up,True,chest; triceps,Bodyweight,advanced,pose_frames,not_coach_reviewed
+arm-circles,Arm Circles,True,shoulders,Bodyweight,beginner,pose_frames,not_coach_reviewed
+arm-crossovers,Arm Crossovers,True,shoulders,Bodyweight,beginner,pose_frames,not_coach_reviewed
+arnold-press,Arnold Press,True,shoulders; triceps,Dumbbells + upright bench,beginner,pose_frames,not_coach_reviewed
+assisted-dip-machine,Assisted Dip,True,chest; triceps,Assisted machine,beginner,pose_frames,not_coach_reviewed
+assisted-pull-up,Assisted Pull-Up,True,back,Assisted machine,beginner,pose_frames,not_coach_reviewed
+back-extensions,Back Extension,True,back; legs; glutes,Roman chair,beginner,pose_frames,not_coach_reviewed
+backpack-biceps-curl,Backpack Biceps Curl,False,biceps,Backpack,beginner,pose_frames,not_coach_reviewed
+backpack-row,Backpack Row,False,back,Backpack,beginner,pose_frames,not_coach_reviewed
+band-ankle-dorsiflexion,Band Ankle Dorsiflexion,True,legs; calves,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-bicep-curl,Band Bicep Curl,True,biceps,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-chest-press,Band Chest Press,True,chest; triceps,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-deadlift,Band Deadlift,True,legs; glutes,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-dislocates,Band Dislocates,True,back,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-external-rotation,Band External Rotation,True,shoulders,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-glute-kickback,Band Glute Kickback,True,legs; glutes,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-internal-rotation,Band Internal Rotation,True,shoulders,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-lat-pulldown,Band Lat Pulldown,True,back,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-lateral-raise,Band Lateral Raise,True,shoulders,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-lateral-walk,Band Lateral Walk,True,legs; glutes,Mini band,beginner,pose_frames,not_coach_reviewed
+band-leg-extension,Band Leg Extension,True,legs,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-lying-leg-curl,Band Lying Leg Curl,True,legs,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-overhead-press,Band Overhead Press,True,shoulders; triceps,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-pallof-press,Band Pallof Press,True,core,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-pull-apart,Band Pull-Apart,True,back; shoulders,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-row,Resistance Band Row,True,back,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-squat,Band Squat,True,legs; glutes,Resistance band,beginner,pose_frames,not_coach_reviewed
+band-tricep-pushdown,Band Tricep Pushdown,True,triceps,Resistance band,beginner,pose_frames,not_coach_reviewed
+banded-glute-bridge,Banded Glute Bridge,True,legs; glutes,Mini band,beginner,pose_frames,not_coach_reviewed
+barbell-curl,Barbell Curl,True,biceps,Barbell,beginner,pose_frames,not_coach_reviewed
+barbell-floor-press,Barbell Floor Press,True,chest; triceps,Barbell,beginner,pose_frames,not_coach_reviewed
+barbell-glute-bridge,Barbell Glute Bridge,True,legs; glutes,Barbell,beginner,pose_frames,not_coach_reviewed
+barbell-lunge,Barbell Lunge,True,legs; glutes,Barbell,intermediate,pose_frames,not_coach_reviewed
+barbell-pullover,Barbell Pullover,True,chest; back,Barbell + bench,beginner,pose_frames,not_coach_reviewed
+barbell-reverse-lunge,Barbell Reverse Lunge,True,legs; glutes,Barbell,intermediate,pose_frames,not_coach_reviewed
+barbell-split-squat,Barbell Split Squat,True,legs; glutes,Barbell,beginner,pose_frames,not_coach_reviewed
+barbell-step-up,Barbell Step-Up,True,legs; glutes,Barbell,intermediate,pose_frames,not_coach_reviewed
+battle-rope-double-waves,Battle Rope Double Waves,True,shoulders,Battle ropes,beginner,pose_frames,not_coach_reviewed
+bear-crawl,Bear Crawl,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+bear-plank,Bear Plank,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+belt-squat,Belt Squat,True,legs; glutes,Belt squat machine,beginner,pose_frames,not_coach_reviewed
+bench-dip,Bench Dip,True,chest; triceps,Bench,beginner,pose_frames,not_coach_reviewed
+bench-press,Barbell Bench Press,True,chest; triceps,Barbell + bench,beginner,pose_frames,not_coach_reviewed
+bent-over-row,Bent-Over Row,True,back,Barbell,beginner,pose_frames,not_coach_reviewed
+biceps-curl,Biceps Curl,True,biceps,Dumbbells,beginner,pose_frames,not_coach_reviewed
+bicycle-crunch,Bicycle Crunch,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+bird-dog,Bird Dog,True,back; core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+bodyweight-good-mornings,Bodyweight Good Mornings,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+bodyweight-hip-thrust,Bodyweight Hip Thrust,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+bodyweight-squat,Bodyweight Squat,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+box-jump,Box Jump,True,legs; glutes,Plyo box,intermediate,pose_frames,not_coach_reviewed
+box-squat,Box Squat,True,legs; glutes,Bench,beginner,pose_frames,not_coach_reviewed
+broad-jump,Broad Jump,True,legs; glutes,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+bulgarian-split-squat,Bulgarian Split Squat,True,legs; glutes,Dumbbells + bench,beginner,pose_frames,not_coach_reviewed
+burpees,Burpee,True,chest; legs; glutes,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+butt-kicks,Butt Kicks,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+butterfly-stretch,Butterfly Stretch,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+cable-crossover,Cable Crossover,True,chest,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-crunch,Cable Crunch,True,core,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-curl,Cable Curl,True,biceps,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-external-rotation,Cable External Rotation,True,shoulders,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-fly-high-to-low,Cable Fly High To Low,True,chest,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-fly-low-to-high,Cable Fly Low To High,True,chest,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-front-raise,Cable Front Raise,True,shoulders,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-internal-rotation,Cable Internal Rotation,True,shoulders,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-kickback,Cable Glute Kickback,True,legs; glutes,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-lateral-raise,Cable Lateral Raise,True,shoulders,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-overhead-triceps-extension,Cable Overhead Triceps Extension,True,triceps,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-pull-through,Cable Pull-Through,True,legs; glutes,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-shrug,Cable Shrug,True,back,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-triceps-kickback,Cable Triceps Kickback,True,triceps,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-upright-row,Cable Upright Row,True,back; shoulders,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-woodchopper,Cable Woodchopper,True,core,Cable machine,beginner,pose_frames,not_coach_reviewed
+cable-y-raise,Cable Y-Raise,True,back; shoulders,Cable machine,intermediate,pose_frames,not_coach_reviewed
+calf-raises,Calf Raises,True,legs; calves,Step edge,beginner,pose_frames,not_coach_reviewed
+captains-chair-knee-raise,Captain's Chair Knee Raise,True,core,Captain's chair,beginner,pose_frames,not_coach_reviewed
+cat-cow,Cat-Cow,True,back,Bodyweight,beginner,pose_frames,not_coach_reviewed
+chest-press-machine,Machine Chest Press,True,chest; triceps,Machine,beginner,pose_frames,not_coach_reviewed
+chest-supported-dumbbell-row,Chest-Supported Dumbbell Row,True,back,Dumbbells + incline bench,beginner,pose_frames,not_coach_reviewed
+chest-supported-t-bar-row,Chest-Supported T-Bar Row,True,back,T-bar row machine,beginner,pose_frames,not_coach_reviewed
+childs-pose,Child's Pose,True,back,Bodyweight,beginner,pose_frames,not_coach_reviewed
+chin-up,Chin-Up,True,back,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+clamshells,Clamshells,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+clap-push-up,Clap Push-Up,True,chest; triceps,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+close-grip-bench-press,Close-Grip Bench Press,True,chest; triceps,Barbell + bench,beginner,pose_frames,not_coach_reviewed
+close-grip-lat-pulldown,Close-Grip Lat Pulldown,True,back,Cable machine,beginner,pose_frames,not_coach_reviewed
+cobra-stretch,Cobra Stretch,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+concentration-curl,Concentration Curl,True,biceps,Dumbbell + bench,beginner,pose_frames,not_coach_reviewed
+copenhagen-plank,Copenhagen Plank,True,core,Bodyweight + bench,beginner,pose_frames,not_coach_reviewed
+cossack-squat,Cossack Squat,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+crab-walk,Crab Walk,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+cross-body-hammer-curl,Cross-Body Hammer Curl,True,biceps,Dumbbell,beginner,pose_frames,not_coach_reviewed
+cross-body-shoulder-stretch,Cross-Body Shoulder Stretch,True,shoulders,Bodyweight,beginner,pose_frames,not_coach_reviewed
+crunches,Crunch,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+curtsy-lunge,Curtsy Lunge,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+dead-bug,Dead Bug,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+dead-hang,Dead Hang,True,back,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+deadlift,Deadlift,True,legs; glutes,Barbell,beginner,pose_frames,not_coach_reviewed
+decline-bench-press,Decline Bench Press,True,chest; triceps,Barbell + decline bench,beginner,pose_frames,not_coach_reviewed
+decline-crunch,Decline Crunch,True,core,Bodyweight + decline bench,beginner,pose_frames,not_coach_reviewed
+decline-push-up,Decline Push-Up,True,chest; triceps,Bench,beginner,pose_frames,not_coach_reviewed
+decline-sit-up,Decline Sit Up,True,core,Bodyweight + decline bench,beginner,pose_frames,not_coach_reviewed
+deficit-push-up,Deficit Push Up,True,chest; triceps,Bodyweight,beginner,pose_frames,not_coach_reviewed
+diamond-push-up,Diamond Push-Up,True,chest; triceps,Bodyweight,beginner,pose_frames,not_coach_reviewed
+dips,Dips,True,chest; triceps,Parallel bars,beginner,pose_frames,not_coach_reviewed
+donkey-kicks,Donkey Kicks,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+doorway-chest-stretch,Chest Stretch on Post,True,chest,Doorframe or post,beginner,pose_frames,not_coach_reviewed
+doorway-row,Doorway Row,False,back,Doorway,beginner,pose_frames,not_coach_reviewed
+downward-dog,Downward Dog,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+dragon-flag,Dragon Flag,True,core,Flat bench,advanced,pose_frames,not_coach_reviewed
+dumbbell-calf-raise,Dumbbell Calf Raise,True,legs; calves,Dumbbell + step,beginner,pose_frames,not_coach_reviewed
+dumbbell-chest-press,Dumbbell Chest Press,True,chest; triceps,Dumbbells + bench,beginner,pose_frames,not_coach_reviewed
+dumbbell-deadlift,Dumbbell Deadlift,True,legs; glutes,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-decline-press,Dumbbell Decline Press,True,chest; triceps,Dumbbells + decline bench,beginner,pose_frames,not_coach_reviewed
+dumbbell-floor-press,Dumbbell Floor Press,True,chest; triceps,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-fly,Dumbbell Fly,True,chest,Dumbbells + bench,beginner,pose_frames,not_coach_reviewed
+dumbbell-front-rack-carry,Dumbbell Front Rack Carry,True,core,Dumbbells,intermediate,pose_frames,not_coach_reviewed
+dumbbell-hip-thrust,Dumbbell Hip Thrust,True,legs; glutes,Dumbbell + bench,beginner,pose_frames,not_coach_reviewed
+dumbbell-kickback,Triceps Kickback,True,triceps,Dumbbell + bench,beginner,pose_frames,not_coach_reviewed
+dumbbell-lunge,Dumbbell Lunge,True,legs; glutes,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-preacher-curl,Dumbbell Preacher Curl,True,biceps,Dumbbell + preacher bench,beginner,pose_frames,not_coach_reviewed
+dumbbell-pullover,Dumbbell Pullover,True,chest; back,Dumbbell + bench,beginner,pose_frames,not_coach_reviewed
+dumbbell-push-press,Dumbbell Push Press,True,shoulders; triceps,Dumbbells,intermediate,pose_frames,not_coach_reviewed
+dumbbell-reverse-lunge,Dumbbell Reverse Lunge,True,legs; glutes,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-reverse-wrist-curl,Dumbbell Reverse Wrist Curl,True,forearms,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-romanian-deadlift,Dumbbell Romanian Deadlift,True,legs; glutes,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-row,Dumbbell Row,True,back,Dumbbell + bench,beginner,pose_frames,not_coach_reviewed
+dumbbell-scaption,Dumbbell Scaption,True,shoulders,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-shoulder-press,Dumbbell Shoulder Press,True,shoulders; triceps,Dumbbells + upright bench,beginner,pose_frames,not_coach_reviewed
+dumbbell-shrug,Dumbbell Shrug,True,back,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-side-bend,Dumbbell Side Bend,True,core,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-skull-crusher,Dumbbell Skull Crusher,True,triceps,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-squat,Dumbbell Squat,True,legs; glutes,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-squeeze-press,Dumbbell Squeeze Press,True,chest,Dumbbells,intermediate,pose_frames,not_coach_reviewed
+dumbbell-step-up,Dumbbell Step Up,True,legs; glutes,Dumbbells + box,beginner,pose_frames,not_coach_reviewed
+dumbbell-thruster,Dumbbell Thruster,True,shoulders; legs; glutes,Dumbbells,intermediate,pose_frames,not_coach_reviewed
+dumbbell-upright-row,Dumbbell Upright Row,True,back; shoulders,Dumbbells,beginner,pose_frames,not_coach_reviewed
+dumbbell-wrist-curl,Dumbbell Wrist Curl,True,forearms,Dumbbells,beginner,pose_frames,not_coach_reviewed
+elliptical,Elliptical,True,legs; glutes; cardio,Elliptical,beginner,pose_frames,not_coach_reviewed
+ez-bar-curl,EZ-Bar Curl,True,biceps,EZ-bar,beginner,pose_frames,not_coach_reviewed
+face-pulls,Face Pull,True,back; shoulders,Cable machine,beginner,pose_frames,not_coach_reviewed
+farmers-walk,Farmer's Walk,True,back; core,Heavy dumbbells,beginner,pose_frames,not_coach_reviewed
+feet-elevated-inverted-row,Feet Elevated Inverted Row,True,back,Bar at hip height,beginner,pose_frames,not_coach_reviewed
+figure-four-stretch,Figure-Four Stretch,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+fire-hydrants,Fire Hydrants,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+flutter-kicks,Flutter Kick,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+foam-rolling-quads,Foam Rolling — Quads,True,legs,Foam roller,beginner,pose_frames,not_coach_reviewed
+foam-rolling-upper-back,Foam Rolling — Upper Back,True,back,Foam roller,beginner,pose_frames,not_coach_reviewed
+frog-pumps,Frog Pumps,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+front-raises,Front Raise,True,shoulders,Dumbbells,beginner,pose_frames,not_coach_reviewed
+front-squat,Front Squat,True,legs; glutes,Barbell,intermediate,pose_frames,not_coach_reviewed
+glute-bridge,Glute Bridge,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+glute-bridge-march,Glute Bridge March,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+glute-ham-raise,Glute-Ham Raise,True,legs,Glute-ham developer,advanced,pose_frames,not_coach_reviewed
+glute-squeeze,Standing Glute Squeezes,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+goblet-squat,Goblet Squat,True,legs; glutes,Dumbbell,beginner,pose_frames,not_coach_reviewed
+good-morning,Good Morning,True,legs; glutes,Barbell,beginner,pose_frames,not_coach_reviewed
+hack-squat,Hack Squat,True,legs; glutes,Machine,beginner,pose_frames,not_coach_reviewed
+hammer-curls,Hammer Curl,True,biceps,Dumbbells,beginner,pose_frames,not_coach_reviewed
+hamstring-walkout,Hamstring Walkout,True,legs,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+handstand-push-up,Handstand Push-Up,True,shoulders; triceps,Bodyweight + wall,advanced,pose_frames,not_coach_reviewed
+hang-clean,Hang Clean,True,legs; glutes,Barbell,advanced,pose_frames,not_coach_reviewed
+hanging-knee-raise,Hanging Knee Raise,True,core,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+hanging-leg-raise,Hanging Leg Raise,True,core,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+heel-taps,Heel Taps,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+high-knees,High Knees,True,legs; glutes,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+hindu-push-up,Hindu Push-Up,True,chest; triceps,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+hindu-squat,Hindu Squat,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+hip-abduction-machine,Hip Abduction,True,legs; glutes,Machine,beginner,pose_frames,not_coach_reviewed
+hip-adduction-machine,Hip Adduction,True,legs; glutes,Machine,beginner,pose_frames,not_coach_reviewed
+hip-thrust-machine,Hip Thrust Machine,True,legs; glutes,Hip thrust machine,beginner,pose_frames,not_coach_reviewed
+hip-thrusts,Hip Thrust,True,legs; glutes,Barbell + bench,beginner,pose_frames,not_coach_reviewed
+hollow-body-hold,Hollow Body Hold,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+hollow-body-rock,Hollow Body Rock,True,core,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+horizontal-cable-twist,Horizontal Cable Twist,True,core,Cable machine,beginner,pose_frames,not_coach_reviewed
+inchworm,Inchworm,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+incline-bench-press,Incline Bench Press,True,chest; triceps,Barbell + incline bench,beginner,pose_frames,not_coach_reviewed
+incline-dumbbell-curl,Incline Dumbbell Curl,True,biceps,Dumbbells + incline bench,beginner,pose_frames,not_coach_reviewed
+incline-dumbbell-fly,Incline Dumbbell Fly,True,chest,Dumbbells + incline bench,beginner,pose_frames,not_coach_reviewed
+incline-dumbbell-press,Incline Dumbbell Press,True,chest; triceps,Dumbbells + incline bench,beginner,pose_frames,not_coach_reviewed
+incline-push-up,Incline Push-Up,True,chest; triceps,Bench,beginner,pose_frames,not_coach_reviewed
+inverted-row,Inverted Row,True,back,Bar at hip height,beginner,pose_frames,not_coach_reviewed
+jump-lunge,Jump Lunge,True,legs; glutes,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+jump-rope,Jump Rope,True,legs; calves,Jump rope,beginner,pose_frames,not_coach_reviewed
+jump-squat,Jump Squat,True,legs; glutes,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+jumping-jacks,Jumping Jack,True,shoulders; legs; calves,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+kettlebell-clean,Kettlebell Clean,True,legs; glutes,Kettlebell,intermediate,pose_frames,not_coach_reviewed
+kettlebell-deadlift,Kettlebell Deadlift,True,legs; glutes,Kettlebell,beginner,pose_frames,not_coach_reviewed
+kettlebell-goblet-lunge,Kettlebell Goblet Lunge,True,legs; glutes,Kettlebell,beginner,pose_frames,not_coach_reviewed
+kettlebell-goblet-squat,Kettlebell Goblet Squat,True,legs; glutes,Kettlebell,beginner,pose_frames,not_coach_reviewed
+kettlebell-press,Kettlebell Press,True,chest; triceps,Kettlebell,beginner,pose_frames,not_coach_reviewed
+kettlebell-romanian-deadlift,Kettlebell Romanian Deadlift,True,legs; glutes,Kettlebell,beginner,pose_frames,not_coach_reviewed
+kettlebell-row,Kettlebell Row,True,back,Kettlebell,beginner,pose_frames,not_coach_reviewed
+kettlebell-snatch,Kettlebell Snatch,True,legs; glutes,Kettlebell,advanced,pose_frames,not_coach_reviewed
+kettlebell-sumo-deadlift,Kettlebell Sumo Deadlift,True,legs; glutes,Kettlebell,beginner,pose_frames,not_coach_reviewed
+kettlebell-swing,Kettlebell Swing,True,legs; glutes,Kettlebell,beginner,pose_frames,not_coach_reviewed
+kettlebell-windmill,Kettlebell Windmill,True,core,Kettlebell,advanced,pose_frames,not_coach_reviewed
+knee-plank,Knee Plank,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+knee-push-up,Knee Push-Up,True,chest; triceps,Bodyweight,beginner,pose_frames,not_coach_reviewed
+knee-side-plank,Knee Side Plank,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+kneeling-hip-flexor-stretch,Kneeling Hip Flexor Stretch,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+knees-to-chest,Knees-to-Chest Stretch,True,chest,Bodyweight,beginner,pose_frames,not_coach_reviewed
+l-sit,L-Sit,True,core,Parallettes,advanced,pose_frames,not_coach_reviewed
+landmine-press,Landmine Press,True,shoulders; triceps,Landmine,beginner,pose_frames,not_coach_reviewed
+landmine-romanian-deadlift,Landmine Romanian Deadlift,True,legs; glutes,Landmine,beginner,pose_frames,not_coach_reviewed
+landmine-rotation,Landmine Rotation,True,core,Landmine,beginner,pose_frames,not_coach_reviewed
+landmine-squat,Landmine Squat,True,legs; glutes,Landmine,beginner,pose_frames,not_coach_reviewed
+lat-pulldown,Lat Pulldown,True,back,Cable machine,beginner,pose_frames,not_coach_reviewed
+lateral-lunge,Lateral Lunge,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+lateral-neck-raise,Lateral Neck Raise,True,neck,Bodyweight,beginner,pose_frames,not_coach_reviewed
+lateral-raises,Lateral Raise,True,shoulders,Dumbbells,beginner,pose_frames,not_coach_reviewed
+lateral-step-up,Lateral Step-Up,True,legs; glutes,Bench or step,beginner,pose_frames,not_coach_reviewed
+leg-curl,Leg Curl,True,legs,Machine,beginner,pose_frames,not_coach_reviewed
+leg-extension,Leg Extension,True,legs,Machine,beginner,pose_frames,not_coach_reviewed
+leg-press,Leg Press,True,legs; glutes,Leg press machine,beginner,pose_frames,not_coach_reviewed
+leg-press-calf-raise,Leg Press Calf Raise,True,legs; calves,Leg press machine,beginner,pose_frames,not_coach_reviewed
+leg-press-moving-plate,Seated Leg Press (Moving Plate),True,legs; glutes,Seated leg press machine,beginner,pose_frames,not_coach_reviewed
+leg-raises,Leg Raise,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+leg-swings,Leg Swings,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+lying-spinal-twist,Lying Spinal Twist,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+machine-abdominal-crunch,Machine Abdominal Crunch,True,core,Ab crunch machine,beginner,pose_frames,not_coach_reviewed
+machine-glute-kickback,Machine Glute Kickback,True,legs; glutes,Glute kickback machine,beginner,pose_frames,not_coach_reviewed
+machine-high-row,Machine High Row,True,back,High row machine,beginner,pose_frames,not_coach_reviewed
+machine-lateral-raise,Machine Lateral Raise,True,shoulders,Machine,beginner,pose_frames,not_coach_reviewed
+machine-preacher-curl,Machine Preacher Curl,True,biceps,Biceps curl machine,beginner,pose_frames,not_coach_reviewed
+machine-pullover,Machine Pullover,True,back,Pullover machine,beginner,pose_frames,not_coach_reviewed
+machine-row,Seated Machine Row,True,back,Machine,beginner,pose_frames,not_coach_reviewed
+machine-triceps-extension,Machine Triceps Extension,True,triceps,Triceps extension machine,beginner,pose_frames,not_coach_reviewed
+marching-in-place,March in Place,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+meadows-row,Meadows Row,True,back,Landmine,beginner,pose_frames,not_coach_reviewed
+medicine-ball-chest-pass,Medicine Ball Chest Pass,True,chest,Medicine ball,beginner,pose_frames,not_coach_reviewed
+medicine-ball-slam,Medicine Ball Slam,True,back; core,Medicine ball,advanced,pose_frames,not_coach_reviewed
+mountain-climbers,Mountain Climber,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+muscle-up,Muscle-Up,True,back,Pull-up bar,advanced,pose_frames,not_coach_reviewed
+neck-extension,Neck Extension,True,neck,Bodyweight,beginner,pose_frames,not_coach_reviewed
+neck-flexion,Neck Flexion,True,neck,Bodyweight,beginner,pose_frames,not_coach_reviewed
+neck-side-stretch,Neck Side Stretch,True,neck,Bodyweight,beginner,pose_frames,not_coach_reviewed
+negative-pull-up,Negative Pull-Up,True,back,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+neutral-grip-pull-up,Neutral Grip Pull Up,True,back,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+ninety-ninety-hip-stretch,90/90 Hip Stretch,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+nordic-hamstring-curl,Nordic Hamstring Curl,True,legs,Feet anchored,advanced,pose_frames,not_coach_reviewed
+oblique-crunch,Oblique Crunch,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+overhead-carry,Overhead Carry,True,shoulders; core,Dumbbell,beginner,pose_frames,not_coach_reviewed
+overhead-lat-side-bend,Overhead Lat Stretch,True,back,Bodyweight,beginner,pose_frames,not_coach_reviewed
+overhead-press,Overhead Press,True,shoulders; triceps,Barbell,beginner,pose_frames,not_coach_reviewed
+overhead-squat,Overhead Squat,True,legs; glutes,Barbell,advanced,pose_frames,not_coach_reviewed
+overhead-triceps-extension,Overhead Triceps Extension,True,triceps,Dumbbell,beginner,pose_frames,not_coach_reviewed
+overhead-triceps-stretch,Overhead Triceps Stretch,True,triceps,Bodyweight,beginner,pose_frames,not_coach_reviewed
+pallof-press,Pallof Press,True,core,Cable machine,beginner,pose_frames,not_coach_reviewed
+pec-deck,Pec Deck,True,chest,Machine,beginner,pose_frames,not_coach_reviewed
+pendlay-row,Pendlay Row,True,back,Barbell,beginner,pose_frames,not_coach_reviewed
+pendulum-squat,Pendulum Squat,True,legs; glutes,Pendulum squat machine,beginner,pose_frames,not_coach_reviewed
+pigeon-stretch,Pigeon Stretch,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+pike-push-up,Pike Push-Up,True,shoulders; triceps,Bodyweight,beginner,pose_frames,not_coach_reviewed
+pistol-squat,Pistol Squat,True,legs; glutes,Bodyweight,advanced,pose_frames,not_coach_reviewed
+plank,Plank,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+plank-jack,Plank Jack,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+plank-shoulder-tap,Plank Shoulder Tap,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+plank-up-down,Plank Up-Down,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+plate-front-raise,Plate Front Raise,True,shoulders,Weight plate,beginner,pose_frames,not_coach_reviewed
+plate-loaded-incline-chest-press,Plate-Loaded Incline Chest Press,True,chest,Plate-loaded incline press,beginner,pose_frames,not_coach_reviewed
+plate-pinch-hold,Plate Pinch Hold,True,forearms,Weight plates,beginner,pose_frames,not_coach_reviewed
+power-clean,Power Clean,True,legs; glutes,Barbell,advanced,pose_frames,not_coach_reviewed
+preacher-curl,Preacher Curl,True,biceps,EZ-bar + preacher bench,beginner,pose_frames,not_coach_reviewed
+prone-t-raise,Prone T-Raise,True,back; shoulders,Bodyweight,beginner,pose_frames,not_coach_reviewed
+prone-w-raise,Prone W-Raise,True,back; shoulders,Bodyweight,beginner,pose_frames,not_coach_reviewed
+prone-y-raise,Prone Y-Raise,True,back; shoulders,Bodyweight,beginner,pose_frames,not_coach_reviewed
+pull-up,Pull-Up,True,back,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+push-jerk,Push Jerk,True,shoulders; triceps,Barbell,intermediate,pose_frames,not_coach_reviewed
+push-press,Push Press,True,shoulders; triceps,Barbell,beginner,pose_frames,not_coach_reviewed
+push-up,Push-Up,True,chest; triceps,Bodyweight,beginner,pose_frames,not_coach_reviewed
+rack-pull,Rack Pull,True,legs; glutes,Barbell + rack,beginner,pose_frames,not_coach_reviewed
+rear-delt-fly,Rear Delt Fly,True,back; shoulders,Dumbbells,beginner,pose_frames,not_coach_reviewed
+renegade-row,Renegade Row,True,back,Dumbbells,beginner,pose_frames,not_coach_reviewed
+reverse-crunch,Reverse Crunch,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+reverse-curl,Reverse Curl,True,biceps,EZ-bar,beginner,pose_frames,not_coach_reviewed
+reverse-grip-barbell-row,Reverse Grip Barbell Row,True,back,Barbell,beginner,pose_frames,not_coach_reviewed
+reverse-grip-lat-pulldown,Reverse-Grip Lat Pulldown,True,back,Cable machine,beginner,pose_frames,not_coach_reviewed
+reverse-hyperextension,Reverse Hyperextension (Bench),True,back; legs; glutes,Bench,beginner,pose_frames,not_coach_reviewed
+reverse-lunge,Reverse Lunge,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+reverse-nordic,Reverse Nordic,True,legs,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+reverse-pec-deck,Reverse Pec Deck,True,back; shoulders,Machine,beginner,pose_frames,not_coach_reviewed
+reverse-plank,Reverse Plank,True,legs; glutes; core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+reverse-snow-angels,Reverse Snow Angels,True,back; shoulders,Bodyweight,beginner,pose_frames,not_coach_reviewed
+reverse-wrist-curl,Reverse Wrist Curl,True,forearms,Barbell + bench,beginner,pose_frames,not_coach_reviewed
+romanian-deadlift,Romanian Deadlift,True,legs; glutes,Barbell,beginner,pose_frames,not_coach_reviewed
+rope-hammer-curl,Rope Hammer Curl,True,biceps,Cable machine,beginner,pose_frames,not_coach_reviewed
+rowing-machine,Rowing Machine,True,back; legs; cardio,Rowing machine,beginner,pose_frames,not_coach_reviewed
+russian-twists,Russian Twist,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+scap-pulls,Scap Pulls,True,back,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+scap-push-ups,Scap Push-Ups,True,shoulders,Bodyweight,beginner,pose_frames,not_coach_reviewed
+seal-row,Seal Row,True,back,Dumbbells + bench,intermediate,pose_frames,not_coach_reviewed
+seated-cable-row,Seated Cable Row,True,back,Cable machine,beginner,pose_frames,not_coach_reviewed
+seated-calf-raise,Seated Calf Raise,True,legs; calves,Dumbbells + bench + low block,beginner,pose_frames,not_coach_reviewed
+seated-calf-raise-machine,Seated Calf Raise Machine,True,legs; calves,Seated calf machine,beginner,pose_frames,not_coach_reviewed
+seated-dip-machine,Seated Dip Machine,True,chest; triceps,Machine,beginner,pose_frames,not_coach_reviewed
+seated-dumbbell-curl,Seated Dumbbell Curl,True,biceps,Dumbbells + bench,beginner,pose_frames,not_coach_reviewed
+seated-hamstring-stretch,Seated Hamstring Stretch,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+seated-knee-extension,Seated Knee Extension,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+seated-knee-tuck,Seated Knee Tuck,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+seated-leg-curl,Seated Leg Curl,True,legs,Machine,beginner,pose_frames,not_coach_reviewed
+seated-leg-press,Seated Leg Press (Sliding Seat),True,legs; glutes,Seated leg press machine,beginner,pose_frames,not_coach_reviewed
+seated-spinal-twist,Seated Spinal Twist,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+shadow-boxing,Shadow Boxing,True,shoulders; core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+shoulder-blade-squeezes,Shoulder Blade Squeezes,True,back,Bodyweight,beginner,pose_frames,not_coach_reviewed
+shoulder-press-machine,Machine Shoulder Press,True,shoulders; triceps,Machine,beginner,pose_frames,not_coach_reviewed
+shrugs,Shrug,True,back,Barbell,beginner,pose_frames,not_coach_reviewed
+side-lunge-adductor-stretch,Side Lunge Adductor Stretch,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+side-lying-leg-raise,Side-Lying Leg Raise,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+side-plank,Side Plank,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+side-plank-hip-dip,Side Plank Hip Dip,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+side-plank-leg-raise,Side Plank Leg Raise,True,legs; glutes; core,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+single-arm-cable-curl,Single Arm Cable Curl,True,biceps,Cable machine,beginner,pose_frames,not_coach_reviewed
+single-arm-cable-row,Single-Arm Cable Row,True,back,Cable machine,beginner,pose_frames,not_coach_reviewed
+single-arm-overhead-press,Single Arm Overhead Press,True,shoulders; triceps,Dumbbells,beginner,pose_frames,not_coach_reviewed
+single-leg-calf-raise,Single-Leg Calf Raise,True,legs; calves,Step edge,beginner,pose_frames,not_coach_reviewed
+single-leg-glute-bridge,Single-Leg Glute Bridge,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+single-leg-leg-press,Single Leg Leg Press,True,legs; glutes,Leg press machine,beginner,pose_frames,not_coach_reviewed
+single-leg-romanian-deadlift,Single-Leg Romanian Deadlift,True,legs; glutes,Dumbbell,intermediate,pose_frames,not_coach_reviewed
+sissy-squat,Sissy Squat,True,legs,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+sit-up,Sit-Up,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+skater-jump,Skater Jump,True,legs; glutes,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+ski-machine,Ski Machine,True,back; cardio,Ski machine,beginner,pose_frames,not_coach_reviewed
+skull-crushers,Skull Crusher,True,triceps,EZ-bar + bench,beginner,pose_frames,not_coach_reviewed
+sliding-hamstring-curl,Sliding Hamstring Curl,True,legs,Towel,intermediate,pose_frames,not_coach_reviewed
+smith-machine-bench-press,Smith Machine Bench Press,True,chest; triceps,Smith machine + bench,beginner,pose_frames,not_coach_reviewed
+smith-machine-bent-over-row,Smith Machine Bent-Over Row,True,back,Smith machine,intermediate,pose_frames,not_coach_reviewed
+smith-machine-calf-raise,Smith Machine Calf Raise,True,legs; calves,Smith machine + step,beginner,pose_frames,not_coach_reviewed
+smith-machine-hip-thrust,Smith Machine Hip Thrust,True,legs; glutes,Smith machine + bench,beginner,pose_frames,not_coach_reviewed
+smith-machine-incline-press,Smith Machine Incline Press,True,chest; triceps,Smith machine + incline bench,beginner,pose_frames,not_coach_reviewed
+smith-machine-lunge,Smith Machine Lunge,True,legs; glutes,Smith machine,intermediate,pose_frames,not_coach_reviewed
+smith-machine-overhead-press,Smith Machine Overhead Press,True,shoulders; triceps,Smith machine,beginner,pose_frames,not_coach_reviewed
+smith-machine-romanian-deadlift,Smith Machine Romanian Deadlift,True,legs; glutes,Smith machine,intermediate,pose_frames,not_coach_reviewed
+smith-machine-shrug,Smith Machine Shrug,True,back,Smith machine,beginner,pose_frames,not_coach_reviewed
+smith-machine-squat,Smith Machine Squat,True,legs; glutes,Smith machine,beginner,pose_frames,not_coach_reviewed
+snatch,Snatch,True,legs; glutes,Barbell,advanced,pose_frames,not_coach_reviewed
+sphinx-push-up,Sphinx Push-Up,True,triceps,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+spider-curl,Spider Curl,True,biceps,EZ-bar + incline bench,beginner,pose_frames,not_coach_reviewed
+squat,Barbell Back Squat,True,legs; glutes,Barbell,beginner,pose_frames,not_coach_reviewed
+squat-thrust,Squat Thrust (Step-Back),True,legs; core; cardio,Bodyweight,beginner,pose_frames,not_coach_reviewed
+squat-to-stand,Squat to Stand,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+stability-ball-crunch,Stability Ball Crunch,True,core,Stability ball,beginner,pose_frames,not_coach_reviewed
+stability-ball-hamstring-curl,Stability Ball Hamstring Curl,True,legs,Stability ball,intermediate,pose_frames,not_coach_reviewed
+stability-ball-knee-tuck,Stability Ball Knee Tuck,True,core,Stability ball,intermediate,pose_frames,not_coach_reviewed
+stability-ball-pike,Stability Ball Pike,True,core,Stability ball,advanced,pose_frames,not_coach_reviewed
+stability-ball-rollout,Stability Ball Rollout,True,core,Stability ball,beginner,pose_frames,not_coach_reviewed
+stability-ball-wall-squat,Stability Ball Wall Squat,True,legs; glutes,Stability ball,beginner,pose_frames,not_coach_reviewed
+stair-climber,Stair Climber,True,legs; glutes; cardio,Stair climber,beginner,pose_frames,not_coach_reviewed
+standing-cable-chest-press,Standing Cable Chest Press,True,chest,Cable machine,beginner,pose_frames,not_coach_reviewed
+standing-cable-hip-abduction,Standing Cable Hip Abduction,True,legs; glutes,Cable machine,beginner,pose_frames,not_coach_reviewed
+standing-calf-raise-machine,Standing Calf Raise Machine,True,legs; calves,Machine,beginner,pose_frames,not_coach_reviewed
+standing-hamstring-curl,Standing Hamstring Curl,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+standing-hamstring-stretch,Standing Hamstring Stretch,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+standing-hip-abduction,Standing Hip Abduction,True,legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+standing-knee-drive,Standing Knee Drive,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+standing-leg-curl-machine,Standing Leg Curl Machine,True,legs,Standing leg curl machine,beginner,pose_frames,not_coach_reviewed
+standing-quad-stretch,Standing Quad Stretch,True,legs,Bodyweight,beginner,pose_frames,not_coach_reviewed
+standing-twister,Standing Twister,True,core,Twister machine,beginner,pose_frames,not_coach_reviewed
+stationary-bike,Stationary Bike,True,legs; cardio,Stationary bike,beginner,pose_frames,not_coach_reviewed
+step-down,Step-Down,True,legs; glutes,Bench or step,beginner,pose_frames,not_coach_reviewed
+step-jack,Step Jack,True,shoulders; legs; glutes; cardio,Bodyweight,beginner,pose_frames,not_coach_reviewed
+step-ups,Step-Up,True,legs; glutes,Box,beginner,pose_frames,not_coach_reviewed
+straight-arm-pulldown,Straight-Arm Pulldown,True,back,Cable machine,beginner,pose_frames,not_coach_reviewed
+suitcase-carry,Suitcase Carry,True,core,Dumbbell,beginner,pose_frames,not_coach_reviewed
+sumo-deadlift,Sumo Deadlift,True,legs; glutes,Barbell,beginner,pose_frames,not_coach_reviewed
+sumo-squat,Sumo Squat,True,legs; glutes,Dumbbell,beginner,pose_frames,not_coach_reviewed
+superman,Superman,True,back; legs; glutes,Bodyweight,beginner,pose_frames,not_coach_reviewed
+superman-pulldown,Superman Pulldown,True,back,Bodyweight,beginner,pose_frames,not_coach_reviewed
+suspension-assisted-squat,Suspension Assisted Squat,True,legs; glutes,Suspension trainer,beginner,pose_frames,not_coach_reviewed
+suspension-biceps-curl,Suspension Biceps Curl,True,biceps,Suspension trainer,intermediate,pose_frames,not_coach_reviewed
+suspension-chest-press,Suspension Chest Press,True,chest,Suspension trainer,beginner,pose_frames,not_coach_reviewed
+suspension-hamstring-curl,Suspension Hamstring Curl,True,legs,Suspension trainer,intermediate,pose_frames,not_coach_reviewed
+suspension-row,Suspension Row,True,back,Suspension trainer,beginner,pose_frames,not_coach_reviewed
+suspension-triceps-extension,Suspension Triceps Extension,True,triceps,Suspension trainer,intermediate,pose_frames,not_coach_reviewed
+t-bar-row,T-Bar Row,True,back,T-bar (landmine),beginner,pose_frames,not_coach_reviewed
+table-inverted-row,Table Inverted Row,False,back,Sturdy table,beginner,pose_frames,not_coach_reviewed
+thoracic-extensions,Thoracic Extensions,True,back,Foam roller,beginner,pose_frames,not_coach_reviewed
+thoracic-rotations,Thoracic Rotations,True,back,Bodyweight,beginner,pose_frames,not_coach_reviewed
+thruster,Thruster,True,shoulders; legs; glutes,Barbell,intermediate,pose_frames,not_coach_reviewed
+tibialis-raise-machine,Tibialis Raise Machine,True,legs; calves,Tibialis machine,beginner,pose_frames,not_coach_reviewed
+toe-touches,Toe Touches,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+toes-to-bar,Toes-to-Bar,True,core,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+towel-row,Towel Row,False,back,Towel + sturdy post,beginner,pose_frames,not_coach_reviewed
+towel-wring,Towel Wring,False,forearms,Towel,beginner,pose_frames,not_coach_reviewed
+trap-bar-deadlift,Trap Bar Deadlift,True,legs; glutes,Trap bar,beginner,pose_frames,not_coach_reviewed
+treadmill-incline-walk,Treadmill Incline Walk,True,legs; glutes; calves; cardio,Treadmill,beginner,pose_frames,not_coach_reviewed
+treadmill-run,Treadmill Run,True,legs; calves; cardio,Treadmill,beginner,pose_frames,not_coach_reviewed
+tricep-pushdowns,Tricep Pushdown,True,triceps,Cable machine,beginner,pose_frames,not_coach_reviewed
+tuck-jump,Tuck Jump,True,legs; glutes,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+turkish-get-up,Turkish Get-Up,True,shoulders; legs; glutes; core,Kettlebell,intermediate,pose_frames,not_coach_reviewed
+upright-row,Upright Row,True,back; shoulders,Barbell,beginner,pose_frames,not_coach_reviewed
+v-squat,V-Squat Machine,True,legs; glutes,V-squat machine,beginner,pose_frames,not_coach_reviewed
+v-up,V-Up,True,core,Bodyweight,beginner,pose_frames,not_coach_reviewed
+wall-calf-stretch,Wall Calf Stretch,True,legs; calves,Bodyweight + wall,beginner,pose_frames,not_coach_reviewed
+wall-handstand-hold,Wall Handstand Hold,True,shoulders; triceps,Bodyweight + wall,advanced,pose_frames,not_coach_reviewed
+wall-push-up,Wall Push-Up,True,chest; triceps,Bodyweight + wall,beginner,pose_frames,not_coach_reviewed
+wall-sit,Wall Sit,True,legs,Bodyweight + wall,advanced,pose_frames,not_coach_reviewed
+wall-slides,Wall Slides,True,shoulders,Bodyweight + wall,beginner,pose_frames,not_coach_reviewed
+wall-tibialis-raise,Wall Tibialis Raise,True,legs; calves,Bodyweight,beginner,pose_frames,not_coach_reviewed
+wide-grip-bench-press,Wide Grip Bench Press,True,chest; triceps,Barbell,beginner,pose_frames,not_coach_reviewed
+wide-grip-pull-up,Wide Grip Pull Up,True,back,Pull-up bar,beginner,pose_frames,not_coach_reviewed
+wide-push-up,Wide Push-Up,True,chest; triceps,Bodyweight,beginner,pose_frames,not_coach_reviewed
+windshield-wipers,Windshield Wipers,True,core,Bodyweight,intermediate,pose_frames,not_coach_reviewed
+wrist-curl,Wrist Curl,True,forearms,Barbell + bench,beginner,pose_frames,not_coach_reviewed
+wrist-extensor-stretch,Wrist Extensor Stretch,True,forearms,Bodyweight,beginner,pose_frames,not_coach_reviewed
+wrist-flexor-stretch,Wrist Flexor Stretch,True,forearms,Bodyweight,beginner,pose_frames,not_coach_reviewed
+wrist-roller,Wrist Roller,True,forearms,Wrist roller,beginner,pose_frames,not_coach_reviewed
+zercher-squat,Zercher Squat,True,legs; glutes,Barbell,intermediate,pose_frames,not_coach_reviewed
+zottman-curl,Zottman Curl,True,biceps,Dumbbells,beginner,pose_frames,not_coach_reviewed
