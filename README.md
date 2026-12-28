@@ -1,11 +1,11 @@
-# My NutriFit AI — Australia Food & Nutrition Reference Data
+﻿# Australian Food & Nutrition Reference — Icon & Emoji Edition (AUSNUT 2023, v2)
 
-- **`australia_foods.json`**: **3741** structured **FSANZ AUSNUT 2023** food records with all 58 source nutrient components per 100 g edible portion plus calculated kcal (`kJ / 4.184`).
-- **`images/`**: **640** unique verified photo files covering **3454 / 3741** (92.3%) foods:
-  - 61 embedded reference photos extracted from the source PDF (the 4 publisher-copyrighted Good Food UK photos for Crumpet, Scone, Lasagne, and Sausage roll were intentionally excluded and replaced with free-licensed Wikipedia photos).
-  - Free-licensed Wikipedia / Wikimedia Commons food photos (attribution & license stored per record in `photoCredit`, `photoLicense`, and `photoSourceUrl`).
-- **Search links preserved**: Unverified Google Image Search URLs from the source PDF are preserved in `imageSearchUrl` without scraping.
+This branch backs on-demand Australian food search in **My NutriFit AI** with **3,741** FSANZ AUSNUT 2023 records across **24** food groups.
 
-## Attribution & Rights
-- Nutrient data: © Food Standards Australia New Zealand (AUSNUT 2023), generally licensed under CC BY 4.0. Independent compilation; no endorsement by FSANZ.
-- Photos: Per-item attribution and licenses are included in `australia_foods.json`. Review individual third-party photo licenses before commercial redistribution.
+## What Changed in v2
+- Removed all **640** real/third-party photographs from the live branch tip (`images/`).
+- Replaced them with **69 cohesive soft 3D clay-style `256×256` food icons** under `images/icons/<slug>.png` (**2,836** exact matches, **75.8%**) plus exact native Unicode `emoji` icons (**905** Western/AU-specific items pending additional custom clay icons, **24.2%**).
+- Every one of the **3,741** foods carries an exact Unicode `emoji` fallback, and **100%** of all 58 source nutrient components + calculated `kcal` remain unchanged (`NR` preserved explicitly).
+
+## Source Attribution
+Food nutrient data sourced from FSANZ AUSNUT 2023 (CC BY 4.0).
