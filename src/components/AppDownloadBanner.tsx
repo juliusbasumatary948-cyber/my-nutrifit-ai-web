@@ -6,94 +6,55 @@ import Image from "next/image";
 export default function AppDownloadBanner() {
 
   return (
-    <section id="download" className="py-20 md:py-28 bg-[#1B4329] text-[#FBF9F5] relative overflow-hidden">
-      {/* Botanical organic watermark texture */}
-      <div className="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(35,104,54,0.28)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute -left-20 -top-20 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(35,104,54,0.34)_0%,transparent_70%)] pointer-events-none" />
+    <section
+      id="download"
+      className="py-14 md:py-20 bg-transparent relative overflow-hidden border-t border-[#E6EAE2]/80"
+    >
+      {/* Subtle botanical ambient refraction orbs matching Hero & Features palette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/4 top-6 w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(195,217,192,0.42)_0%,rgba(35,104,54,0.1)_50%,transparent_74%)] blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-1/4 bottom-2 w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(35,104,54,0.16)_0%,rgba(195,217,192,0.22)_50%,transparent_74%)] blur-2xl"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-3xl mx-auto text-center space-y-6">
-          
-          <div className="w-16 h-16 rounded-2xl bg-white shadow-lg border border-white/40 overflow-hidden mx-auto flex items-center justify-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="glass-note max-w-3xl mx-auto rounded-3xl px-6 py-10 sm:px-10 sm:py-12 text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-white shadow-sm border border-[#E6EAE2] overflow-hidden mx-auto flex items-center justify-center">
             <Image
               src="/app-icon.jpg"
               alt="My NutriFit Ai App Icon"
-              width={64}
-              height={64}
+              width={48}
+              height={48}
               className="w-full h-full object-contain scale-[1.15]"
             />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] text-white leading-[1.12]">
-            Start training and eating smarter.
+          <h2 className="text-2xl sm:text-3xl md:text-[34px] font-semibold tracking-[-0.02em] text-[#192019] leading-[1.15]">
+            Start training and{" "}
+            <span className="text-forest-700">eating smarter.</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-white/80 leading-relaxed font-normal max-w-2xl mx-auto">
+          <p className="text-sm sm:text-[15px] text-[#3E4A3E] leading-relaxed font-normal max-w-xl mx-auto">
             Join early access members experiencing balanced post-meal energy, undisturbed gut comfort, and metabolic resilience without restrictive dieting.
           </p>
 
-          {/* Download App Store & Google Play Badges */}
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            {/* Apple App Store */}
-            <a
-              href="#app-store"
-              onClick={(e) => {
-                e.preventDefault();
-                alert("Redirecting to My NutriFit Ai on the Apple App Store (iOS 17+)...");
-              }}
-              className="inline-flex items-center gap-3.5 px-6 py-3.5 rounded-2xl bg-white text-[#192019] hover:bg-[#FBF9F5] transition-all shadow-md group focus:outline-none focus:ring-2 focus:ring-[#C3D9C0]"
-            >
-              <svg className="w-6 h-6 fill-current text-[#192019]" viewBox="0 0 24 24">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.78 1.06-1.85.94-2.93-.93.04-2.03.63-2.68 1.39-.58.67-.99 1.76-.85 2.81 1.03.08 2.06-.52 2.59-1.27z" />
-              </svg>
-              <div className="text-left">
-                <div className="text-[10px] uppercase tracking-wider text-[#707E70] leading-none">
-                  Download on the
-                </div>
-                <div className="text-sm font-bold tracking-wide text-[#192019] leading-tight mt-0.5">
-                  Apple App Store
-                </div>
-              </div>
-            </a>
+          {/* Coming Soon Label & Single Preview CTA */}
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8EFE6]/90 border border-[#C3D9C0] text-[11px] font-semibold tracking-wide text-[#1B4329] whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#236836]" />
+              Coming Soon
+            </span>
 
-            {/* Google Play */}
             <a
-              href="#google-play"
-              onClick={(e) => {
-                e.preventDefault();
-                alert("Redirecting to My NutriFit Ai on Google Play (Android 14+)...");
-              }}
-              className="inline-flex items-center gap-3.5 px-6 py-3.5 rounded-2xl bg-forest-900 border border-white/20 text-white hover:bg-forest-950 transition-all shadow-md group focus:outline-none focus:ring-2 focus:ring-[#C3D9C0]"
+              href="#features"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#1B4329] text-white text-[13px] font-semibold hover:bg-[#236836] active:scale-[0.98] transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4329]"
             >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M3.6 2.5C3.3 2.8 3.1 3.3 3.1 4V20C3.1 20.7 3.3 21.2 3.6 21.5L3.7 21.6L13.5 11.8V11.6V11.4L3.7 1.6L3.6 2.5Z"
-                  fill="#8EA98A"
-                />
-                <path
-                  d="M16.8 15.1L13.5 11.8V11.4L16.8 8.1L16.9 8.2L20.8 10.4C21.9 11 21.9 12.2 20.8 12.8L16.9 15L16.8 15.1Z"
-                  fill="#FBF9F5"
-                />
-                <path
-                  d="M16.9 15L13.5 11.6L3.6 21.5C4 21.9 4.7 22 5.5 21.5L16.9 15Z"
-                  fill="#C3D9C0"
-                />
-                <path
-                  d="M16.9 8.2L5.5 1.7C4.7 1.2 4 1.3 3.6 1.7L13.5 11.6L16.9 8.2Z"
-                  fill="#E8EFE6"
-                />
-              </svg>
-              <div className="text-left">
-                <div className="text-[10px] uppercase tracking-wider text-white/70 leading-none">
-                  Get it on
-                </div>
-                <div className="text-sm font-bold tracking-wide text-white leading-tight mt-0.5">
-                  Google Play
-                </div>
-              </div>
+              Preview the app
             </a>
           </div>
-
         </div>
       </div>
     </section>

@@ -135,7 +135,7 @@ export default function SupportPage() {
       
       {/* Top Sticky Header */}
       <header className="sticky top-0 z-40 bg-[#FBF9F5]/92 backdrop-blur-md border-b border-[#E6EAE2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs font-semibold text-[#4A564A] hover:text-[#1B4329] transition-colors group"
@@ -164,22 +164,22 @@ export default function SupportPage() {
       </header>
 
       {/* Hero Section with Search Bar */}
-      <section className="pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#E6EAE2] bg-[#F7F5F0]/70 relative overflow-hidden">
+      <section className="pt-9 pb-10 sm:pt-11 sm:pb-12 border-b border-[#E6EAE2] bg-[#F7F5F0]/70 relative overflow-hidden">
         {/* Subtle botanical ambient glow */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#E8EFE6]/50 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 relative z-10">
           
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8EFE6] border border-[#C3D9C0]/70 text-[#1B4329] text-[10px] font-semibold tracking-[0.18em] uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8EFE6] border border-[#C3D9C0]/70 text-[#1B4329] text-[10px] font-semibold tracking-[0.18em] uppercase">
             <HelpCircle className="w-3.5 h-3.5 text-[#1B4329]" />
             <span>MY NUTRIFIT AI MEMBER CONCIERGE &amp; SUPPORT</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#192019] tracking-[-0.02em] leading-[1.15]">
+          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#192019] tracking-[-0.02em] leading-[1.15]">
             How can we help you today?
           </h1>
 
-          <p className="text-base sm:text-lg text-[#3E4A3E] max-w-2xl mx-auto leading-relaxed font-normal">
+          <p className="text-sm sm:text-[15px] text-[#3E4A3E] max-w-xl mx-auto leading-relaxed font-normal">
             Find step-by-step guidance for connecting Apple HealthKit and Health Connect, customizing low-FODMAP meal plans, managing biological targets, or submitting a request to our clinical support team.
           </p>
 
@@ -235,7 +235,7 @@ export default function SupportPage() {
       </section>
 
       {/* Main Support Grid: Quick Contact Card & FAQ Accordion */}
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-10 sm:py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           
           {/* Left Column: Quick Contact Cards (Span 4 cols) */}

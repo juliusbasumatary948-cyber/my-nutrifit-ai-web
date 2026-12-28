@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
+import NutriBot from "./NutriBot";
+import { PhoneShell3D } from "./DepthTilt3D";
 import {
   ChevronDown,
   Sun,
   Utensils,
   Croissant,
   Moon,
-  Plus,
   Home,
   Calendar,
   BarChart2,
@@ -145,12 +146,7 @@ export default function PhoneMockup() {
   ];
 
   return (
-    <div className="relative mx-auto w-full max-w-[272px] sm:max-w-[292px] select-none">
-      {/* Subtle soft botanical glow behind device */}
-      <div className="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(195,217,192,0.34)_0%,rgba(27,67,41,0.08)_45%,transparent_72%)] rounded-[44px] -z-10 pointer-events-none" />
-
-      {/* Outer Phone Frame */}
-      <div className="relative rounded-[36px] p-2 bg-[#1E221E] shadow-2xl border border-[#C8D1C4]/70">
+    <PhoneShell3D className="mx-auto">
         {/* Screen Surface */}
         <div className="relative rounded-[28px] bg-[#F5F4EF] overflow-hidden text-[#192019] flex flex-col">
           
@@ -406,15 +402,15 @@ export default function PhoneMockup() {
             </div>
           )}
 
-          {/* Floating Green '+' Action Button */}
+          {/* Floating NutriBot Quick Action Button */}
           {activeNav === "home" && (
             <button
               type="button"
               onClick={quickAddNext}
               aria-label="Quick log meal"
-              className="absolute bottom-14 right-3 w-9 h-9 rounded-full bg-[#1B5E32] text-white shadow-lg hover:bg-[#164D29] active:scale-95 transition-all flex items-center justify-center z-20"
+              className="absolute bottom-14 right-2.5 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center z-20 focus:outline-none"
             >
-              <Plus className="w-4 h-4 stroke-[2.5]" />
+              <NutriBot compact />
             </button>
           )}
 
@@ -450,11 +446,21 @@ export default function PhoneMockup() {
                   activeNav === "activity" ? "bg-[#E8F3EB] text-[#1B5E32]" : "text-[#6E756E] hover:text-[#192019]"
                 }`}
               >
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="14" cy="4" r="1.75" />
-                  <path d="M10 21l2-5 3 2v4" />
-                  <path d="M6 15l3-3 3 1 3-3 3 1" />
-                  <path d="M9 12l2-3 4 1" />
+                <svg
+                  className="w-3.5 h-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="15" cy="4.5" r="1.9" />
+                  <path d="M6.5 11.5 9 9l3.8-.2L15.5 11.5l3-1" />
+                  <path d="M12.5 8.8 10.4 13.8" />
+                  <path d="M10.4 13.8 14 15.8l-.4 4.7" />
+                  <path d="M10.4 13.8 7 19.5" />
                 </svg>
                 <span className="text-[7px] font-medium mt-0.5">Activity</span>
               </button>
@@ -484,7 +490,6 @@ export default function PhoneMockup() {
           </div>
 
         </div>
-      </div>
-    </div>
+    </PhoneShell3D>
   );
 }

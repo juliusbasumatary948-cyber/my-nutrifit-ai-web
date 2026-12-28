@@ -39,17 +39,17 @@ export default function ShopPage() {
         <Header />
 
         {/* Minimal Storefront Header */}
-        <section className="pt-12 pb-10 border-b border-[#E6EAE2]/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <section className="pt-9 pb-8 border-b border-[#E6EAE2]/80">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="max-w-2xl space-y-3">
+              <div className="max-w-2xl space-y-2.5">
                 <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#526B4E]">
                   My NutriFit Ai Store
                 </div>
-                <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[#192019] tracking-[-0.025em] leading-[1.12]">
+                <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#192019] tracking-[-0.02em] leading-[1.15]">
                   Gear &amp; Nutrition Essentials.
                 </h1>
-                <p className="text-base text-[#4A564A] leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-[#4A564A] leading-relaxed">
                   Clean kitchen portion tools, minimalist home strength equipment, and unflavored staples designed for consistency.
                 </p>
               </div>
@@ -112,18 +112,18 @@ export default function ShopPage() {
         </section>
 
         {/* Product Catalog Grid or Clean Coming Soon Notice */}
-        <section className="py-12 md:py-16 flex-1">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-10 md:py-12 flex-1">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             {products.length === 0 ? (
-              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 sm:p-14 text-center border border-[#E6EAE2] shadow-sm space-y-5 max-w-2xl mx-auto">
+              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 sm:p-10 text-center border border-[#E6EAE2] shadow-sm space-y-4 max-w-xl mx-auto">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8EFE6] border border-[#C3D9C0] text-[11px] font-semibold tracking-wide text-[#1B4329]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#236836]" />
                   Coming Soon
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-semibold text-[#192019] tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-semibold text-[#192019] tracking-tight">
                   Our Product Catalog Is Launching Soon.
                 </h2>
-                <p className="text-sm sm:text-base text-[#4A564A] leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-[#4A564A] leading-relaxed">
                   We have cleared all placeholder listings while we finalize real photography, verified gear specs, and clean nutrition staples for launch.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">

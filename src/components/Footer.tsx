@@ -9,8 +9,8 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="bg-[#F7F5F0] border-t border-[#E6EAE2] pt-12 pb-10 text-[#192019]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <footer className="bg-[#F7F5F0] border-t border-[#E6EAE2] pt-10 pb-8 text-[#192019]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Legal & Privacy + Existing Support Links */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pb-8 border-b border-[#E6EAE2]">

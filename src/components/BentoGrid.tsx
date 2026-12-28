@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
+import NutriBot from "./NutriBot";
+import { DepthTilt3D, PhoneShell3D } from "./DepthTilt3D";
 import {
   ChevronRight,
   Home,
@@ -17,6 +19,34 @@ import {
 } from "lucide-react";
 
 type ScanModeKey = "food" | "barcode" | "nutrition";
+type FeatureKey = "nutrition-planner" | "workout-guidance" | "smart-scanner";
+
+const FEATURE_DURATION_MS = 7000;
+
+const featureItems: {
+  key: FeatureKey;
+  title: string;
+  description: string;
+}[] = [
+    {
+      key: "nutrition-planner",
+      title: "Your Nutrition. Your Goals. Your Plan.",
+      description:
+        "Get personalized daily meal plans designed around your calorie requirements, nutritional needs, fitness goals, activity levels and food preferences.",
+    },
+    {
+      key: "workout-guidance",
+      title: "AI Fitness & Workout Guidance",
+      description:
+        "Explore guided workouts and exercise demonstrations for every major muscle group. Learn proper exercise techniques, understand targeted muscles, and build structured workouts around your fitness goals.",
+    },
+    {
+      key: "smart-scanner",
+      title: "Scan Food, Barcodes & Nutrition Labels.",
+      description:
+        "Log meals in seconds without manual typing. Choose how you capture your food and My NutriFit Ai logs the estimated calories and macros.",
+    },
+  ];
 
 // Auto-swipe rotation order inside mobile preview: Scan Barcode -> Scan Food -> Scan Nutrition -> repeat
 const scanRotationOrder: ScanModeKey[] = ["barcode", "food", "nutrition"];
@@ -28,6 +58,8 @@ const scanModes: {
   title: string;
   shortLabel: string;
   detectedLabel: string;
+  calloutTitle: string;
+  calloutBody: string;
   itemName: string;
   kcal: string;
   protein: string;
@@ -41,6 +73,9 @@ const scanModes: {
       title: "Scan Food",
       shortLabel: "Food",
       detectedLabel: "Plate Identified",
+      calloutTitle: "Photo Recognition",
+      calloutBody:
+        "Spots dishes on your plate and returns estimated calories and macros.",
       itemName: "Avocado, Eggs & Artisan Sourdough",
       kcal: "665 kcal",
       protein: "35g",
@@ -54,6 +89,9 @@ const scanModes: {
       title: "Scan Barcode",
       shortLabel: "Barcode",
       detectedLabel: "Barcode Matched",
+      calloutTitle: "Barcode Lookup",
+      calloutBody:
+        "Matches packaged food barcodes to serving size and macro breakdowns.",
       itemName: "Organic Greek Yogurt (170g)",
       kcal: "130 kcal",
       protein: "18g",
@@ -67,6 +105,9 @@ const scanModes: {
       title: "Scan Nutrition",
       shortLabel: "Nutrition",
       detectedLabel: "Label Extracted",
+      calloutTitle: "Label Reader",
+      calloutBody:
+        "Reads printed Nutrition Facts panels directly into structured macros.",
       itemName: "Sprouted Oat & Seed Mix (40g)",
       kcal: "160 kcal",
       protein: "12g",
@@ -310,12 +351,24 @@ const goalPlans: {
   ];
 
 export default function BentoGrid() {
-  // Card 1: Active nutrition goal, weekday, and Planner tab selector
+  const baseId = useId().replace(/:/g, "");
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const plannerStageRef = useRef<HTMLDivElement | null>(null);
+  const headingRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Automatically advancing accordion index (loops 0 -> 1 -> 2 -> 0)
+  const [activeFeature, setActiveFeature] = useState<number>(0);
+  const [cycleSeed, setCycleSeed] = useState<number>(0);
+  const [isSectionVisible, setIsSectionVisible] = useState<boolean>(true);
+  const [plannerNotesRevealed, setPlannerNotesRevealed] = useState<boolean>(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
+
+  // Feature 1: Active nutrition goal, weekday, and Planner tab selector
   const [selectedGoal, setSelectedGoal] = useState<GoalKey>("weight-loss");
   const [plannerTab, setPlannerTab] = useState<PlannerTabKey>("for-you");
   const [selectedDay, setSelectedDay] = useState<string>("9");
 
-  // Card 3: Continuous auto-swiping Food / Barcode / Nutrition Label scanner
+  // Feature 3: Continuous auto-swiping Food / Barcode / Nutrition Label scanner
   const [slideIndex, setSlideIndex] = useState<number>(0);
   const [animateSlide, setAnimateSlide] = useState<boolean>(true);
   const [manualResetTick, setManualResetTick] = useState<number>(0);
@@ -328,14 +381,109 @@ export default function BentoGrid() {
 
   const activeScanMode = scanRotationOrder[slideIndex % scanRotationOrder.length];
 
+  // Track reduced-motion user preference dynamically
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => setPrefersReducedMotion(mq.matches);
+    syncPreference();
+    mq.addEventListener("change", syncPreference);
+    return () => mq.removeEventListener("change", syncPreference);
+  }, []);
+
+  // Only advance timers while #features is visible in viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) {
+          setIsSectionVisible(entries[0].isIntersecting);
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Reveal Planner side notes smoothly once >= 50% of the feature section enters view
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const checkScrollReveal = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.height <= 0 || vh <= 0) return false;
+      const visiblePx = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+      const ratio = visiblePx / Math.min(rect.height, vh);
+      if (ratio >= 0.5) {
+        setPlannerNotesRevealed((prev) => {
+          if (!prev) {
+            setCycleSeed((s) => s + 1);
+          }
+          return true;
+        });
+        return true;
+      }
+      return false;
+    };
+
+    if (checkScrollReveal()) return;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          if (entry.intersectionRatio >= 0.5) {
+            setPlannerNotesRevealed((prev) => {
+              if (!prev) {
+                setCycleSeed((s) => s + 1);
+              }
+              return true;
+            });
+          } else {
+            checkScrollReveal();
+          }
+        },
+        { threshold: [0, 0.25, 0.5, 0.75] }
+      );
+      observer.observe(el);
+    }
+
+    const onScrollOrResize = () => checkScrollReveal();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
+  }, []);
+
+  // Automatically advance feature accordion and loop smoothly (disabled for reduced motion)
+  useEffect(() => {
+    if (prefersReducedMotion || !isSectionVisible) return;
+    const timer = setTimeout(() => {
+      setActiveFeature((prev) => (prev + 1) % featureItems.length);
+      setCycleSeed((s) => s + 1);
+    }, FEATURE_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [activeFeature, cycleSeed, isSectionVisible, prefersReducedMotion]);
+
+  // Auto-swipe Smart Scanner inside Feature 3 when active and motion is permitted
+  useEffect(() => {
+    if (prefersReducedMotion || !isSectionVisible || activeFeature !== 2) return;
     const timer = setInterval(() => {
       setAnimateSlide(true);
       setSlideIndex((prev) => (prev >= scanRotationOrder.length ? 1 : prev + 1));
     }, 2800);
 
     return () => clearInterval(timer);
-  }, [manualResetTick]);
+  }, [activeFeature, isSectionVisible, manualResetTick, prefersReducedMotion]);
 
   useEffect(() => {
     if (slideIndex !== scanRotationOrder.length) return;
@@ -347,10 +495,39 @@ export default function BentoGrid() {
     return () => clearTimeout(snap);
   }, [slideIndex]);
 
+  const selectFeature = (index: number) => {
+    setActiveFeature(index);
+    setCycleSeed((s) => s + 1);
+  };
+
+  const resetFeatureCycle = () => {
+    setCycleSeed((s) => s + 1);
+  };
+
+  const handleFeatureKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let targetIndex: number | null = null;
+    if (e.key === "ArrowDown") {
+      targetIndex = (index + 1) % featureItems.length;
+    } else if (e.key === "ArrowUp") {
+      targetIndex = (index - 1 + featureItems.length) % featureItems.length;
+    } else if (e.key === "Home") {
+      targetIndex = 0;
+    } else if (e.key === "End") {
+      targetIndex = featureItems.length - 1;
+    }
+
+    if (targetIndex !== null) {
+      e.preventDefault();
+      selectFeature(targetIndex);
+      headingRefs.current[targetIndex]?.focus();
+    }
+  };
+
   const selectScanMode = (mode: ScanModeKey) => {
-    setAnimateSlide(true);
+    setAnimateSlide(!prefersReducedMotion);
     setSlideIndex(scanRotationOrder.indexOf(mode));
     setManualResetTick((t) => t + 1);
+    resetFeatureCycle();
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -365,8 +542,7 @@ export default function BentoGrid() {
       const nextIdx =
         diffX > 0
           ? (currentIdx + 1) % scanRotationOrder.length
-          : (currentIdx - 1 + scanRotationOrder.length) %
-          scanRotationOrder.length;
+          : (currentIdx - 1 + scanRotationOrder.length) % scanRotationOrder.length;
       selectScanMode(scanRotationOrder[nextIdx]);
     }
     touchStartX.current = null;
@@ -382,379 +558,564 @@ export default function BentoGrid() {
         ? "Previous Logged Meals"
         : activeDayObj.title;
 
+  const notesOpen = activeFeature === 0 && (plannerNotesRevealed || prefersReducedMotion);
+  const activeScan = scanModes.find((m) => m.key === activeScanMode)!;
+  const activeScanLogged = Boolean(scanLogged[activeScanMode]);
+  const scannerNotesOpen = activeFeature === 2 && (isSectionVisible || prefersReducedMotion);
+
   return (
-    <section id="features" className="py-16 md:py-24 bg-[#F7F5F0]/55 border-b border-[#E6EAE2]/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      ref={sectionRef}
+      id="features"
+      aria-label="Core Features Showcase"
+      className="scroll-mt-20 py-14 md:py-20 bg-transparent overflow-x-clip"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          data-testid="features-showcase"
+          className="min-w-0 px-2 py-4 sm:px-4 sm:py-6"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Column: Compact Vertical Feature Headings with Animated Progress Line & Expandable Description */}
+            <div className="lg:col-span-5 min-w-0 max-w-[440px] space-y-5">
+              {featureItems.map((item, idx) => {
+                const isActive = activeFeature === idx;
+                const buttonId = `${baseId}-feature-tab-${idx}`;
+                const panelId = `${baseId}-feature-panel-${idx}`;
 
-        {/* Bento Grid Container */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
-
-          {/* CARD 1: Your Nutrition & Daily Planner (Span 12 cols) */}
-          <div className="md:col-span-12 bg-white/95 rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-colors duration-200">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-6 flex flex-col justify-center">
-                <h3 className="text-2xl sm:text-3xl font-semibold text-[#192019] tracking-tight leading-tight mb-3">
-                  Your Nutrition. Your Goals. Your Plan.
-                </h3>
-                <p className="text-sm sm:text-base text-[#4A564A] leading-relaxed mb-6">
-                  Get personalized daily meal plans designed around your calorie requirements, nutritional needs, fitness goals, activity levels and food preferences.
-                </p>
-
-                {/* 6 Commanding Interactive Goal Pills (No Green Highlight) */}
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {goalPlans.map((goal) => (
-                    <button
-                      key={goal.key}
-                      type="button"
-                      onClick={() => setSelectedGoal(goal.key)}
-                      className="px-4 py-2 rounded-full text-sm sm:text-[15px] font-semibold tracking-tight bg-[#FBF9F5] text-[#192019] border border-[#E6EAE2] hover:border-[#C8D1C4] hover:bg-[#F2EFE9] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192019]"
+                return (
+                  <div
+                    key={item.key}
+                    data-feature-key={item.key}
+                    data-active={isActive ? "true" : "false"}
+                    className="relative pl-5 py-0.5"
+                  >
+                    {/* Slim Vertical Track & Animated Progress Fill Line */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute left-0 top-1 bottom-1 w-[2.5px] rounded-full bg-[#DCE2D8] overflow-hidden"
                     >
-                      {goal.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
+                      {isActive && (
+                        <span
+                          key={`${activeFeature}-${cycleSeed}`}
+                          data-testid={`feature-progress-${idx}`}
+                          className="feature-progress-line block w-full h-full rounded-full bg-[#1B4329]"
+                          style={{
+                            animationDuration: `${FEATURE_DURATION_MS}ms`,
+                            animationPlayState:
+                              isSectionVisible && !prefersReducedMotion ? "running" : "paused",
+                          }}
+                        />
+                      )}
+                    </div>
 
-              {/* Right Side Box: Realistic Mobile Phone Frame with Planner UI */}
-              <div className="lg:col-span-6 flex justify-center lg:justify-end">
-                <div className="relative mx-auto lg:ml-auto lg:mr-0 w-full max-w-[272px] sm:max-w-[292px] select-none">
-                  {/* Soft botanical aura behind phone */}
-                  <div className="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(195,217,192,0.34)_0%,rgba(27,67,41,0.08)_45%,transparent_72%)] rounded-[44px] -z-10 pointer-events-none" />
+                    <h3 className="m-0">
+                      <button
+                        ref={(el) => {
+                          headingRefs.current[idx] = el;
+                        }}
+                        id={buttonId}
+                        type="button"
+                        aria-expanded={isActive}
+                        aria-controls={panelId}
+                        onClick={() => selectFeature(idx)}
+                        onKeyDown={(e) => handleFeatureKeyDown(e, idx)}
+                        className={`w-full text-left text-[17px] sm:text-[19px] leading-snug tracking-tight transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4329] rounded-md ${isActive
+                          ? "font-semibold text-[#192019]"
+                          : "font-medium text-[#5A655A] hover:text-[#192019]"
+                          }`}
+                      >
+                        {item.title}
+                      </button>
+                    </h3>
 
-                  {/* Outer Dark Phone Bezel */}
-                  <div className="relative rounded-[36px] p-2 bg-[#1E221E] shadow-2xl border border-[#C8D1C4]/70">
-                    {/* Inner Screen Surface */}
-                    <div className="relative rounded-[28px] bg-[#F5F4EF] overflow-hidden text-[#192019] flex flex-col">
-                      {/* Slim Status Bar */}
-                      <div className="pt-2 pb-1 px-4 flex items-center justify-between text-[9px] font-medium text-[#192019]">
-                        <span className="tabular-nums">9:41</span>
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#192019]" />
-                        <div className="flex items-center gap-1 text-[8.5px] text-[#4A564A]">
-                          <span>5G</span>
-                          <span className="tabular-nums font-semibold">64%</span>
+                    {isActive && (
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        className="mt-2.5 space-y-3.5 animate-fadeIn"
+                      >
+                        <p className="text-sm sm:text-[15px] text-[#4A564A] leading-relaxed">
+                          {item.description}
+                        </p>
+
+                        {/* Feature 1 Interactive Goal Pills */}
+                        {item.key === "nutrition-planner" && (
+                          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            {goalPlans.map((goal) => {
+                              const goalActive = selectedGoal === goal.key;
+                              return (
+                                <button
+                                  key={goal.key}
+                                  type="button"
+                                  aria-pressed={goalActive}
+                                  onClick={() => {
+                                    setSelectedGoal(goal.key);
+                                    resetFeatureCycle();
+                                  }}
+                                  className={`px-3 py-1 rounded-full text-xs sm:text-[13px] font-medium tracking-tight border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192019] ${goalActive
+                                    ? "bg-[#EFECE4] text-[#192019] border-[#192019]"
+                                    : "bg-[#FBF9F5] text-[#192019] border-[#E6EAE2] hover:border-[#C8D1C4] hover:bg-[#F2EFE9]"
+                                    }`}
+                                >
+                                  {goal.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        {/* Feature 3 Interactive Scan Mode Selectors */}
+                        {item.key === "smart-scanner" && (
+                          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                            {scanModes.map((mode) => {
+                              const isSelected = activeScanMode === mode.key;
+                              const Icon =
+                                mode.key === "food"
+                                  ? Camera
+                                  : mode.key === "barcode"
+                                    ? ScanBarcode
+                                    : ScanText;
+
+                              return (
+                                <button
+                                  key={mode.key}
+                                  type="button"
+                                  aria-pressed={isSelected}
+                                  onClick={() => selectScanMode(mode.key)}
+                                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-[13.5px] font-medium tracking-tight border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 ${isSelected
+                                    ? "bg-forest-800 text-white border-forest-800 shadow-sm"
+                                    : "bg-[#FBF9F5] text-[#192019] border-[#E6EAE2] hover:border-[#C3D9C0] hover:bg-[#E8EFE6]/60"
+                                    }`}
+                                >
+                                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                                  <span>{mode.title}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right Column: Compact Synced Visual Stage Proportional to Left List */}
+            <div className="lg:col-span-7 min-w-0 flex items-center justify-center">
+              <div
+                ref={plannerStageRef}
+                data-testid="feature-visual-stage"
+                className="relative w-full min-h-[410px] lg:min-h-[470px] flex items-center justify-center"
+              >
+                {/* VISUAL 1: Compact 3D Mobile Phone Frame with Interactive Planner UI + Scroll-Triggered Side Notes */}
+                <div
+                  key="visual-planner"
+                  aria-hidden={activeFeature !== 0}
+                  className={`w-full flex justify-center transition-opacity duration-300 ${activeFeature === 0
+                    ? "relative z-10 opacity-100 visible pointer-events-auto"
+                    : "absolute inset-0 z-0 opacity-0 invisible pointer-events-none items-center"
+                    }`}
+                >
+                  <div className="relative flex flex-col items-center w-full sm:w-auto">
+                    <PhoneShell3D compact className="mx-auto">
+                      {/* Inner Screen Surface */}
+                      <div className="relative rounded-[23px] bg-[#F5F4EF] overflow-hidden text-[#192019] flex flex-col">
+                        {/* Slim Status Bar */}
+                        <div className="pt-1.5 pb-0.5 px-3.5 flex items-center justify-between text-[8px] font-medium text-[#192019]">
+                          <span className="tabular-nums">9:41</span>
+                          <div className="w-2 h-2 rounded-full bg-[#192019]" />
+                          <div className="flex items-center gap-1 text-[7.5px] text-[#4A564A]">
+                            <span>5G</span>
+                            <span className="tabular-nums font-semibold">64%</span>
+                          </div>
+                        </div>
+
+                        {/* Screen Body */}
+                        <div className="px-2.5 pb-12 space-y-1.5">
+                          {/* Planner Header */}
+                          <div className="px-0.5 pt-0.5 text-[14px] font-bold tracking-tight text-[#192019] leading-none">
+                            Planner
+                          </div>
+
+                          {/* Segmented Tab Control */}
+                          <div className="grid grid-cols-3 bg-[#EAE9E2] p-0.5 rounded-full border border-[#DFDFD6]">
+                            {(
+                              [
+                                { key: "plan", label: "Plan" },
+                                { key: "for-you", label: "For you" },
+                                { key: "previous", label: "Previous" },
+                              ] as { key: PlannerTabKey; label: string }[]
+                            ).map((tab) => {
+                              const active = plannerTab === tab.key;
+                              return (
+                                <button
+                                  key={tab.key}
+                                  type="button"
+                                  onClick={() => {
+                                    setPlannerTab(tab.key);
+                                    resetFeatureCycle();
+                                  }}
+                                  className={`py-0.5 rounded-full text-[9px] transition-all focus:outline-none ${active
+                                    ? "bg-[#FBF9F5] text-[#192019] font-semibold border border-[#C3D9C0] shadow-sm"
+                                    : "text-[#5C665C] hover:text-[#192019] font-medium"
+                                    }`}
+                                >
+                                  {tab.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {/* 7-Day Calendar Strip */}
+                          <div className="grid grid-cols-7 gap-0.5">
+                            {plannerWeekDays.map((day) => {
+                              const isActive = selectedDay === day.date;
+                              return (
+                                <button
+                                  key={day.date}
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedDay(day.date);
+                                    resetFeatureCycle();
+                                  }}
+                                  className={`rounded-lg py-1 flex flex-col items-center justify-center border transition-all ${isActive
+                                    ? "bg-[#1B5E32] border-[#1B5E32] text-white shadow-sm"
+                                    : "bg-white border-[#E7E6DF] text-[#192019] hover:border-[#C3D9C0]"
+                                    }`}
+                                >
+                                  <span
+                                    className={`text-[5.5px] font-semibold uppercase tracking-wide ${isActive ? "text-white/85" : "text-[#7A817A]"
+                                      }`}
+                                  >
+                                    {day.label}
+                                  </span>
+                                  <span className="text-[8.5px] font-bold tabular-nums leading-tight mt-0.5">
+                                    {day.date}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {/* Daily Calorie & Macro Target Card */}
+                          <div className="bg-white rounded-xl p-2 border border-[#ECEAE3] shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-1.5">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-baseline gap-1 tabular-nums">
+                                <span className="text-[14px] font-bold tracking-tight text-[#192019]">
+                                  {currentGoal.kcalTarget}
+                                </span>
+                                <span className="text-[9px] font-semibold text-[#1B5E32]">
+                                  kcal
+                                </span>
+                              </div>
+                              <span className="inline-flex items-center gap-1 text-[8px] font-medium text-[#6E766E]">
+                                <span>Edit Target</span>
+                                <Pencil className="w-2 h-2" />
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-4 gap-1">
+                              {/* Protein */}
+                              <div className="bg-[#F4F7FC] border border-[#E3EAF6] rounded-lg px-1 py-1 text-center">
+                                <div className="flex items-center justify-center gap-0.5">
+                                  <span className="w-1 h-1 rounded-full bg-[#4B7BEC]" />
+                                  <span className="text-[6.5px] font-medium text-[#3B4454]">Protein</span>
+                                </div>
+                                <div className="text-[8.5px] font-bold text-[#192019] tabular-nums mt-0.5">
+                                  {currentGoal.proteinTarget}
+                                </div>
+                              </div>
+
+                              {/* Carbs */}
+                              <div className="bg-[#FCF7F0] border border-[#F5E8D6] rounded-lg px-1 py-1 text-center">
+                                <div className="flex items-center justify-center gap-0.5">
+                                  <span className="w-1 h-1 rounded-full bg-[#D9822B]" />
+                                  <span className="text-[6.5px] font-medium text-[#4D3F30]">Carbs</span>
+                                </div>
+                                <div className="text-[8.5px] font-bold text-[#192019] tabular-nums mt-0.5">
+                                  {currentGoal.carbsTarget}
+                                </div>
+                              </div>
+
+                              {/* Fat */}
+                              <div className="bg-[#FCF4F4] border border-[#F5DFDF] rounded-lg px-1 py-1 text-center">
+                                <div className="flex items-center justify-center gap-0.5">
+                                  <span className="w-1 h-1 rounded-full bg-[#D94E4E]" />
+                                  <span className="text-[6.5px] font-medium text-[#523737]">Fat</span>
+                                </div>
+                                <div className="text-[8.5px] font-bold text-[#192019] tabular-nums mt-0.5">
+                                  {currentGoal.fatTarget}
+                                </div>
+                              </div>
+
+                              {/* Fiber */}
+                              <div className="bg-[#F2F7F2] border border-[#E2ECE2] rounded-lg px-1 py-1 text-center">
+                                <div className="flex items-center justify-center gap-0.5">
+                                  <span className="w-1 h-1 rounded-full bg-[#236836]" />
+                                  <span className="text-[6.5px] font-medium text-[#2E4231]">Fiber</span>
+                                </div>
+                                <div className="text-[8.5px] font-bold text-[#192019] tabular-nums mt-0.5">
+                                  {currentGoal.fiberTarget}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Section Subheading */}
+                          <div className="text-[10.5px] font-bold text-[#192019] tracking-tight pt-0.5">
+                            {plannerHeading}
+                          </div>
+
+                          {/* 3 Meal Cards: Breakfast, Lunch, Dinner (No Snacks) */}
+                          <div className="space-y-1">
+                            {currentGoal.meals.map((meal) => (
+                              <div
+                                key={meal.slot}
+                                className="bg-white rounded-lg p-1.5 border border-[#ECEAE3] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center gap-2 hover:border-[#C3D9C0] transition-colors"
+                              >
+                                <div className="relative w-8 h-8 rounded-md overflow-hidden border border-[#E6EAE2] shrink-0 bg-[#FBF9F5]">
+                                  <Image
+                                    src={meal.image}
+                                    alt={`${meal.slot}: ${meal.dish}`}
+                                    fill
+                                    sizes="32px"
+                                    className="object-cover object-center"
+                                  />
+                                </div>
+
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-[9px] font-bold text-[#192019] leading-tight">
+                                    {meal.slot}
+                                    <span className="text-[#8E958E] mx-1 font-normal">&middot;</span>
+                                    <span className="font-semibold text-[#1B5E32] tabular-nums">
+                                      {meal.kcal}
+                                    </span>
+                                  </div>
+                                  <div className="text-[8.5px] text-[#3E4A3E] font-medium leading-tight line-clamp-1 mt-0.5">
+                                    {meal.dish}
+                                  </div>
+                                  <div className="text-[7.5px] text-[#7A817A] tabular-nums mt-0.5">
+                                    {meal.macros}
+                                  </div>
+                                </div>
+
+                                <ChevronRight className="w-3 h-3 text-[#9AA29A] shrink-0" />
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Footer Alignment Caption */}
+                          <p className="text-center italic text-[8px] text-[#7A817A] pt-0.5">
+                            Balanced meal ideas aligned with your daily targets
+                          </p>
+                        </div>
+
+                        {/* Floating NutriBot Companion */}
+                        <div
+                          aria-hidden="true"
+                          className="absolute bottom-11 right-2 flex items-center justify-center z-20 scale-90"
+                        >
+                          <NutriBot compact />
+                        </div>
+
+                        {/* Floating Pill Bottom Navigation Bar */}
+                        <div className="absolute inset-x-1.5 bottom-1.5 z-10">
+                          <div className="bg-white/95 rounded-full px-1 py-0.5 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
+                            <div className="flex flex-col items-center justify-center py-0.5 rounded-full text-[#6E756E]">
+                              <Home className="w-3 h-3" />
+                              <span className="text-[6.5px] font-medium mt-0.5">Home</span>
+                            </div>
+                            <div className="flex flex-col items-center justify-center py-0.5 rounded-full bg-[#E8F3EB] text-[#1B5E32]">
+                              <Calendar className="w-3 h-3" />
+                              <span className="text-[6.5px] font-semibold mt-0.5">Planner</span>
+                            </div>
+                            <div className="flex flex-col items-center justify-center py-0.5 rounded-full text-[#6E756E]">
+                              <svg
+                                className="w-3 h-3"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.9"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <circle cx="15" cy="4.5" r="1.9" />
+                                <path d="M6.5 11.5 9 9l3.8-.2L15.5 11.5l3-1" />
+                                <path d="M12.5 8.8 10.4 13.8" />
+                                <path d="M10.4 13.8 14 15.8l-.4 4.7" />
+                                <path d="M10.4 13.8 7 19.5" />
+                              </svg>
+                              <span className="text-[6.5px] font-medium mt-0.5">Activity</span>
+                            </div>
+                            <div className="flex flex-col items-center justify-center py-0.5 rounded-full text-[#6E756E]">
+                              <BarChart2 className="w-3 h-3" />
+                              <span className="text-[6.5px] font-medium mt-0.5">Progress</span>
+                            </div>
+                            <div className="flex flex-col items-center justify-center py-0.5 rounded-full text-[#6E756E]">
+                              <User className="w-3 h-3" />
+                              <span className="text-[6.5px] font-medium mt-0.5">Profile</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </PhoneShell3D>
+
+                    {/* Staggered Editorial Side Notes (1. AI Meal Planner left -> 2. Built for Your Region left -> 3. AI Nutritionist right pointing to NutriBot) */}
+                    <div className="mt-4 w-full max-w-[300px] space-y-2.5 sm:mt-0 sm:contents">
+                      {/* Note 1 (1st, Left Top): AI Meal Planner */}
+                      <div
+                        data-testid="planner-callout-1"
+                        data-open={notesOpen ? "true" : "false"}
+                        style={{
+                          transitionDelay: notesOpen && !prefersReducedMotion ? "0ms" : "0ms",
+                        }}
+                        className={`planner-callout glass-note relative sm:absolute sm:-left-[132px] sm:top-[44px] z-20 w-full sm:w-[178px] rounded-2xl p-3 text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${notesOpen
+                          ? "opacity-100 translate-y-0 sm:translate-x-0 scale-100"
+                          : "opacity-0 translate-y-2 sm:translate-y-0 sm:translate-x-4 scale-95 pointer-events-none"
+                          }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="hidden sm:block absolute top-6 -right-[6px] w-3 h-3 rotate-45 bg-[#ECF3EB]/60 backdrop-blur-md border-t border-r border-white/80"
+                        />
+                        <div className="text-[11px] font-semibold text-[#1B4329] tracking-tight">
+                          AI Meal Planner
+                        </div>
+                        <div className="mt-0.5 text-[13px] font-bold text-[#192019] tabular-nums leading-tight">
+                          {currentGoal.kcalTarget} kcal Target
+                        </div>
+                        <div className="text-[10px] text-[#5C665C]">
+                          Daily Meal Schedule
+                        </div>
+                        <div
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-full rounded-full overflow-hidden flex gap-0.5"
+                        >
+                          <span className="flex-[3] bg-[#4B7BEC] rounded-full" />
+                          <span className="flex-[4] bg-[#D9822B] rounded-full" />
+                          <span className="flex-[2] bg-[#D94E4E] rounded-full" />
+                          <span className="flex-1 bg-[#236836] rounded-full" />
+                        </div>
+                        <div className="mt-1.5 text-[9.5px] font-medium text-[#3E4A3E] tabular-nums">
+                          {currentGoal.proteinTarget} P · {currentGoal.carbsTarget} C · {currentGoal.fatTarget} F
                         </div>
                       </div>
 
-                      {/* Screen Body */}
-                      <div className="px-3 pb-16 space-y-2.5">
-                        {/* Planner Header */}
-                        <div className="px-0.5 pt-0.5 text-[17px] font-bold tracking-tight text-[#192019] leading-none">
-                          Planner
+                      {/* Note 2 (2nd, Left Mid): Built for Your Region */}
+                      <div
+                        data-testid="planner-callout-2"
+                        data-open={notesOpen ? "true" : "false"}
+                        style={{
+                          transitionDelay: notesOpen && !prefersReducedMotion ? "420ms" : "0ms",
+                        }}
+                        className={`planner-callout glass-note relative sm:absolute sm:-left-[152px] sm:bottom-[138px] z-20 w-full sm:w-[180px] rounded-2xl p-3 text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${notesOpen
+                          ? "opacity-100 translate-y-0 sm:translate-x-0 scale-100"
+                          : "opacity-0 translate-y-2 sm:translate-y-0 sm:translate-x-4 scale-95 pointer-events-none"
+                          }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="hidden sm:block absolute top-1/2 -translate-y-1/2 -right-[6px] w-3 h-3 rotate-45 bg-[#ECF3EB]/60 backdrop-blur-md border-t border-r border-white/80"
+                        />
+                        <div className="text-[11px] font-semibold text-[#1B4329] tracking-tight">
+                          Built for Your Region
                         </div>
-
-                        {/* Segmented Tab Control */}
-                        <div className="grid grid-cols-3 bg-[#EAE9E2] p-0.5 rounded-full border border-[#DFDFD6]">
-                          {(
-                            [
-                              { key: "plan", label: "Plan" },
-                              { key: "for-you", label: "For you" },
-                              { key: "previous", label: "Previous" },
-                            ] as { key: PlannerTabKey; label: string }[]
-                          ).map((tab) => {
-                            const active = plannerTab === tab.key;
-                            return (
-                              <button
-                                key={tab.key}
-                                type="button"
-                                onClick={() => setPlannerTab(tab.key)}
-                                className={`py-1 rounded-full text-[10px] transition-all focus:outline-none ${active
-                                    ? "bg-[#FBF9F5] text-[#192019] font-semibold border border-[#C3D9C0] shadow-sm"
-                                    : "text-[#5C665C] hover:text-[#192019] font-medium"
-                                  }`}
-                              >
-                                {tab.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-
-                        {/* 7-Day Calendar Strip */}
-                        <div className="grid grid-cols-7 gap-1">
-                          {plannerWeekDays.map((day) => {
-                            const isActive = selectedDay === day.date;
-                            return (
-                              <button
-                                key={day.date}
-                                type="button"
-                                onClick={() => setSelectedDay(day.date)}
-                                className={`rounded-xl py-1.5 flex flex-col items-center justify-center border transition-all ${isActive
-                                    ? "bg-[#1B5E32] border-[#1B5E32] text-white shadow-sm"
-                                    : "bg-white border-[#E7E6DF] text-[#192019] hover:border-[#C3D9C0]"
-                                  }`}
-                              >
-                                <span
-                                  className={`text-[6.5px] font-semibold uppercase tracking-wide ${isActive ? "text-white/85" : "text-[#7A817A]"
-                                    }`}
-                                >
-                                  {day.label}
-                                </span>
-                                <span className="text-[10px] font-bold tabular-nums leading-tight mt-0.5">
-                                  {day.date}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-
-                        {/* Daily Calorie & Macro Target Card */}
-                        <div className="bg-white rounded-2xl p-2.5 border border-[#ECEAE3] shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-baseline gap-1 tabular-nums">
-                              <span className="text-[17px] font-bold tracking-tight text-[#192019]">
-                                {currentGoal.kcalTarget}
-                              </span>
-                              <span className="text-[10px] font-semibold text-[#1B5E32]">
-                                kcal
-                              </span>
-                            </div>
-                            <span className="inline-flex items-center gap-1 text-[9px] font-medium text-[#6E766E]">
-                              <span>Edit Target</span>
-                              <Pencil className="w-2.5 h-2.5" />
-                            </span>
-                          </div>
-
-                          <div className="grid grid-cols-4 gap-1">
-                            {/* Protein */}
-                            <div className="bg-[#F4F7FC] border border-[#E3EAF6] rounded-xl px-1.5 py-1.5 text-center">
-                              <div className="flex items-center justify-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#4B7BEC]" />
-                                <span className="text-[7.5px] font-medium text-[#3B4454]">Protein</span>
-                              </div>
-                              <div className="text-[10px] font-bold text-[#192019] tabular-nums mt-0.5">
-                                {currentGoal.proteinTarget}
-                              </div>
-                            </div>
-
-                            {/* Carbs */}
-                            <div className="bg-[#FCF7F0] border border-[#F5E8D6] rounded-xl px-1.5 py-1.5 text-center">
-                              <div className="flex items-center justify-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#D9822B]" />
-                                <span className="text-[7.5px] font-medium text-[#4D3F30]">Carbs</span>
-                              </div>
-                              <div className="text-[10px] font-bold text-[#192019] tabular-nums mt-0.5">
-                                {currentGoal.carbsTarget}
-                              </div>
-                            </div>
-
-                            {/* Fat */}
-                            <div className="bg-[#FCF4F4] border border-[#F5DFDF] rounded-xl px-1.5 py-1.5 text-center">
-                              <div className="flex items-center justify-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#D94E4E]" />
-                                <span className="text-[7.5px] font-medium text-[#523737]">Fat</span>
-                              </div>
-                              <div className="text-[10px] font-bold text-[#192019] tabular-nums mt-0.5">
-                                {currentGoal.fatTarget}
-                              </div>
-                            </div>
-
-                            {/* Fiber */}
-                            <div className="bg-[#F2F7F2] border border-[#E2ECE2] rounded-xl px-1.5 py-1.5 text-center">
-                              <div className="flex items-center justify-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#236836]" />
-                                <span className="text-[7.5px] font-medium text-[#2E4231]">Fiber</span>
-                              </div>
-                              <div className="text-[10px] font-bold text-[#192019] tabular-nums mt-0.5">
-                                {currentGoal.fiberTarget}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Section Subheading */}
-                        <div className="text-[12.5px] font-bold text-[#192019] tracking-tight pt-0.5">
-                          {plannerHeading}
-                        </div>
-
-                        {/* 3 Meal Cards: Breakfast, Lunch, Dinner (No Snacks) */}
-                        <div className="space-y-1.5">
-                          {currentGoal.meals.map((meal) => (
-                            <div
-                              key={meal.slot}
-                              className="bg-white rounded-xl p-2 border border-[#ECEAE3] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center gap-2.5 hover:border-[#C3D9C0] transition-colors"
-                            >
-                              {/* Real Meal Photo Thumbnail replacing icon */}
-                              <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-[#E6EAE2] shrink-0 bg-[#FBF9F5]">
-                                <Image
-                                  src={meal.image}
-                                  alt={`${meal.slot}: ${meal.dish}`}
-                                  fill
-                                  sizes="40px"
-                                  className="object-cover object-center"
-                                />
-                              </div>
-
-                              <div className="min-w-0 flex-1">
-                                <div className="text-[10.5px] font-bold text-[#192019] leading-tight">
-                                  {meal.slot}
-                                  <span className="text-[#8E958E] mx-1 font-normal">&middot;</span>
-                                  <span className="font-semibold text-[#1B5E32] tabular-nums">
-                                    {meal.kcal}
-                                  </span>
-                                </div>
-                                <div className="text-[9.5px] text-[#3E4A3E] font-medium leading-snug line-clamp-2 mt-0.5">
-                                  {meal.dish}
-                                </div>
-                                <div className="text-[8.5px] text-[#7A817A] tabular-nums mt-0.5">
-                                  {meal.macros}
-                                </div>
-                              </div>
-
-                              <ChevronRight className="w-3.5 h-3.5 text-[#9AA29A] shrink-0" />
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Footer Alignment Caption */}
-                        <p className="text-center italic text-[9px] text-[#7A817A] pt-1">
-                          Balanced meal ideas aligned with your daily targets
+                        <p className="mt-1 text-[10.5px] text-[#3E4A3E] leading-snug">
+                          Familiar local dishes and regional ingredients balanced around your daily macros.
                         </p>
                       </div>
 
-                      {/* Floating Green Quick-Add Button */}
+                      {/* Note 3 (3rd, Right Lower pointed directly at NutriBot): AI Nutritionist */}
                       <div
-                        aria-hidden="true"
-                        className="absolute bottom-14 right-3 w-9 h-9 rounded-full bg-[#1B5E32] text-white shadow-lg flex items-center justify-center z-20"
+                        data-testid="planner-callout-3"
+                        data-open={notesOpen ? "true" : "false"}
+                        style={{
+                          transitionDelay: notesOpen && !prefersReducedMotion ? "840ms" : "0ms",
+                        }}
+                        className={`planner-callout glass-note relative sm:absolute sm:-right-[180px] sm:bottom-[36px] z-20 w-full sm:w-[176px] rounded-2xl p-3 text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${notesOpen
+                          ? "opacity-100 translate-y-0 sm:translate-x-0 scale-100"
+                          : "opacity-0 translate-y-2 sm:translate-y-0 sm:-translate-x-4 scale-95 pointer-events-none"
+                          }`}
                       >
-                        <Plus className="w-4 h-4 stroke-[2.5]" />
-                      </div>
-
-                      {/* Floating Pill Bottom Navigation Bar */}
-                      <div className="absolute inset-x-2 bottom-2 z-10">
-                        <div className="bg-white/95 rounded-full px-1 py-1 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
-                            <Home className="w-3.5 h-3.5" />
-                            <span className="text-[7px] font-medium mt-0.5">Home</span>
-                          </div>
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full bg-[#E8F3EB] text-[#1B5E32]">
-                            <Calendar className="w-3.5 h-3.5" />
-                            <span className="text-[7px] font-semibold mt-0.5">Planner</span>
-                          </div>
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
-                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <circle cx="14" cy="4" r="1.75" />
-                              <path d="M10 21l2-5 3 2v4" />
-                              <path d="M6 15l3-3 3 1 3-3 3 1" />
-                              <path d="M9 12l2-3 4 1" />
-                            </svg>
-                            <span className="text-[7px] font-medium mt-0.5">Activity</span>
-                          </div>
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
-                            <BarChart2 className="w-3.5 h-3.5" />
-                            <span className="text-[7px] font-medium mt-0.5">Progress</span>
-                          </div>
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
-                            <User className="w-3.5 h-3.5" />
-                            <span className="text-[7px] font-medium mt-0.5">Profile</span>
-                          </div>
+                        <span
+                          aria-hidden="true"
+                          className="hidden sm:block absolute bottom-[26px] -left-[6px] w-3 h-3 rotate-45 bg-[#ECF3EB]/60 backdrop-blur-md border-b border-l border-white/80"
+                        />
+                        <div className="text-[11px] font-semibold text-[#1B4329] tracking-tight">
+                          AI Nutritionist
                         </div>
+                        <p className="mt-1 text-[10.5px] text-[#3E4A3E] leading-snug">
+                          Personalized meal plans &amp; guidance updated daily around your goals.
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
 
-          {/* CARD 2: AI Fitness & Workout Guidance */}
-          <div className="md:col-span-12 bg-white/95 rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-colors duration-200">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <h3 className="text-2xl sm:text-3xl font-semibold text-[#192019] tracking-tight leading-tight">
-                  AI Fitness &amp; Workout Guidance
-                </h3>
-                <p className="text-sm sm:text-base text-[#4A564A] leading-relaxed max-w-xl">
-                  Explore guided workouts and exercise demonstrations for every major muscle group. Learn proper exercise techniques, understand targeted muscles, and build structured workouts around your fitness goals.
-                </p>
-              </div>
-
-              {/* Workout Guidance Photograph */}
-              <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="relative w-full max-w-[320px] aspect-[4/5] rounded-2xl overflow-hidden border border-[#E6EAE2] shadow-sm bg-[#192019]">
-                  <Image
-                    src="/workout-guidance.jpg"
-                    alt="Athlete performing incline dumbbell chest press workout"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 320px"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* CARD 3: Scan Food, Scan Barcode & Scan Nutrition */}
-          <div className="md:col-span-12 bg-white/95 rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E6EAE2] shadow-sm hover:border-[#C3D9C0] transition-colors duration-200">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left Column: 3 Interactive Scan Modes */}
-              <div className="lg:col-span-6 space-y-6">
-                <div className="space-y-3">
-                  <h3 className="text-2xl sm:text-3xl font-semibold text-[#192019] tracking-tight leading-tight">
-                    Scan Food, Barcodes &amp; Nutrition Labels.
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#4A564A] leading-relaxed">
-                    Log meals in seconds without manual typing. Choose how you capture your food and My NutriFit Ai logs the exact calories and macros.
-                  </p>
+                {/* VISUAL 2: Workout Guidance Photograph with 3D Depth Tilt */}
+                <div
+                  key="visual-workout"
+                  aria-hidden={activeFeature !== 1}
+                  className={`w-full flex justify-center lg:justify-end transition-opacity duration-300 ${activeFeature === 1
+                    ? "relative z-10 opacity-100 visible pointer-events-auto"
+                    : "absolute inset-0 z-0 opacity-0 invisible pointer-events-none items-center"
+                    }`}
+                >
+                  <DepthTilt3D
+                    maxTiltDeg={6}
+                    scaleOnHover={1.018}
+                    glareClassName="rounded-2xl"
+                    className="w-full max-w-[270px] sm:max-w-[300px]"
+                  >
+                    <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-[#C8D1C4]/80 shadow-[0_24px_48px_-14px_rgba(20,51,31,0.28),0_10px_20px_-8px_rgba(20,51,31,0.16)] bg-[#192019]">
+                      <Image
+                        src="/workout-guidance.jpg"
+                        alt="Athlete performing incline dumbbell chest press workout"
+                        fill
+                        priority
+                        sizes="(max-width: 768px) 100vw, 300px"
+                        className="object-cover object-center"
+                      />
+                    </div>
+                  </DepthTilt3D>
                 </div>
 
-                {/* Minimalist Large Mode Selectors: Scan Food, Scan Barcode, Scan Nutrition */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  {scanModes.map((mode) => {
-                    const isSelected = activeScanMode === mode.key;
-                    const Icon =
-                      mode.key === "food"
-                        ? Camera
-                        : mode.key === "barcode"
-                          ? ScanBarcode
-                          : ScanText;
-
-                    return (
-                      <button
-                        key={mode.key}
-                        type="button"
-                        onClick={() => selectScanMode(mode.key)}
-                        className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-base sm:text-[17px] font-semibold tracking-tight border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 ${isSelected
-                            ? "bg-forest-800 text-white border-forest-800 shadow-sm"
-                            : "bg-[#FBF9F5] text-[#192019] border-[#E6EAE2] hover:border-[#C3D9C0] hover:bg-[#E8EFE6]/60"
-                          }`}
-                      >
-                        <Icon className="w-4 h-4 shrink-0" />
-                        <span>{mode.title}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Right Column: Full-Size Auto-Swiping Mobile Smart Scanner */}
-              <div className="lg:col-span-6 flex justify-center lg:justify-end">
-                <div className="relative mx-auto lg:ml-auto lg:mr-0 w-full max-w-[272px] sm:max-w-[292px] select-none">
-                  {/* Soft botanical aura */}
-                  <div className="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(195,217,192,0.34)_0%,rgba(27,67,41,0.08)_45%,transparent_72%)] rounded-[44px] -z-10 pointer-events-none" />
-
-                  {/* Phone Bezel (Matches Hero & Card 1 Mobile Dimensions) */}
-                  <div className="relative rounded-[36px] p-2 bg-[#1E221E] shadow-2xl border border-[#C8D1C4]/70">
+                {/* VISUAL 3: Compact Auto-Swiping 3D Mobile Smart Scanner + Live-Synced Side Notes */}
+                <div
+                  key="visual-scanner"
+                  aria-hidden={activeFeature !== 2}
+                  className={`w-full flex justify-center transition-opacity duration-300 ${activeFeature === 2
+                    ? "relative z-10 opacity-100 visible pointer-events-auto"
+                    : "absolute inset-0 z-0 opacity-0 invisible pointer-events-none items-center"
+                    }`}
+                >
+                  <div className="relative flex flex-col items-center w-full sm:w-auto">
+                    <PhoneShell3D compact className="mx-auto">
                     <div
                       onTouchStart={handleTouchStart}
                       onTouchEnd={handleTouchEnd}
-                      className="relative rounded-[28px] bg-[#F5F4EF] overflow-hidden text-[#192019] flex flex-col min-h-[545px] sm:min-h-[572px]"
+                      className="relative rounded-[23px] bg-[#F5F4EF] overflow-hidden text-[#192019] flex flex-col min-h-[420px] sm:min-h-[446px]"
                     >
                       {/* Slim Status Bar */}
-                      <div className="pt-2 pb-1 px-4 flex items-center justify-between text-[9px] font-medium text-[#192019]">
+                      <div className="pt-1.5 pb-0.5 px-3.5 flex items-center justify-between text-[8px] font-medium text-[#192019]">
                         <span className="tabular-nums">9:41</span>
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#192019]" />
-                        <div className="flex items-center gap-1 text-[8.5px] text-[#4A564A]">
+                        <div className="w-2 h-2 rounded-full bg-[#192019]" />
+                        <div className="flex items-center gap-1 text-[7.5px] text-[#4A564A]">
                           <span>5G</span>
                           <span className="tabular-nums font-semibold">64%</span>
                         </div>
                       </div>
 
-                      {/* Top Scanner Header & Mode Pills (ordered by auto-swipe rotation) */}
-                      <div className="px-3 pt-0.5 space-y-2">
+                      {/* Top Scanner Header & Mode Pills */}
+                      <div className="px-2.5 pt-0.5 space-y-1.5">
                         <div className="flex items-center justify-between px-0.5">
-                          <span className="text-[17px] font-bold tracking-tight text-[#192019]">
+                          <span className="text-[14px] font-bold tracking-tight text-[#192019]">
                             {scanModes.find((m) => m.key === activeScanMode)?.title}
                           </span>
-                          {/* Swipe Indicator Dots */}
                           <div className="flex items-center gap-1" aria-label="Scanner slide indicator">
                             {scanRotationOrder.map((modeKey) => {
                               const active = activeScanMode === modeKey;
@@ -764,7 +1125,7 @@ export default function BentoGrid() {
                                   type="button"
                                   aria-label={`Show ${modeKey} scanner`}
                                   onClick={() => selectScanMode(modeKey)}
-                                  className={`h-1.5 rounded-full transition-all duration-300 ${active ? "w-4 bg-[#1B5E32]" : "w-1.5 bg-[#C8D1C4]"
+                                  className={`h-1 rounded-full transition-all duration-300 ${active ? "w-3.5 bg-[#1B5E32]" : "w-1 bg-[#C8D1C4]"
                                     }`}
                                 />
                               );
@@ -781,9 +1142,9 @@ export default function BentoGrid() {
                                 key={modeKey}
                                 type="button"
                                 onClick={() => selectScanMode(modeKey)}
-                                className={`py-1 rounded-full text-[10.5px] transition-all focus:outline-none ${active
-                                    ? "bg-[#FBF9F5] text-[#192019] font-semibold border border-[#C3D9C0] shadow-sm"
-                                    : "text-[#5C665C] hover:text-[#192019] font-medium"
+                                className={`py-0.5 rounded-full text-[9px] transition-all focus:outline-none ${active
+                                  ? "bg-[#FBF9F5] text-[#192019] font-semibold border border-[#C3D9C0] shadow-sm"
+                                  : "text-[#5C665C] hover:text-[#192019] font-medium"
                                   }`}
                               >
                                 {mode.shortLabel}
@@ -794,11 +1155,11 @@ export default function BentoGrid() {
                       </div>
 
                       {/* Horizontal Auto-Swiping Carousel Viewport */}
-                      <div className="flex-1 overflow-hidden pt-2.5 pb-16">
+                      <div className="flex-1 overflow-hidden pt-2 pb-12">
                         <div
-                          className={`flex h-full ${animateSlide
-                              ? "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                              : ""
+                          className={`flex h-full ${animateSlide && !prefersReducedMotion
+                            ? "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                            : ""
                             }`}
                           style={{
                             transform: `translateX(-${slideIndex * 100}%)`,
@@ -807,32 +1168,31 @@ export default function BentoGrid() {
                           {scanTrackSlides.map((slideKey, slideIdx) => {
                             const slide = scanModes.find((m) => m.key === slideKey)!;
                             return (
-                              <div key={`${slideKey}-${slideIdx}`} className="w-full shrink-0 px-3 space-y-2.5">
-                                {/* Generous Camera Viewfinder */}
-                                <div className="relative rounded-2xl overflow-hidden border border-[#DCE2D8] bg-white h-[218px] flex items-center justify-center">
+                              <div key={`${slideKey}-${slideIdx}`} className="w-full shrink-0 px-2.5 space-y-2">
+                                {/* Compact Camera Viewfinder */}
+                                <div className="relative rounded-xl overflow-hidden border border-[#DCE2D8] bg-white h-[162px] flex items-center justify-center">
                                   {slideKey === "barcode" && (
-                                    <div className="w-full h-full bg-[#FBF9F5] flex flex-col items-center justify-center p-4 gap-3">
-                                      <span className="text-[8.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E8EFE6] text-[#1B5E32]">
+                                    <div className="w-full h-full bg-[#FBF9F5] flex flex-col items-center justify-center p-3 gap-2">
+                                      <span className="text-[7.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8EFE6] text-[#1B5E32]">
                                         {slide.detectedLabel}
                                       </span>
-                                      <div className="w-44 bg-white rounded-xl border border-[#E6EAE2] p-3.5 shadow-sm flex flex-col items-center">
-                                        {/* Crisp Vector UPC Barcode */}
-                                        <div className="flex items-stretch justify-center gap-[2px] h-16 w-full px-2">
+                                      <div className="w-36 bg-white rounded-lg border border-[#E6EAE2] p-2.5 shadow-sm flex flex-col items-center">
+                                        <div className="flex items-stretch justify-center gap-[1.5px] h-11 w-full px-1.5">
                                           {[3, 1, 2, 1, 4, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 4, 1, 2, 2, 1, 3, 1, 2].map(
                                             (w, i) => (
                                               <div
                                                 key={i}
                                                 className={i % 2 === 0 ? "bg-[#192019]" : "bg-transparent"}
-                                                style={{ width: `${w * 1.65}px` }}
+                                                style={{ width: `${w * 1.35}px` }}
                                               />
                                             )
                                           )}
                                         </div>
-                                        <div className="mt-2 text-[9.5px] font-mono tracking-[0.2em] text-[#4A564A]">
+                                        <div className="mt-1.5 text-[8px] font-mono tracking-[0.18em] text-[#4A564A]">
                                           0 49000 02891 1
                                         </div>
                                       </div>
-                                      <span className="text-[9px] font-medium text-[#526B4E]">
+                                      <span className="text-[8px] font-medium text-[#526B4E]">
                                         Verified Pantry Database Entry
                                       </span>
                                     </div>
@@ -844,18 +1204,18 @@ export default function BentoGrid() {
                                         src="/meal-dinner.jpg"
                                         alt="Scanned meal plate with avocado, eggs, sourdough, and tomatoes"
                                         fill
-                                        sizes="268px"
+                                        sizes="220px"
                                         className="object-cover object-center"
                                       />
                                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/15" />
-                                      <span className="absolute top-2.5 left-2.5 text-[8.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/95 text-[#1B5E32] shadow-sm z-10">
+                                      <span className="absolute top-2 left-2 text-[7.5px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-white/95 text-[#1B5E32] shadow-sm z-10">
                                         {slide.detectedLabel}
                                       </span>
-                                      <div className="absolute bottom-2.5 inset-x-2.5 flex flex-wrap gap-1 z-10">
+                                      <div className="absolute bottom-2 inset-x-2 flex flex-wrap gap-1 z-10">
                                         {slide.tags.map((tag) => (
                                           <span
                                             key={tag}
-                                            className="px-2 py-0.5 rounded-full bg-white/95 text-[8px] font-semibold text-[#192019] shadow-sm"
+                                            className="px-1.5 py-0.5 rounded-full bg-white/95 text-[7px] font-semibold text-[#192019] shadow-sm"
                                           >
                                             {tag}
                                           </span>
@@ -865,23 +1225,23 @@ export default function BentoGrid() {
                                   )}
 
                                   {slideKey === "nutrition" && (
-                                    <div className="w-full h-full bg-[#FBF9F5] p-3.5 flex flex-col items-center justify-center gap-2">
-                                      <span className="text-[8.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E8EFE6] text-[#1B5E32]">
+                                    <div className="w-full h-full bg-[#FBF9F5] p-2.5 flex flex-col items-center justify-center gap-1.5">
+                                      <span className="text-[7.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8EFE6] text-[#1B5E32]">
                                         {slide.detectedLabel}
                                       </span>
-                                      <div className="w-full max-w-[215px] bg-white rounded-xl border border-[#192019]/75 p-3 shadow-sm text-[#192019] space-y-1.5">
-                                        <div className="text-[11.5px] font-extrabold tracking-tight border-b-2 border-[#192019] pb-0.5">
+                                      <div className="w-full max-w-[178px] bg-white rounded-lg border border-[#192019]/75 p-2 shadow-sm text-[#192019] space-y-1">
+                                        <div className="text-[10px] font-extrabold tracking-tight border-b border-[#192019] pb-0.5">
                                           Nutrition Facts
                                         </div>
-                                        <div className="flex justify-between text-[8.5px] border-b border-[#E6EAE2] pb-0.5">
+                                        <div className="flex justify-between text-[7.5px] border-b border-[#E6EAE2] pb-0.5">
                                           <span>Serving Size</span>
                                           <span className="font-semibold">40g (1/2 cup)</span>
                                         </div>
-                                        <div className="flex justify-between items-baseline border-b-2 border-[#192019] py-0.5">
-                                          <span className="text-[10px] font-bold">Calories</span>
-                                          <span className="text-[14px] font-extrabold tabular-nums">160</span>
+                                        <div className="flex justify-between items-baseline border-b border-[#192019] py-0.5">
+                                          <span className="text-[8.5px] font-bold">Calories</span>
+                                          <span className="text-[11.5px] font-extrabold tabular-nums">160</span>
                                         </div>
-                                        <div className="grid grid-cols-2 gap-x-2.5 gap-y-0.5 text-[8.5px] pt-0.5 tabular-nums">
+                                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[7.5px] pt-0.5 tabular-nums">
                                           <div className="flex justify-between">
                                             <span>Protein</span>
                                             <span className="font-bold text-[#1B5E32]">12g</span>
@@ -904,70 +1264,71 @@ export default function BentoGrid() {
                                   )}
 
                                   {/* Calm Forest-Green Scanner Corner Brackets */}
-                                  <div className="pointer-events-none absolute inset-2.5 z-10">
-                                    <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#236836] rounded-tl-md" />
-                                    <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#236836] rounded-tr-md" />
-                                    <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#236836] rounded-bl-md" />
-                                    <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#236836] rounded-br-md" />
+                                  <div className="pointer-events-none absolute inset-2 z-10">
+                                    <span className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#236836] rounded-tl-sm" />
+                                    <span className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#236836] rounded-tr-sm" />
+                                    <span className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#236836] rounded-bl-sm" />
+                                    <span className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#236836] rounded-br-sm" />
                                   </div>
                                 </div>
 
                                 {/* Extracted Nutrition Result Card */}
-                                <div className="bg-white rounded-2xl p-2.5 border border-[#ECEAE3] shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-2">
-                                  <div className="flex items-start justify-between gap-2">
+                                <div className="bg-white rounded-xl p-2 border border-[#ECEAE3] shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-1.5">
+                                  <div className="flex items-start justify-between gap-1.5">
                                     <div>
-                                      <div className="text-[11px] font-bold text-[#192019] leading-snug">
+                                      <div className="text-[9.5px] font-bold text-[#192019] leading-snug">
                                         {slide.itemName}
                                       </div>
-                                      <div className="text-[8.5px] text-[#5C665C] mt-0.5">
+                                      <div className="text-[7.5px] text-[#5C665C] mt-0.5">
                                         Instant macro extraction ready to save
                                       </div>
                                     </div>
-                                    <span className="text-[10.5px] font-bold text-[#1B5E32] tabular-nums shrink-0">
+                                    <span className="text-[9.5px] font-bold text-[#1B5E32] tabular-nums shrink-0">
                                       {slide.kcal}
                                     </span>
                                   </div>
 
                                   <div className="grid grid-cols-4 gap-1 text-center">
-                                    <div className="bg-[#F4F7FC] border border-[#E3EAF6] rounded-lg py-1.5">
-                                      <div className="text-[7px] text-[#3B4454]">Protein</div>
-                                      <div className="text-[9.5px] font-bold tabular-nums">{slide.protein}</div>
+                                    <div className="bg-[#F4F7FC] border border-[#E3EAF6] rounded-md py-1">
+                                      <div className="text-[6.5px] text-[#3B4454]">Protein</div>
+                                      <div className="text-[8.5px] font-bold tabular-nums">{slide.protein}</div>
                                     </div>
-                                    <div className="bg-[#FCF7F0] border border-[#F5E8D6] rounded-lg py-1.5">
-                                      <div className="text-[7px] text-[#4D3F30]">Carbs</div>
-                                      <div className="text-[9.5px] font-bold tabular-nums">{slide.carbs}</div>
+                                    <div className="bg-[#FCF7F0] border border-[#F5E8D6] rounded-md py-1">
+                                      <div className="text-[6.5px] text-[#4D3F30]">Carbs</div>
+                                      <div className="text-[8.5px] font-bold tabular-nums">{slide.carbs}</div>
                                     </div>
-                                    <div className="bg-[#FCF4F4] border border-[#F5DFDF] rounded-lg py-1.5">
-                                      <div className="text-[7px] text-[#523737]">Fat</div>
-                                      <div className="text-[9.5px] font-bold tabular-nums">{slide.fat}</div>
+                                    <div className="bg-[#FCF4F4] border border-[#F5DFDF] rounded-md py-1">
+                                      <div className="text-[6.5px] text-[#523737]">Fat</div>
+                                      <div className="text-[8.5px] font-bold tabular-nums">{slide.fat}</div>
                                     </div>
-                                    <div className="bg-[#F2F7F2] border border-[#E2ECE2] rounded-lg py-1.5">
-                                      <div className="text-[7px] text-[#2E4231]">Fiber</div>
-                                      <div className="text-[9.5px] font-bold tabular-nums">{slide.fiber}</div>
+                                    <div className="bg-[#F2F7F2] border border-[#E2ECE2] rounded-md py-1">
+                                      <div className="text-[6.5px] text-[#2E4231]">Fiber</div>
+                                      <div className="text-[8.5px] font-bold tabular-nums">{slide.fiber}</div>
                                     </div>
                                   </div>
 
                                   <button
                                     type="button"
-                                    onClick={() =>
+                                    onClick={() => {
                                       setScanLogged((prev) => ({
                                         ...prev,
                                         [slideKey]: !prev[slideKey],
-                                      }))
-                                    }
-                                    className={`w-full py-2 rounded-xl text-[10px] font-semibold transition-all flex items-center justify-center gap-1.5 ${scanLogged[slideKey]
-                                        ? "bg-[#E8F3EB] text-[#1B5E32] border border-[#C3DFCA]"
-                                        : "bg-[#1B5E32] text-white hover:bg-[#164D29]"
+                                      }));
+                                      resetFeatureCycle();
+                                    }}
+                                    className={`w-full py-1.5 rounded-lg text-[9px] font-semibold transition-all flex items-center justify-center gap-1 ${scanLogged[slideKey]
+                                      ? "bg-[#E8F3EB] text-[#1B5E32] border border-[#C3DFCA]"
+                                      : "bg-[#1B5E32] text-white hover:bg-[#164D29]"
                                       }`}
                                   >
                                     {scanLogged[slideKey] ? (
                                       <>
-                                        <Check className="w-3 h-3" />
+                                        <Check className="w-2.5 h-2.5" />
                                         <span>Added to Food Diary</span>
                                       </>
                                     ) : (
                                       <>
-                                        <Plus className="w-3 h-3" />
+                                        <Plus className="w-2.5 h-2.5" />
                                         <span>Add to Food Diary</span>
                                       </>
                                     )}
@@ -979,35 +1340,138 @@ export default function BentoGrid() {
                         </div>
                       </div>
 
-                      {/* Floating Pill Bottom Navigation Bar (Matching Hero & Planner Mobiles) */}
-                      <div className="absolute inset-x-2 bottom-2 z-10">
-                        <div className="bg-white/95 rounded-full px-1 py-1 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full bg-[#E8F3EB] text-[#1B5E32]">
-                            <Home className="w-3.5 h-3.5" />
-                            <span className="text-[7px] font-semibold mt-0.5">Home</span>
+                      {/* Floating Pill Bottom Navigation Bar */}
+                      <div className="absolute inset-x-1.5 bottom-1.5 z-10">
+                        <div className="bg-white/95 rounded-full px-1 py-0.5 border border-[#E6E5DE] shadow-[0_4px_14px_rgba(0,0,0,0.08)] grid grid-cols-5 items-center text-center">
+                          <div className="flex flex-col items-center justify-center py-0.5 rounded-full bg-[#E8F3EB] text-[#1B5E32]">
+                            <Home className="w-3 h-3" />
+                            <span className="text-[6.5px] font-semibold mt-0.5">Home</span>
                           </div>
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
-                            <Calendar className="w-3.5 h-3.5" />
-                            <span className="text-[7px] font-medium mt-0.5">Planner</span>
+                          <div className="flex flex-col items-center justify-center py-0.5 rounded-full text-[#6E756E]">
+                            <Calendar className="w-3 h-3" />
+                            <span className="text-[6.5px] font-medium mt-0.5">Planner</span>
                           </div>
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
-                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <circle cx="14" cy="4" r="1.75" />
-                              <path d="M10 21l2-5 3 2v4" />
-                              <path d="M6 15l3-3 3 1 3-3 3 1" />
-                              <path d="M9 12l2-3 4 1" />
+                          <div className="flex flex-col items-center justify-center py-0.5 rounded-full text-[#6E756E]">
+                            <svg
+                              className="w-3 h-3"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.9"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="15" cy="4.5" r="1.9" />
+                              <path d="M6.5 11.5 9 9l3.8-.2L15.5 11.5l3-1" />
+                              <path d="M12.5 8.8 10.4 13.8" />
+                              <path d="M10.4 13.8 14 15.8l-.4 4.7" />
+                              <path d="M10.4 13.8 7 19.5" />
                             </svg>
-                            <span className="text-[7px] font-medium mt-0.5">Activity</span>
+                            <span className="text-[6.5px] font-medium mt-0.5">Activity</span>
                           </div>
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
-                            <BarChart2 className="w-3.5 h-3.5" />
-                            <span className="text-[7px] font-medium mt-0.5">Progress</span>
+                          <div className="flex flex-col items-center justify-center py-0.5 rounded-full text-[#6E756E]">
+                            <BarChart2 className="w-3 h-3" />
+                            <span className="text-[6.5px] font-medium mt-0.5">Progress</span>
                           </div>
-                          <div className="flex flex-col items-center justify-center py-1 rounded-full text-[#6E756E]">
-                            <User className="w-3.5 h-3.5" />
-                            <span className="text-[7px] font-medium mt-0.5">Profile</span>
+                          <div className="flex flex-col items-center justify-center py-0.5 rounded-full text-[#6E756E]">
+                            <User className="w-3 h-3" />
+                            <span className="text-[6.5px] font-medium mt-0.5">Profile</span>
                           </div>
                         </div>
+                      </div>
+                    </div>
+                    </PhoneShell3D>
+
+                    {/* Live-Synced Borderless Side Notes (1. Active Viewfinder Left Top -> 2. Macro Breakdown Left Lower -> 3. One-Tap Logging Right Lower) */}
+                    <div className="mt-4 w-full max-w-[300px] space-y-2.5 sm:mt-0 sm:contents">
+                      {/* Note 1 (1st, Left Top): Active Scan Mode */}
+                      <div
+                        data-testid="scanner-callout-1"
+                        data-open={scannerNotesOpen ? "true" : "false"}
+                        data-mode={activeScanMode}
+                        style={{
+                          transitionDelay: scannerNotesOpen && !prefersReducedMotion ? "0ms" : "0ms",
+                        }}
+                        className={`planner-callout glass-note relative sm:absolute sm:-left-[172px] xl:-left-[184px] sm:top-[64px] z-20 w-full sm:w-[174px] rounded-2xl p-3 text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scannerNotesOpen
+                          ? "opacity-100 translate-y-0 sm:translate-x-0 scale-100"
+                          : "opacity-0 translate-y-2 sm:translate-y-0 sm:translate-x-4 scale-95 pointer-events-none"
+                          }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="hidden sm:block absolute top-1/2 -translate-y-1/2 -right-[6px] w-3 h-3 rotate-45 bg-[#ECF3EB]/60 backdrop-blur-md border-t border-r border-white/80"
+                        />
+                        <div className="text-[11px] font-semibold text-[#1B4329] tracking-tight">
+                          {activeScan.calloutTitle}
+                        </div>
+                        <p className="mt-1 text-[10.5px] text-[#3E4A3E] leading-snug">
+                          {activeScan.calloutBody}
+                        </p>
+                      </div>
+
+                      {/* Note 2 (2nd, Left Lower): Instant Macro Breakdown */}
+                      <div
+                        data-testid="scanner-callout-2"
+                        data-open={scannerNotesOpen ? "true" : "false"}
+                        style={{
+                          transitionDelay: scannerNotesOpen && !prefersReducedMotion ? "360ms" : "0ms",
+                        }}
+                        className={`planner-callout glass-note relative sm:absolute sm:-left-[172px] xl:-left-[184px] sm:bottom-[92px] z-20 w-full sm:w-[176px] rounded-2xl p-3 text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scannerNotesOpen
+                          ? "opacity-100 translate-y-0 sm:translate-x-0 scale-100"
+                          : "opacity-0 translate-y-2 sm:translate-y-0 sm:translate-x-4 scale-95 pointer-events-none"
+                          }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="hidden sm:block absolute top-1/2 -translate-y-1/2 -right-[6px] w-3 h-3 rotate-45 bg-[#ECF3EB]/60 backdrop-blur-md border-t border-r border-white/80"
+                        />
+                        <div className="text-[11px] font-semibold text-[#1B4329] tracking-tight">
+                          Instant Macro Breakdown
+                        </div>
+                        <div className="mt-0.5 text-[13px] font-bold text-[#192019] tabular-nums leading-tight">
+                          {activeScan.kcal}
+                        </div>
+                        <div
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-full rounded-full overflow-hidden flex gap-0.5"
+                        >
+                          <span className="flex-[3] bg-[#4B7BEC] rounded-full" />
+                          <span className="flex-[4] bg-[#D9822B] rounded-full" />
+                          <span className="flex-[2] bg-[#D94E4E] rounded-full" />
+                          <span className="flex-1 bg-[#236836] rounded-full" />
+                        </div>
+                        <div className="mt-1.5 text-[9.5px] font-medium text-[#3E4A3E] tabular-nums">
+                          {activeScan.protein} P · {activeScan.carbs} C · {activeScan.fat} F
+                        </div>
+                      </div>
+
+                      {/* Note 3 (3rd, Right Lower pointed at + Add to Food Diary): One-Tap Logging */}
+                      <div
+                        data-testid="scanner-callout-3"
+                        data-open={scannerNotesOpen ? "true" : "false"}
+                        data-logged={activeScanLogged ? "true" : "false"}
+                        style={{
+                          transitionDelay: scannerNotesOpen && !prefersReducedMotion ? "720ms" : "0ms",
+                        }}
+                        className={`planner-callout glass-note relative sm:absolute sm:-right-[172px] xl:-right-[184px] sm:bottom-[38px] z-20 w-full sm:w-[176px] rounded-2xl p-3 text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scannerNotesOpen
+                          ? "opacity-100 translate-y-0 sm:translate-x-0 scale-100"
+                          : "opacity-0 translate-y-2 sm:translate-y-0 sm:-translate-x-4 scale-95 pointer-events-none"
+                          }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="hidden sm:block absolute top-1/2 -translate-y-1/2 -left-[6px] w-3 h-3 rotate-45 bg-[#ECF3EB]/60 backdrop-blur-md border-b border-l border-white/80"
+                        />
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#1B4329] tracking-tight">
+                          {activeScanLogged && <Check className="w-3 h-3 text-[#1B5E32] shrink-0" />}
+                          <span>{activeScanLogged ? "Saved to Diary" : "One-Tap Food Diary"}</span>
+                        </div>
+                        <p className="mt-1 text-[10.5px] text-[#3E4A3E] leading-snug">
+                          {activeScanLogged
+                            ? "Added to today's log — totals update automatically."
+                            : "Save any scanned item straight into your daily log without manual typing."}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -1015,7 +1479,6 @@ export default function BentoGrid() {
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>

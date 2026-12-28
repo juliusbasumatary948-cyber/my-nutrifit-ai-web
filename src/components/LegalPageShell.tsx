@@ -105,9 +105,9 @@ export default function LegalPageShell({
 
       <main className="flex-1">
         {/* Page Header */}
-        <section className="pt-12 pb-12 sm:pt-16 sm:pb-16 border-b border-[#E6EAE2] bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-5">
+        <section className="pt-9 pb-9 sm:pt-11 sm:pb-11 border-b border-[#E6EAE2] bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1B4329]">
                   {eyebrow}
@@ -122,15 +122,15 @@ export default function LegalPageShell({
                 </button>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.025em] text-[#192019] leading-[1.1]">
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#192019] leading-[1.12]">
                 {title}
               </h1>
 
-              <p className="text-lg sm:text-xl font-medium text-[#1B4329] tracking-tight">
+              <p className="text-base sm:text-lg font-medium text-[#1B4329] tracking-tight">
                 {subtitle}
               </p>
 
-              <div className="space-y-3 text-sm sm:text-base text-[#3E4A3E] leading-relaxed pt-1">
+              <div className="space-y-2.5 text-sm sm:text-[15px] text-[#3E4A3E] leading-relaxed pt-1">
                 {introParagraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -153,7 +153,7 @@ export default function LegalPageShell({
         </section>
 
         {/* Body Layout: Mobile Collapsible TOC + Desktop Sticky Sidebar + Sections */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
           {/* Mobile Collapsible Table of Contents */}
           <div className="lg:hidden mb-8 no-print">
             <div className="bg-white rounded-2xl border border-[#E6EAE2] overflow-hidden">
