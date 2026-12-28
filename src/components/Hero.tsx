@@ -21,6 +21,13 @@ export default function Hero() {
   const hoverOpenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stageContainerRef = useRef<HTMLDivElement | null>(null);
+  const touchGestureRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    startTime: number;
+  } | null>(null);
+  const suppressClickUntilRef = useRef<number>(0);
 
   const clearStageTimers = useCallback(() => {
     timersRef.current.forEach((t) => clearTimeout(t));
@@ -96,27 +103,6 @@ export default function Hero() {
     };
   }, [introKey, clearStageTimers, scheduleSecondMessage, handleApproachProgress]);
 
-  // On touch / narrow screens without mouse hover, reveal the floating phone smoothly on scroll
-  useEffect(() => {
-    const el = stageContainerRef.current;
-    if (!el) return;
-    const isDesktopHover = window.matchMedia(
-      "(hover: hover) and (pointer: fine) and (min-width: 1024px)"
-    ).matches;
-    if (isDesktopHover) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        setIsPlanOpen(entry.isIntersecting && entry.intersectionRatio >= 0.35);
-      },
-      { threshold: [0, 0.35, 0.65] }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   // While the phone is open on desktop, keep it open all the way to the very right edge
   // of the screen; only flip back when the pointer moves left past the stage or vertically away.
   useEffect(() => {
@@ -179,10 +165,53 @@ export default function Hero() {
     }, 140);
   };
 
-  const handleStageTouchToggle = () => {
+  const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("button, a")) return;
+    touchGestureRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startTime: performance.now(),
+    };
+  };
+
+  const handleStagePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const gesture = touchGestureRef.current;
+    if (!gesture || e.pointerType === "mouse" || e.pointerId !== gesture.pointerId) {
+      return;
+    }
+    touchGestureRef.current = null;
+
+    const dx = e.clientX - gesture.startX;
+    const dy = e.clientY - gesture.startY;
+    const absDx = Math.abs(dx);
+    const absDy = Math.abs(dy);
+    const elapsed = performance.now() - gesture.startTime;
+
+    const isHorizontalSwipe = absDx >= 40 && absDx > absDy * 1.3;
+    const isQuickTap = absDx < 12 && absDy < 12 && elapsed < 400;
+
+    if (isHorizontalSwipe || isQuickTap) {
+      suppressClickUntilRef.current = performance.now() + 450;
+      setIsPlanOpen((prev) => !prev);
+    }
+  };
+
+  const handleStagePointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (touchGestureRef.current && e.pointerId === touchGestureRef.current.pointerId) {
+      touchGestureRef.current = null;
+    }
+  };
+
+  const handleStageTouchToggle = (e: React.MouseEvent<HTMLDivElement>) => {
     if (window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)").matches) {
       return;
     }
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("button, a")) return;
+    if (performance.now() < suppressClickUntilRef.current) return;
     setIsPlanOpen((prev) => !prev);
   };
 
@@ -326,7 +355,12 @@ export default function Hero() {
               ref={stageContainerRef}
               onMouseEnter={handleStageMouseEnter}
               onMouseLeave={handleStageMouseLeave}
+              onPointerDown={handleStagePointerDown}
+              onPointerUp={handleStagePointerUp}
+              onPointerCancel={handleStagePointerCancel}
               onClick={handleStageTouchToggle}
+              style={{ touchAction: "pan-y" }}
+              data-testid="hero-stage"
               className="relative w-full max-w-[390px] sm:max-w-[440px] lg:max-w-[528px] h-[400px] sm:h-[440px] lg:h-[468px] flex items-center justify-center overflow-visible"
             >
               {/* Soft Botanical Refraction Orbs Behind Stage (makes glassmorphism visibly frosted on light linen) */}
@@ -362,6 +396,7 @@ export default function Hero() {
                     selectedGoalKey={null}
                     reactionKey={reactionKey}
                     flipped={isPlanOpen}
+                    disableTouchDrag
                   />
                 </div>
               </div>
@@ -392,6 +427,46 @@ export default function Hero() {
                   open={isPlanOpen}
                 />
               </div>
+            </div>
+
+            {/* Mobile/Tablet Frosted Pill Switcher (Option A) */}
+            <div className="lg:hidden relative z-30 flex flex-col items-center gap-1.5 mt-7">
+              <div
+                role="group"
+                aria-label="Switch between 3D body and app preview"
+                data-testid="mobile-stage-switcher"
+                className="glass-note inline-flex items-center p-1 rounded-full gap-1"
+              >
+                <button
+                  type="button"
+                  data-testid="switch-to-body"
+                  onClick={() => setIsPlanOpen(false)}
+                  aria-pressed={!isPlanOpen}
+                  className={`px-4 py-1.5 rounded-full text-[12px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4329] ${
+                    !isPlanOpen
+                      ? "bg-[#1B4329] text-white shadow-sm"
+                      : "text-[#3E4A3E] hover:text-[#192019]"
+                  }`}
+                >
+                  Body
+                </button>
+                <button
+                  type="button"
+                  data-testid="switch-to-app"
+                  onClick={() => setIsPlanOpen(true)}
+                  aria-pressed={isPlanOpen}
+                  className={`px-4 py-1.5 rounded-full text-[12px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4329] ${
+                    isPlanOpen
+                      ? "bg-[#1B4329] text-white shadow-sm"
+                      : "text-[#3E4A3E] hover:text-[#192019]"
+                  }`}
+                >
+                  App
+                </button>
+              </div>
+              <span className="text-[11px] font-medium text-[#526B4E]">
+                Tap or swipe to switch
+              </span>
             </div>
 
             {/* Mobile 2x2 Frosted Glass Body Notes beneath the Human Stage */}

@@ -363,8 +363,8 @@ export default function BentoGrid() {
   const [plannerNotesRevealed, setPlannerNotesRevealed] = useState<boolean>(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
 
-  // Feature 1: Active nutrition goal, weekday, and Planner tab selector
-  const [selectedGoal, setSelectedGoal] = useState<GoalKey>("weight-loss");
+  // Feature 1: Fixed display nutrition goal (pills are static frosted labels), weekday, and Planner tab selector
+  const selectedGoal: GoalKey = "weight-loss";
   const [plannerTab, setPlannerTab] = useState<PlannerTabKey>("for-you");
   const [selectedDay, setSelectedDay] = useState<string>("9");
 
@@ -640,29 +640,22 @@ export default function BentoGrid() {
                           {item.description}
                         </p>
 
-                        {/* Feature 1 Interactive Goal Pills */}
+                        {/* Feature 1 Static Frosted Glass Goal Labels (non-interactive) */}
                         {item.key === "nutrition-planner" && (
-                          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                            {goalPlans.map((goal) => {
-                              const goalActive = selectedGoal === goal.key;
-                              return (
-                                <button
-                                  key={goal.key}
-                                  type="button"
-                                  aria-pressed={goalActive}
-                                  onClick={() => {
-                                    setSelectedGoal(goal.key);
-                                    resetFeatureCycle();
-                                  }}
-                                  className={`px-3 py-1 rounded-full text-xs sm:text-[13px] font-medium tracking-tight border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#192019] ${goalActive
-                                    ? "bg-[#EFECE4] text-[#192019] border-[#192019]"
-                                    : "bg-[#FBF9F5] text-[#192019] border-[#E6EAE2] hover:border-[#C8D1C4] hover:bg-[#F2EFE9]"
-                                    }`}
-                                >
-                                  {goal.label}
-                                </button>
-                              );
-                            })}
+                          <div className="relative flex flex-wrap items-center gap-2 pt-1">
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -inset-x-2 -inset-y-1.5 rounded-3xl bg-[radial-gradient(ellipse_at_40%_50%,rgba(195,217,192,0.34)_0%,rgba(35,104,54,0.09)_50%,transparent_76%)] blur-md -z-10"
+                            />
+                            {goalPlans.map((goal) => (
+                              <span
+                                key={goal.key}
+                                data-testid={`goal-pill-${goal.key}`}
+                                className="glass-pill pointer-events-none select-none cursor-default inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-tight text-[#192019]"
+                              >
+                                {goal.label}
+                              </span>
+                            ))}
                           </div>
                         )}
 

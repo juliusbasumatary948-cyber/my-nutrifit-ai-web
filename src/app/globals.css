@@ -190,6 +190,24 @@ body {
     inset 0 -1px 1px rgba(27, 67, 41, 0.06);
 }
 
+/* Compact frosted glass label pill (matches .glass-note with lighter pill elevation) */
+.glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(218, 234, 217, 0.34) 50%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 6px 16px -6px rgba(27, 67, 41, 0.18),
+    0 0 0 1px rgba(27, 67, 41, 0.09),
+    inset 0 1px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(27, 67, 41, 0.05);
+}
+
 /* Print Styles for Legal Policy & PDF Export */
 @media print {
   body {

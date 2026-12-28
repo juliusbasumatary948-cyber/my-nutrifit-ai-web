@@ -14,6 +14,7 @@ export interface SculpturalFigureProps {
   selectedGoalKey?: SculpturalGoalKey | null;
   reactionKey?: number;
   flipped?: boolean;
+  disableTouchDrag?: boolean;
   className?: string;
 }
 
@@ -100,6 +101,7 @@ export default function SculpturalFigure({
   selectedGoalKey = null,
   reactionKey = 0,
   flipped = false,
+  disableTouchDrag = false,
   className = "",
 }: SculpturalFigureProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -111,6 +113,7 @@ export default function SculpturalFigure({
     selectedGoalKey: selectedGoalKey as SculpturalGoalKey | null,
     reactionStart: -1,
     flipped,
+    disableTouchDrag,
     hoverYaw: 0,
     hoverPitch: 0,
     isDragging: false,
@@ -124,6 +127,10 @@ export default function SculpturalFigure({
   });
 
   const renderSingleFrameRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    stateRef.current.disableTouchDrag = disableTouchDrag;
+  }, [disableTouchDrag]);
 
   useEffect(() => {
     stateRef.current.flipped = flipped;
@@ -360,6 +367,7 @@ export default function SculpturalFigure({
     };
 
     const onContainerPointerDown = (e: PointerEvent) => {
+      if (stateRef.current.disableTouchDrag && e.pointerType !== "mouse") return;
       if (e.button !== 0 && e.pointerType === "mouse") return;
       const s = stateRef.current;
       s.isDragging = true;
@@ -566,7 +574,11 @@ export default function SculpturalFigure({
     <div
       ref={containerRef}
       style={{ touchAction: "pan-y" }}
-      className={`relative w-full h-full cursor-grab active:cursor-grabbing select-none ${className}`}
+      className={`relative w-full h-full ${
+        disableTouchDrag
+          ? "lg:cursor-grab lg:active:cursor-grabbing"
+          : "cursor-grab active:cursor-grabbing"
+      } select-none ${className}`}
       role="img"
       aria-label="Interactive 3D anatomical A-pose human figure with balanced proportions"
     >
