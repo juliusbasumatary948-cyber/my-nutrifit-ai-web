@@ -1,0 +1,581 @@
+{
+  "version": 1,
+  "title": "MyNutriFitAI 19-Countries Food Composition — Icon & Emoji Edition",
+  "attributionNotice": "Compiled from 27 source groups across 19 countries/markets (Brazil, China, France, Indonesia, Ireland, Italy, Japan, Malaysia, Mexico, New Zealand, Nigeria, Philippines, Saudi Arabia, Singapore, South Africa, South Korea, Spain, Thailand, United Arab Emirates). Each record preserves its sourcePrefix, sourceUrl, licenseTerms, NR, Tr, inequalities (<, >), and 100 g vs 100 mL basis. NR in licenseTerms means reuse permission is unconfirmed — verify terms before commercial redistribution.",
+  "sourcePdf": "pdfs/MyNutriFitAI-19-Countries-Icons.pdf",
+  "totalFoods": 11520,
+  "totalCountries": 19,
+  "totalSources": 27,
+  "per100mLCount": 59,
+  "unconfirmedLicenseCount": 6972,
+  "photoCount": 0,
+  "visualStyle": "icon",
+  "iconCount": 11520,
+  "uniqueIcons": 70,
+  "uniqueEmojis": 86,
+  "totalCountryJsonBytes": 21074813,
+  "generatedAt": "2026-12-30T15:59:57.779Z",
+  "countries": [
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "file": "countries/br.json",
+      "count": 483,
+      "per100mLCount": 0,
+      "sizeBytes": 959165,
+      "firstPage": 6,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Beverages and smoothies",
+        "Dairy and alternatives",
+        "Dishes and street food",
+        "Fish and seafood",
+        "Grains, rice and cereals",
+        "Legumes and pulses",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Oils, spices and condiments",
+        "Other foods",
+        "Packaged foods",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "file": "countries/cn.json",
+      "count": 1428,
+      "per100mLCount": 0,
+      "sizeBytes": 2497583,
+      "firstPage": 133,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Dairy and alternatives",
+        "Fish and seafood",
+        "Grains, rice and cereals",
+        "Legumes and pulses",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Oils, spices and condiments",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "file": "countries/fr.json",
+      "count": 2438,
+      "per100mLCount": 0,
+      "sizeBytes": 5297673,
+      "firstPage": 494,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Beverages and smoothies",
+        "Dairy and alternatives",
+        "Dishes and street food",
+        "Fish and seafood",
+        "Grains, rice and cereals",
+        "Legumes and pulses",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "file": "countries/id.json",
+      "count": 912,
+      "per100mLCount": 0,
+      "sizeBytes": 1440569,
+      "firstPage": 1107,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Beverages and smoothies",
+        "Dairy and alternatives",
+        "Dishes and street food",
+        "Fish and seafood",
+        "Grains, rice and cereals",
+        "Legumes and pulses",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Oils, spices and condiments",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "file": "countries/ie.json",
+      "count": 70,
+      "per100mLCount": 0,
+      "sizeBytes": 95295,
+      "firstPage": 1339,
+      "categories": [
+        "Packaged foods",
+        "Protein powders and supplements",
+        "Restaurant meals"
+      ]
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "file": "countries/it.json",
+      "count": 800,
+      "per100mLCount": 0,
+      "sizeBytes": 1100639,
+      "firstPage": 1358,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Beverages and smoothies",
+        "Dairy and alternatives",
+        "Dishes and street food",
+        "Fish and seafood",
+        "Grains, rice and cereals",
+        "Legumes and pulses",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Oils, spices and condiments",
+        "Other foods",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "file": "countries/jp.json",
+      "count": 2280,
+      "per100mLCount": 0,
+      "sizeBytes": 4735973,
+      "firstPage": 1563,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Beverages and smoothies",
+        "Dairy and alternatives",
+        "Dishes and street food",
+        "Fish and seafood",
+        "Grains, rice and cereals",
+        "Legumes and pulses",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Oils, spices and condiments",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "file": "countries/my.json",
+      "count": 169,
+      "per100mLCount": 0,
+      "sizeBytes": 256184,
+      "firstPage": 2138,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Beverages and smoothies",
+        "Dairy and alternatives",
+        "Dishes and street food",
+        "Grains, rice and cereals",
+        "Legumes and pulses",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Oils, spices and condiments",
+        "Other foods",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "file": "countries/mx.json",
+      "count": 29,
+      "per100mLCount": 0,
+      "sizeBytes": 40048,
+      "firstPage": 2185,
+      "categories": [
+        "Grains, rice and cereals",
+        "Packaged foods"
+      ]
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "file": "countries/nz.json",
+      "count": 540,
+      "per100mLCount": 0,
+      "sizeBytes": 1048413,
+      "firstPage": 2193,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Beverages and smoothies",
+        "Dairy and alternatives",
+        "Dishes and street food",
+        "Fish and seafood",
+        "Grains, rice and cereals",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Oils, spices and condiments",
+        "Other foods",
+        "Restaurant meals",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "file": "countries/ng.json",
+      "count": 36,
+      "per100mLCount": 0,
+      "sizeBytes": 72386,
+      "firstPage": 2332,
+      "categories": [
+        "Dishes and street food",
+        "Grains, rice and cereals",
+        "Oils, spices and condiments",
+        "Other foods",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "file": "countries/ph.json",
+      "count": 168,
+      "per100mLCount": 0,
+      "sizeBytes": 277873,
+      "firstPage": 2343,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Beverages and smoothies",
+        "Dishes and street food",
+        "Fish and seafood",
+        "Grains, rice and cereals",
+        "Legumes and pulses",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Oils, spices and condiments",
+        "Other foods",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "file": "countries/sa.json",
+      "count": 25,
+      "per100mLCount": 0,
+      "sizeBytes": 39585,
+      "firstPage": 2390,
+      "categories": [
+        "Dishes and street food"
+      ]
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "file": "countries/sg.json",
+      "count": 153,
+      "per100mLCount": 0,
+      "sizeBytes": 219842,
+      "firstPage": 2397,
+      "categories": [
+        "Dishes and street food",
+        "Packaged foods"
+      ]
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "file": "countries/za.json",
+      "count": 37,
+      "per100mLCount": 0,
+      "sizeBytes": 54532,
+      "firstPage": 2436,
+      "categories": [
+        "Packaged foods"
+      ]
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "file": "countries/kr.json",
+      "count": 427,
+      "per100mLCount": 0,
+      "sizeBytes": 607446,
+      "firstPage": 2446,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Dishes and street food",
+        "Meat, poultry and eggs",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "file": "countries/es.json",
+      "count": 88,
+      "per100mLCount": 0,
+      "sizeBytes": 120286,
+      "firstPage": 2554,
+      "categories": [
+        "Packaged foods",
+        "Protein powders and supplements"
+      ]
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "file": "countries/th.json",
+      "count": 1418,
+      "per100mLCount": 59,
+      "sizeBytes": 2184026,
+      "firstPage": 2576,
+      "categories": [
+        "Bakery, snacks and desserts",
+        "Beverages and smoothies",
+        "Dairy and alternatives",
+        "Dishes and street food",
+        "Fish and seafood",
+        "Grains, rice and cereals",
+        "Legumes and pulses",
+        "Meat, poultry and eggs",
+        "Nuts, seeds and dried fruit",
+        "Oils, spices and condiments",
+        "Other foods",
+        "Protein powders and supplements",
+        "Vegetables, roots and mushrooms"
+      ]
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "file": "countries/ae.json",
+      "count": 19,
+      "per100mLCount": 0,
+      "sizeBytes": 27295,
+      "firstPage": 2936,
+      "categories": [
+        "Dishes and street food"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "prefix": "BR",
+      "countryCode": "BR",
+      "description": "NEPA / UNICAMP, TACO, fourth edition, JSON transcription",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/marcelosanto/tabela_taco",
+      "count": 483
+    },
+    {
+      "prefix": "CN",
+      "countryCode": "CN",
+      "description": "China Food Composition, sixth edition, OCR transcription",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/Sanotsu/china-food-composition-data",
+      "count": 1428
+    },
+    {
+      "prefix": "FR",
+      "countryCode": "FR",
+      "description": "ANSES Ciqual, English table via Open Food Facts, archived extract",
+      "licenseTerms": "Ciqual Open Licence. Verify archived edition and attribution before release.",
+      "url": "https://github.com/openfoodfacts/openfoodfacts-server/blob/main/external-data/ciqual/ciqual/CIQUAL.csv",
+      "count": 2438
+    },
+    {
+      "prefix": "ID",
+      "countryCode": "ID",
+      "description": "Indonesian TKPI 2020 transcription, source and page in record notes",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/ancxlol/tkpi-2020-database",
+      "count": 912
+    },
+    {
+      "prefix": "IE",
+      "countryCode": "IE",
+      "description": "Tesco Ireland, product labels",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://www.tesco.ie/",
+      "count": 36
+    },
+    {
+      "prefix": "IE-V",
+      "countryCode": "IE",
+      "description": "SuperValu Ireland, product labels",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://shop.supervalu.ie/",
+      "count": 32
+    },
+    {
+      "prefix": "IE-S",
+      "countryCode": "IE",
+      "description": "Subway Ireland and shared UK / Ireland menus, archived panels",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://www.subway.com/en-ie/",
+      "count": 2
+    },
+    {
+      "prefix": "IT",
+      "countryCode": "IT",
+      "description": "CREA, Tabelle di composizione degli alimenti, individual tables",
+      "licenseTerms": "Credit CREA. Commercial rights NR. Verify permission.",
+      "url": "https://www.alimentinutrizione.it/tabelle-di-composizione-degli-alimenti",
+      "count": 93
+    },
+    {
+      "prefix": "IT-F",
+      "countryCode": "IT",
+      "description": "FoodLab, CREA-labelled macro extract, zero-based array index",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/ManuRoma02/FoodLab/blob/master/app/src/main/assets/data/crea_foods.json",
+      "count": 707
+    },
+    {
+      "prefix": "JP",
+      "countryCode": "JP",
+      "description": "MEXT, Standard Tables of Food Composition 2020, 8th ed., transcription",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/katoharu432/standards-tables-of-food-composition-in-japan",
+      "count": 2280
+    },
+    {
+      "prefix": "MY",
+      "countryCode": "MY",
+      "description": "Ministry of Health, current MyFCD via food-nutrition raw JSON",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/intanypurbasari/food-nutrition/blob/main/data_raw/myfcd_raw.json",
+      "count": 98
+    },
+    {
+      "prefix": "MY-H",
+      "countryCode": "MY",
+      "description": "Ministry of Health, MyFCD 1997, nutrient composition pages",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://myfcd.moh.gov.my/",
+      "count": 71
+    },
+    {
+      "prefix": "MX-P",
+      "countryCode": "MX",
+      "description": "Profeco, Revista del Consumidor, November 2025, tortilla de maíz",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://revistadelconsumidor.profeco.gob.mx/media/revistas/revista_2025_11_completo.pdf#page=28",
+      "count": 1
+    },
+    {
+      "prefix": "MX",
+      "countryCode": "MX",
+      "description": "Mission Foods México, product nutrition panels",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://missionfoods.com.mx/",
+      "count": 28
+    },
+    {
+      "prefix": "NZ",
+      "countryCode": "NZ",
+      "description": "Plant & Food Research and Ministry of Health, Concise NZ Tables, 11th ed.",
+      "licenseTerms": "Copyright 2015. All rights reserved. Check licensing before reuse.",
+      "url": "https://www.foodcomposition.co.nz/downloads/concise-11-edition.pdf",
+      "count": 540
+    },
+    {
+      "prefix": "NG",
+      "countryCode": "NG",
+      "description": "FAO/INFOODS WAFCT 2019, Nigeria-linked subset via West African Foods",
+      "licenseTerms": "WAFCT CC BY-NC-SA 3.0 IGO. Commercial use requires separate clearance.",
+      "url": "https://github.com/adechisomeje/west-african-foods",
+      "count": 34
+    },
+    {
+      "prefix": "NG-R",
+      "countryCode": "NG",
+      "description": "West African Foods, contributor estimates for Nigerian recipes",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/adechisomeje/west-african-foods",
+      "count": 2
+    },
+    {
+      "prefix": "PH",
+      "countryCode": "PH",
+      "description": "DOST-FNRI, Philippine Food Composition Tables via fct-fnri-api",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/nedpals/fct-fnri-api",
+      "count": 168
+    },
+    {
+      "prefix": "SA",
+      "countryCode": "SA",
+      "description": "Basaqr et al., Frontiers in Nutrition (2025), Tables 3 and 4, ESHA means",
+      "licenseTerms": "CC BY. Credit authors, link original and indicate changes.",
+      "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1658078/pdf",
+      "count": 25
+    },
+    {
+      "prefix": "SG",
+      "countryCode": "SG",
+      "description": "HealthXchange hawker serving data via hawker_stacked.csv",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/hxchua/datadoubleconfirm/blob/master/datasets/hawker_stacked.csv",
+      "count": 56
+    },
+    {
+      "prefix": "SG-F",
+      "countryCode": "SG",
+      "description": "NTUC FairPrice Singapore, labelled 100 g servings",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://www.fairprice.com.sg/",
+      "count": 97
+    },
+    {
+      "prefix": "ZA",
+      "countryCode": "ZA",
+      "description": "KOO South Africa, as-packed panels",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://www.koo.co.za/",
+      "count": 37
+    },
+    {
+      "prefix": "KR",
+      "countryCode": "KR",
+      "description": "Yorijori, nutrient.csv, 100 g rows only, secondary data",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://github.com/gichangee/Yorijori/blob/main/bigdata/data/nutrient/nutrient.csv",
+      "count": 427
+    },
+    {
+      "prefix": "ES",
+      "countryCode": "ES",
+      "description": "Carrefour España, product nutrition panels",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://www.carrefour.es/",
+      "count": 88
+    },
+    {
+      "prefix": "TH",
+      "countryCode": "TH",
+      "description": "Institute of Nutrition, Mahidol University, Thai FCD via ThaiFood_Data",
+      "licenseTerms": "Noncommercial with acknowledgement. Contact INMU for commercial use.",
+      "url": "https://github.com/jxyluvcode/thaiFood_Data",
+      "count": 1418
+    },
+    {
+      "prefix": "AE",
+      "countryCode": "AE",
+      "description": "Al Dhaheri et al., BMC Nutrition, Table 3, UAE test foods",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://d-nb.info/1130966968/34#page=4",
+      "count": 5
+    },
+    {
+      "prefix": "AE-A",
+      "countryCode": "AE",
+      "description": "Near East food composition proceedings, UAE, Table 1",
+      "licenseTerms": "NR. Confirm reuse rights with the source before distribution.",
+      "url": "https://acnut.com/wp-content/uploads/educational_articles/Establishing%20Food%20Composition%20Data%20For%20The%20Near%20East.pdf#page=64",
+      "count": 14
+    }
+  ]
+}
