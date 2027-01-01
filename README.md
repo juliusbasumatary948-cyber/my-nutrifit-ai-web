@@ -1,12 +1,12 @@
-﻿# Canada Food & Nutrition Reference — Clean Icons & Emojis (CNF 2026)
+# Canada Food & Nutrition Reference — Clean Real Photos + Icons & Emojis (CNF 2026, v2)
 
-This orphan branch backs on-demand Canadian food search in **My NutriFit AI** with **5993** Health Canada Canadian Nutrient File 2026 (**CNF 2026**) records across **23** food groups.
+Backs on-demand Canadian food search in **My NutriFit AI** with **5,993** Health Canada CNF 2026 records across **23** food groups.
 
-## Visual Coverage
-- **Zero real photos / zero scraped links** (no images or URLs from the source PDF were followed).
-- **4223** foods use **54** clean universal soft 3D clay-style `256×256` icons under `images/icons/<slug>.png`.
-- **1770** Canadian/Western-specific items use exact native Unicode `emoji` glyphs (e.g., *Poutine*, *Maple syrup*, *Bacon*, *Pizza*, *Pasta*, *Cheddar*, *Coffee*, *Wine/Beer*, *Sushi*, *Tacos*, *Cereal*).
-- Every record preserves **100%** of main-card nutrition values per `100 g` edible portion (`NR` preserved explicitly) plus English and French food names.
-
-## Source Attribution
-Food nutrient data sourced from Health Canada — Canadian Nutrient File 2026 (CNF 2026).
+## What Changed in v2
+- Added **4,051 (68%)** visually audited, clean, free-licensed (CC0 / CC-BY / Public Domain) real food photographs under `images/photos/` (**409** unique `480×360` progressive JPEGs, **11.17 MB** total):
+  - **1,801** exact food/dish matches
+  - **2,250** dish-family matches
+- Includes visually verified Canadian & North American classics (*Poutine*, *Butter tart*, *Maple syrup*, *Maple taffy*, *Montreal smoked meat*, *Tourtière*, *Fiddlehead fern*, *Date square*, *Bison burger*, *Pierogi*, *Clam chowder*, *Chili con carne*, *Club sandwich*, *Submarine sandwich*, *Cornbread*, *Shepherd's pie*, *Blueberry pie*, *Cherry pie*, *Boston cream pie*, *Pulled pork*, *Spaghetti & meatballs*, *Mac & cheese*, etc.).
+- Dropped **9** non-clean candidates (*Maple syrup* barrel warehouse swapped to golden glass jugs; *Clam* underwater, *Cranberry* bog, *Cretons* labeled tub, *Matzah* box, *Parfait* display models, *Split pea soup* tray, *Chard* garden plant, and *Radicchio* dirt plot reverted to clean icons/emojis).
+- Preserved **1,359** clean 3D clay icons and **583** native emoji-only items (`iconFallback` preserved on photo items).
+- Preserved **100%** of original nutrition values per `100 g` unchanged (`nutDrift = 0`).
