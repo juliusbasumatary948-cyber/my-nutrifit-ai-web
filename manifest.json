@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "MyNutriFitAI 19-Countries Food Composition — Icon & Emoji Edition",
   "attributionNotice": "Compiled from 27 source groups across 19 countries/markets (Brazil, China, France, Indonesia, Ireland, Italy, Japan, Malaysia, Mexico, New Zealand, Nigeria, Philippines, Saudi Arabia, Singapore, South Africa, South Korea, Spain, Thailand, United Arab Emirates). Each record preserves its sourcePrefix, sourceUrl, licenseTerms, NR, Tr, inequalities (<, >), and 100 g vs 100 mL basis. NR in licenseTerms means reuse permission is unconfirmed — verify terms before commercial redistribution.",
   "sourcePdf": "pdfs/MyNutriFitAI-19-Countries-Icons.pdf",
@@ -8,13 +8,13 @@
   "totalSources": 27,
   "per100mLCount": 59,
   "unconfirmedLicenseCount": 6972,
-  "photoCount": 0,
-  "visualStyle": "icon",
-  "iconCount": 11520,
+  "photoCount": 6663,
+  "visualStyle": "photo+icon",
+  "iconCount": 4857,
   "uniqueIcons": 70,
   "uniqueEmojis": 86,
-  "totalCountryJsonBytes": 21074813,
-  "generatedAt": "2026-12-30T15:59:57.779Z",
+  "totalCountryJsonBytes": 22006603,
+  "generatedAt": "2027-01-02T14:53:25.105Z",
   "countries": [
     {
       "code": "BR",
@@ -22,7 +22,7 @@
       "file": "countries/br.json",
       "count": 483,
       "per100mLCount": 0,
-      "sizeBytes": 959165,
+      "sizeBytes": 996536,
       "firstPage": 6,
       "categories": [
         "Bakery, snacks and desserts",
@@ -38,7 +38,9 @@
         "Other foods",
         "Packaged foods",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 266,
+      "iconCount": 217
     },
     {
       "code": "CN",
@@ -46,7 +48,7 @@
       "file": "countries/cn.json",
       "count": 1428,
       "per100mLCount": 0,
-      "sizeBytes": 2497583,
+      "sizeBytes": 2594750,
       "firstPage": 133,
       "categories": [
         "Bakery, snacks and desserts",
@@ -58,7 +60,9 @@
         "Nuts, seeds and dried fruit",
         "Oils, spices and condiments",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 688,
+      "iconCount": 740
     },
     {
       "code": "FR",
@@ -66,7 +70,7 @@
       "file": "countries/fr.json",
       "count": 2438,
       "per100mLCount": 0,
-      "sizeBytes": 5297673,
+      "sizeBytes": 5527875,
       "firstPage": 494,
       "categories": [
         "Bakery, snacks and desserts",
@@ -79,7 +83,9 @@
         "Meat, poultry and eggs",
         "Nuts, seeds and dried fruit",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 1654,
+      "iconCount": 784
     },
     {
       "code": "ID",
@@ -87,7 +93,7 @@
       "file": "countries/id.json",
       "count": 912,
       "per100mLCount": 0,
-      "sizeBytes": 1440569,
+      "sizeBytes": 1497269,
       "firstPage": 1107,
       "categories": [
         "Bakery, snacks and desserts",
@@ -101,7 +107,9 @@
         "Nuts, seeds and dried fruit",
         "Oils, spices and condiments",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 410,
+      "iconCount": 502
     },
     {
       "code": "IE",
@@ -109,13 +117,15 @@
       "file": "countries/ie.json",
       "count": 70,
       "per100mLCount": 0,
-      "sizeBytes": 95295,
+      "sizeBytes": 101927,
       "firstPage": 1339,
       "categories": [
         "Packaged foods",
         "Protein powders and supplements",
         "Restaurant meals"
-      ]
+      ],
+      "photoCount": 48,
+      "iconCount": 22
     },
     {
       "code": "IT",
@@ -123,7 +133,7 @@
       "file": "countries/it.json",
       "count": 800,
       "per100mLCount": 0,
-      "sizeBytes": 1100639,
+      "sizeBytes": 1164069,
       "firstPage": 1358,
       "categories": [
         "Bakery, snacks and desserts",
@@ -138,7 +148,9 @@
         "Oils, spices and condiments",
         "Other foods",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 451,
+      "iconCount": 349
     },
     {
       "code": "JP",
@@ -146,7 +158,7 @@
       "file": "countries/jp.json",
       "count": 2280,
       "per100mLCount": 0,
-      "sizeBytes": 4735973,
+      "sizeBytes": 4888921,
       "firstPage": 1563,
       "categories": [
         "Bakery, snacks and desserts",
@@ -160,7 +172,9 @@
         "Nuts, seeds and dried fruit",
         "Oils, spices and condiments",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 1087,
+      "iconCount": 1193
     },
     {
       "code": "MY",
@@ -168,7 +182,7 @@
       "file": "countries/my.json",
       "count": 169,
       "per100mLCount": 0,
-      "sizeBytes": 256184,
+      "sizeBytes": 276734,
       "firstPage": 2138,
       "categories": [
         "Bakery, snacks and desserts",
@@ -182,7 +196,9 @@
         "Oils, spices and condiments",
         "Other foods",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 149,
+      "iconCount": 20
     },
     {
       "code": "MX",
@@ -190,12 +206,14 @@
       "file": "countries/mx.json",
       "count": 29,
       "per100mLCount": 0,
-      "sizeBytes": 40048,
+      "sizeBytes": 42701,
       "firstPage": 2185,
       "categories": [
         "Grains, rice and cereals",
         "Packaged foods"
-      ]
+      ],
+      "photoCount": 18,
+      "iconCount": 11
     },
     {
       "code": "NZ",
@@ -203,7 +221,7 @@
       "file": "countries/nz.json",
       "count": 540,
       "per100mLCount": 0,
-      "sizeBytes": 1048413,
+      "sizeBytes": 1101868,
       "firstPage": 2193,
       "categories": [
         "Bakery, snacks and desserts",
@@ -218,7 +236,9 @@
         "Other foods",
         "Restaurant meals",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 381,
+      "iconCount": 159
     },
     {
       "code": "NG",
@@ -226,7 +246,7 @@
       "file": "countries/ng.json",
       "count": 36,
       "per100mLCount": 0,
-      "sizeBytes": 72386,
+      "sizeBytes": 76113,
       "firstPage": 2332,
       "categories": [
         "Dishes and street food",
@@ -234,7 +254,9 @@
         "Oils, spices and condiments",
         "Other foods",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 26,
+      "iconCount": 10
     },
     {
       "code": "PH",
@@ -242,7 +264,7 @@
       "file": "countries/ph.json",
       "count": 168,
       "per100mLCount": 0,
-      "sizeBytes": 277873,
+      "sizeBytes": 293417,
       "firstPage": 2343,
       "categories": [
         "Bakery, snacks and desserts",
@@ -256,7 +278,9 @@
         "Oils, spices and condiments",
         "Other foods",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 112,
+      "iconCount": 56
     },
     {
       "code": "SA",
@@ -264,11 +288,13 @@
       "file": "countries/sa.json",
       "count": 25,
       "per100mLCount": 0,
-      "sizeBytes": 39585,
+      "sizeBytes": 40366,
       "firstPage": 2390,
       "categories": [
         "Dishes and street food"
-      ]
+      ],
+      "photoCount": 5,
+      "iconCount": 20
     },
     {
       "code": "SG",
@@ -276,12 +302,14 @@
       "file": "countries/sg.json",
       "count": 153,
       "per100mLCount": 0,
-      "sizeBytes": 219842,
+      "sizeBytes": 238841,
       "firstPage": 2397,
       "categories": [
         "Dishes and street food",
         "Packaged foods"
-      ]
+      ],
+      "photoCount": 137,
+      "iconCount": 16
     },
     {
       "code": "ZA",
@@ -289,11 +317,13 @@
       "file": "countries/za.json",
       "count": 37,
       "per100mLCount": 0,
-      "sizeBytes": 54532,
+      "sizeBytes": 58141,
       "firstPage": 2436,
       "categories": [
         "Packaged foods"
-      ]
+      ],
+      "photoCount": 26,
+      "iconCount": 11
     },
     {
       "code": "KR",
@@ -301,14 +331,16 @@
       "file": "countries/kr.json",
       "count": 427,
       "per100mLCount": 0,
-      "sizeBytes": 607446,
+      "sizeBytes": 633711,
       "firstPage": 2446,
       "categories": [
         "Bakery, snacks and desserts",
         "Dishes and street food",
         "Meat, poultry and eggs",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 183,
+      "iconCount": 244
     },
     {
       "code": "ES",
@@ -316,12 +348,14 @@
       "file": "countries/es.json",
       "count": 88,
       "per100mLCount": 0,
-      "sizeBytes": 120286,
+      "sizeBytes": 130150,
       "firstPage": 2554,
       "categories": [
         "Packaged foods",
         "Protein powders and supplements"
-      ]
+      ],
+      "photoCount": 69,
+      "iconCount": 19
     },
     {
       "code": "TH",
@@ -329,7 +363,7 @@
       "file": "countries/th.json",
       "count": 1418,
       "per100mLCount": 59,
-      "sizeBytes": 2184026,
+      "sizeBytes": 2314897,
       "firstPage": 2576,
       "categories": [
         "Bakery, snacks and desserts",
@@ -345,7 +379,9 @@
         "Other foods",
         "Protein powders and supplements",
         "Vegetables, roots and mushrooms"
-      ]
+      ],
+      "photoCount": 946,
+      "iconCount": 472
     },
     {
       "code": "AE",
@@ -353,11 +389,13 @@
       "file": "countries/ae.json",
       "count": 19,
       "per100mLCount": 0,
-      "sizeBytes": 27295,
+      "sizeBytes": 28317,
       "firstPage": 2936,
       "categories": [
         "Dishes and street food"
-      ]
+      ],
+      "photoCount": 7,
+      "iconCount": 12
     }
   ],
   "sources": [
@@ -577,5 +615,6 @@
       "url": "https://acnut.com/wp-content/uploads/educational_articles/Establishing%20Food%20Composition%20Data%20For%20The%20Near%20East.pdf#page=64",
       "count": 14
     }
-  ]
+  ],
+  "uniquePhotos": 257
 }
